@@ -28,7 +28,7 @@ import MobileLogoutButton from "@/shared/components/MobileLogoutButton";
 import ThemeToggle from "@/shared/components/ThemeToggle";
 import "@/shared/layout/resident/ResidentTopBar.css";
 import "@/shared/styles/resident/Dashboard.css";
-import "../../../Styles/Resident/Pages/RequestDocumentPage.css";
+import "./RequestDocumentPage.css";
 
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_IMAGE_MB = 5;

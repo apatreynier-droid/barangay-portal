@@ -21,7 +21,7 @@ import {
   selectRequestsTab,
   subscribeRequestsTab,
   type RequestsTab,
-} from "@/Utils/Resident/requestsTab";
+} from "@/features/document-requests/my-requests/requestsTab";
 
 type SidebarProps = {
   firstName: string;

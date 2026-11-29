@@ -1,9 +1,9 @@
-import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
 import {
   formatFee,
   formatSubmittedDateTime,
   getDocumentRequestStatusMeta,
-} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+} from "./AdminDocumentRequestsLogic";
 
 type DocumentRequestsTableProps = {
   requests: AdminDocumentRequest[];

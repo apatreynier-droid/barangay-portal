@@ -1,6 +1,6 @@
 import { FileText } from "lucide-react";
 import { getStatusClass } from "../../../Utils/Resident/DashboardLogic";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 
 type RecentRequestsProps = {
   requests: Request[];

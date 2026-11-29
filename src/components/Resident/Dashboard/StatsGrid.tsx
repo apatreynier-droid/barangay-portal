@@ -1,5 +1,5 @@
 import { Check, Clock, FileText, Loader } from "lucide-react";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 
 type StatsGridProps = {
   requests: Request[];

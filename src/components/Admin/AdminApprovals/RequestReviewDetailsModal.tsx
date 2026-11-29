@@ -3,14 +3,14 @@ import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
 import type {
   AdminDocumentRequest,
   AdminDocumentRequestDetail,
-} from "../../../Types/Admin/AdminDocumentRequestsType";
+} from "@/features/document-requests/AdminDocumentRequestsType";
 import { fetchAdminDocumentRequestDetail } from "@/shared/api";
 import {
   formatFee,
   formatSubmittedDateTime,
-} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+} from "@/features/document-requests/admin/AdminDocumentRequestsLogic";
 import useModalBehavior from "@/shared/hooks/useModalBehavior";
-import RequestAttachmentCard from "../AdminDocumentRequests/RequestAttachmentCard";
+import RequestAttachmentCard from "@/features/document-requests/admin/RequestAttachmentCard";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
 import { DetailSection } from "./RegistrationDetailsModal";
 

@@ -1,4 +1,4 @@
-import type { Request, RequestStatus } from "../../Types/Resident/DashboardType";
+import type { Request, RequestStatus } from "@/features/document-requests/DashboardType";
 
 export const getRequests = (): Request[] => {
   return [];

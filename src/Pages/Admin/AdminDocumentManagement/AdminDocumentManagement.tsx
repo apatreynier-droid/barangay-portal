@@ -9,7 +9,7 @@ import {
   fetchAdminRequestHistory,
   fetchDocumentTypes,
 } from "@/shared/api";
-import type { AdminRequestHistoryEntry } from "../../../Types/Admin/AdminRequestHistoryType";
+import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
 import type { DocumentTypeOption } from "@/shared/api";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";

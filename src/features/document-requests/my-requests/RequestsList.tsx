@@ -1,5 +1,5 @@
 import RequestCard from "./RequestCard";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 
 type RequestsListProps = {
   requests: Request[];

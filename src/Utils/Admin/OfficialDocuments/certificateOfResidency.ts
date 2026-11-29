@@ -3,7 +3,7 @@
  * Office of the Punong Barangay of Barangay Lagab.
  */
 import type { jsPDF } from "jspdf";
-import type { AdminRequestHistoryEntry } from "../../../Types/Admin/AdminRequestHistoryType";
+import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
 import {
   BARANGAY_ADDRESS,
   BLANK_LINE,

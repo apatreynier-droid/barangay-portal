@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { ApiError, deleteDocumentRequest } from "@/shared/api";
-import type { Request } from "../../../Types/Resident/DashboardType";
-import "../../../Styles/Resident/Components/DeleteRequestModal.css";
+import type { Request } from "@/features/document-requests/DashboardType";
+import "./DeleteRequestModal.css";
 
 type DeleteRequestModalProps = {
   request: Request;

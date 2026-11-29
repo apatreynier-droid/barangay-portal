@@ -8,7 +8,7 @@ import {
   Store,
   type LucideIcon,
 } from "lucide-react";
-import type { AdminRequestHistoryEntry } from "../../Types/Admin/AdminRequestHistoryType";
+import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
 import {
   getOfficialDocumentTemplate,
   previewOfficialDocument,

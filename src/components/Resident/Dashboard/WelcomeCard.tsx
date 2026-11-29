@@ -1,6 +1,6 @@
 import { ChevronRight, FileText, PackageCheck } from "lucide-react";
 import { getSessionUser } from "@/shared/api";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 
 type WelcomeCardProps = {
   requests: Request[];

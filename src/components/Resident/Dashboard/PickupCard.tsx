@@ -1,5 +1,5 @@
 import { PackageCheck } from "lucide-react";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 
 type PickupCardProps = {
   requests: Request[];

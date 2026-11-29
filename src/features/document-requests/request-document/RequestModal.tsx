@@ -1,4 +1,4 @@
-import "../../../Styles/Resident/Components/RequestModal.css";
+import "./RequestModal.css";
 
 import type { ChangeEvent, FormEvent } from "react";
 

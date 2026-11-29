@@ -5,8 +5,8 @@ import {
   mapApiRequest,
   updateDocumentRequest,
 } from "@/shared/api";
-import type { Request } from "../../../Types/Resident/DashboardType";
-import "../../../Styles/Resident/Components/EditRequestModal.css";
+import type { Request } from "@/features/document-requests/DashboardType";
+import "./EditRequestModal.css";
 
 type EditRequestModalProps = {
   request: Request;

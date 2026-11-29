@@ -1,14 +1,14 @@
 import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
 import "@/shared/styles/admin/AdminResidents.css";
-import "../../../Styles/Admin/Pages/AdminRequestHistory.css";
+import "./AdminRequestHistory.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "@/shared/api";
 import {
   fetchAdminDashboard,
   fetchAdminRequestHistory,
 } from "@/shared/api";
-import type { AdminRequestHistoryEntry } from "../../../Types/Admin/AdminRequestHistoryType";
+import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
 import {
   ADMIN_DISPLAY_NAME,
   getPortalProfileName,
@@ -23,8 +23,8 @@ import {
   formatHistoryDateTime,
   getRequestHistoryStatusMeta,
   getUniqueHistoryDocuments,
-} from "../../../Utils/Admin/AdminRequestHistoryLogic";
-import type { AdminRequestHistoryFiltersState } from "../../../Utils/Admin/AdminRequestHistoryLogic";
+} from "./AdminRequestHistoryLogic";
+import type { AdminRequestHistoryFiltersState } from "./AdminRequestHistoryLogic";
 import DatePickerInput from "@/shared/components/DatePickerInput";
 import "@/shared/components/DatePickerInput.css";
 

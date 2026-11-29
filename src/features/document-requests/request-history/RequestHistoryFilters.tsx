@@ -1,5 +1,5 @@
-import type { RequestHistoryFiltersState } from "../../../Types/Resident/RequestHistoryType";
-import calendarIcon from "../../../assets/icons/calendar.png";
+import type { RequestHistoryFiltersState } from "./RequestHistoryType";
+import calendarIcon from "@/assets/icons/calendar.png";
 import { openNativeDatePicker } from "@/shared/components/openNativeDatePicker";
 import "@/shared/components/DatePickerInput.css";
 

@@ -1,6 +1,6 @@
-import type { RequestHistoryItem } from "../../../Types/Resident/RequestHistoryType";
-import { formatDate, getStatusMeta } from "../../../Utils/Resident/RequestHistory";
-import filesIcon from "../../../assets/icons/files.png";
+import type { RequestHistoryItem } from "./RequestHistoryType";
+import { formatDate, getStatusMeta } from "./requestHistoryLogic";
+import filesIcon from "@/assets/icons/files.png";
 
 interface RequestHistoryRowProps {
   item: RequestHistoryItem;

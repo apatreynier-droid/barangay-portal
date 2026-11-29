@@ -2,7 +2,7 @@ import { useState } from "react";
 import type {
   AdminDocumentRequestActionPayload,
   AdminDocumentRequestDetail,
-} from "../../../Types/Admin/AdminDocumentRequestsType";
+} from "@/features/document-requests/AdminDocumentRequestsType";
 import { updateAdminDocumentRequest } from "@/shared/api";
 import { toTimeInputValue } from "@/shared/lib/pickupTime";
 import DatePickerInput from "@/shared/components/DatePickerInput";

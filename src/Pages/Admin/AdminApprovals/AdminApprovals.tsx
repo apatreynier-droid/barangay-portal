@@ -1,7 +1,7 @@
 import { useLiveRefresh } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
 import "@/shared/styles/admin/AdminResidents.css";
-import "../../../Styles/Admin/Pages/AdminDocumentRequests.css";
+import "@/features/document-requests/admin/AdminDocumentRequests.css";
 import "../../../Styles/Admin/Pages/AdminApprovals.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "@/shared/api";
@@ -9,7 +9,7 @@ import {
   fetchPendingRequestQueue,
   fetchRegistrations,
 } from "@/shared/api";
-import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
 import type { AdminRegistration } from "../../../Types/Admin/AdminRegistrationsType";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";

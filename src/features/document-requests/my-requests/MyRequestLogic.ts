@@ -1,4 +1,4 @@
-import type { MyRequest, RequestStatus } from "../../Types/Resident/MyRequestType";
+import type { MyRequest, RequestStatus } from "./MyRequestType";
 
 export const getMyRequests = (): MyRequest[] => {
   return [];

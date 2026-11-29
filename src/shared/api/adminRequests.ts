@@ -4,10 +4,10 @@ import type {
   AdminDocumentRequest,
   AdminDocumentRequestActionPayload,
   AdminDocumentRequestDetail,
-} from "@/Types/Admin/AdminDocumentRequestsType";
+} from "@/features/document-requests/AdminDocumentRequestsType";
 import type {
   AdminRequestHistoryEntry,
-} from "@/Types/Admin/AdminRequestHistoryType";
+} from "@/features/document-requests/AdminRequestHistoryType";
 import { ApiError, authedFetch, parseErrorMessage } from "./client";
 
 export const fetchAdminDocumentRequests = async (): Promise<

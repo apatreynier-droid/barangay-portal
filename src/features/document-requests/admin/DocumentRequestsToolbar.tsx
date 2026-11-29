@@ -1,6 +1,6 @@
-import { getUniqueDocuments } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
-import { REQUEST_STATUS_OPTIONS } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
-import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
+import { getUniqueDocuments } from "./AdminDocumentRequestsLogic";
+import { REQUEST_STATUS_OPTIONS } from "./AdminDocumentRequestsLogic";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
 
 type DocumentRequestsToolbarProps = {
   requests: AdminDocumentRequest[];

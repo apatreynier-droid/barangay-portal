@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "@/shared/layout/resident/Sidebar";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 import type { AuthUser } from "@/shared/api";
-import { getStatusClass } from "../../../Utils/Resident/DashboardLogic";
-import { formatDate } from "../../../Utils/Resident/RequestHistory";
+import { getStatusClass } from "@/Utils/Resident/DashboardLogic";
+import { formatDate } from "./requestHistoryLogic";
 import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
 import {
   POTHOLE_DETECTION_PATH,
@@ -13,7 +13,7 @@ import {
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import MobileLogoutButton from "@/shared/components/MobileLogoutButton";
 import "@/shared/styles/resident/Dashboard.css";
-import "../../../Styles/Resident/Pages/RequestHistory.css";
+import "./RequestHistory.css";
 
 type RequestHistoryProps = {
   user: AuthUser;

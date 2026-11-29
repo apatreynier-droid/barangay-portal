@@ -5,18 +5,18 @@ import CreateAccount from "@/features/auth/create-account/CreateAccount";
 import Dashboard from "../Pages/Resident/Dashboard/Dashboard";
 import AdminDashboard from "../Pages/Admin/AdminDashboard/AdminDashboard";
 import AdminResidents from "../Pages/Admin/AdminResidents/AdminResidents";
-import AdminDocumentRequests from "../Pages/Admin/AdminDocumentRequests/AdminDocumentRequests";
-import AdminRequestHistory from "../Pages/Admin/AdminRequestHistory/AdminRequestHistory";
+import AdminDocumentRequests from "@/features/document-requests/admin/AdminDocumentRequests";
+import AdminRequestHistory from "@/features/document-requests/admin-history/AdminRequestHistory";
 import AdminDocumentManagement from "../Pages/Admin/AdminDocumentManagement/AdminDocumentManagement";
 import AdminApprovals from "../Pages/Admin/AdminApprovals/AdminApprovals";
 import AdminReports from "../Pages/Admin/AdminReports/AdminReports";
 import AdminLogs from "../Pages/Admin/AdminLogs/AdminLogs";
 import AdminUserManagement from "../Pages/Admin/AdminUserManagement/AdminUserManagement";
 import AdminNotification from "../Pages/Admin/AdminNotification/AdminNotification";
-import MyRequests from "../Pages/Resident/MyRequests/MyRequests";
-import RequestHistory from "../Pages/Resident/RequestHistory/RequestHistory";
+import MyRequests from "@/features/document-requests/my-requests/MyRequests";
+import RequestHistory from "@/features/document-requests/request-history/RequestHistory";
 import NotificationPage from "../Pages/Resident/Notification/NotificationPage";
-import RequestDocumentPage from "../Pages/Resident/RequestDocument/RequestDocumentPage";
+import RequestDocumentPage from "@/features/document-requests/request-document/RequestDocumentPage";
 import PotholeDetection from "@/features/potholes/resident/PotholeDetection";
 import ForgotPasswordPage from "@/features/auth/forgot-password/ForgotPasswordPage";
 import ResetPasswordPage from "@/features/auth/reset-password/ResetPasswordPage";
@@ -31,7 +31,7 @@ import {
   type ApiNotification,
   type AuthUser,
 } from "@/shared/api";
-import type { Request } from "../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 import {
   ADMIN_APPROVALS_PATH,
   ADMIN_DOCUMENT_MANAGEMENT_PATH,

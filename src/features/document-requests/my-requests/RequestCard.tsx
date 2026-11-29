@@ -11,8 +11,8 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { getStatusClass } from "../../../Utils/Resident/MyRequestLogic";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import { getStatusClass } from "./MyRequestLogic";
+import type { Request } from "@/features/document-requests/DashboardType";
 import RequestDetailsModal from "./RequestDetailsModal";
 import EditRequestModal from "./EditRequestModal";
 import DeleteRequestModal from "./DeleteRequestModal";

@@ -22,8 +22,8 @@ import {
   formatManilaDateTime,
   formatPickupDate,
 } from "@/shared/lib/manilaTime";
-import type { RequestStatus } from "../../../Types/Resident/DashboardType";
-import "../../../Styles/Resident/Components/RequestDetailsModal.css";
+import type { RequestStatus } from "@/features/document-requests/DashboardType";
+import "@/features/document-requests/my-requests/RequestDetailsModal.css";
 import "../../../Styles/Resident/Components/PickupDetailsModal.css";
 
 type PickupDetailsModalProps = {

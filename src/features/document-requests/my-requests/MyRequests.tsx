@@ -1,26 +1,26 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "@/shared/styles/resident/Dashboard.css";
-import "../../../Styles/Resident/Pages/MyRequests.css";
+import "./MyRequests.css";
 import type {
   Request,
   RequestStatus,
-} from "../../../Types/Resident/DashboardType";
+} from "@/features/document-requests/DashboardType";
 import type { AuthUser } from "@/shared/api";
 import Sidebar from "@/shared/layout/resident/Sidebar";
-import RequestsHeader from "../../../components/Resident/MyRequests/RequestsHeader";
-import RequestStats from "../../../components/Resident/MyRequests/RequestStats";
-import RequestsToolbar from "../../../components/Resident/MyRequests/RequestsToolbar";
-import RequestsTabs from "../../../components/Resident/MyRequests/RequestsTabs";
-import RequestsSearch from "../../../components/Resident/MyRequests/RequestsSearch";
-import RequestsList from "../../../components/Resident/MyRequests/RequestsList";
+import RequestsHeader from "./RequestsHeader";
+import RequestStats from "./RequestStats";
+import RequestsToolbar from "./RequestsToolbar";
+import RequestsTabs from "./RequestsTabs";
+import RequestsSearch from "./RequestsSearch";
+import RequestsList from "./RequestsList";
 import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
 import {
   readRequestsTab,
   selectRequestsTab,
   subscribeRequestsTab,
   type RequestsTab,
-} from "../../../Utils/Resident/requestsTab";
+} from "./requestsTab";
 import { POTHOLE_DETECTION_PATH } from "@/shared/lib/routePaths";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 

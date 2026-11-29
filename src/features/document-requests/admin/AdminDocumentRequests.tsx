@@ -1,7 +1,7 @@
 import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
 import "@/shared/styles/admin/AdminResidents.css";
-import "../../../Styles/Admin/Pages/AdminDocumentRequests.css";
+import "./AdminDocumentRequests.css";
 import {
   useCallback,
   useEffect,
@@ -16,7 +16,7 @@ import {
   fetchAdminDashboard,
   fetchAdminDocumentRequests,
 } from "@/shared/api";
-import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import {
   ADMIN_DOCUMENT_REQUESTS_PATH,
@@ -25,19 +25,19 @@ import {
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
-import DocumentRequestsToolbar from "../../../components/Admin/AdminDocumentRequests/DocumentRequestsToolbar";
-import DocumentRequestsTable from "../../../components/Admin/AdminDocumentRequests/DocumentRequestsTable";
-import RequestDetailsView from "../../../components/Admin/AdminDocumentRequests/RequestDetailsView";
+import DocumentRequestsToolbar from "./DocumentRequestsToolbar";
+import DocumentRequestsTable from "./DocumentRequestsTable";
+import RequestDetailsView from "./RequestDetailsView";
 import {
   DEFAULT_DOCUMENT_REQUESTS_FILTERS,
   filterDocumentRequests,
   findRequestChanges,
   snapshotRequests,
-} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+} from "./AdminDocumentRequestsLogic";
 import type {
   DocumentRequestsFiltersState,
   RequestSnapshot,
-} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+} from "./AdminDocumentRequestsLogic";
 
 const TOAST_DURATION_MS = 5000;
 const HIGHLIGHT_DURATION_MS = 8000;

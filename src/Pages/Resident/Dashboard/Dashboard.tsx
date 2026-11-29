@@ -1,5 +1,5 @@
 import "@/shared/styles/resident/Dashboard.css";
-import type { Request } from "../../../Types/Resident/DashboardType";
+import type { Request } from "@/features/document-requests/DashboardType";
 import type { ApiNotification, AuthUser } from "@/shared/api";
 import Sidebar from "@/shared/layout/resident/Sidebar";
 import Topbar from "@/shared/layout/resident/Topbar";

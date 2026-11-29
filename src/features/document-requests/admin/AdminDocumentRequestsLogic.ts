@@ -1,6 +1,6 @@
-import type { AdminDocumentRequest } from "../../Types/Admin/AdminDocumentRequestsType";
-import { getRequestStatusMeta } from "./AdminResidentsLogic";
-import type { ResidentStatusMeta } from "./AdminResidentsLogic";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
+import { getRequestStatusMeta } from "@/Utils/Admin/AdminResidentsLogic";
+import type { ResidentStatusMeta } from "@/Utils/Admin/AdminResidentsLogic";
 
 export type DocumentRequestsFiltersState = {
   search: string;

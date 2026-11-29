@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import "../../../Styles/Admin/Pages/AdminRequestHistory.css";
+import "@/features/document-requests/admin-history/AdminRequestHistory.css";
 import "@/shared/components/DatePickerInput.css";
 import type {
   AdminRegistration,

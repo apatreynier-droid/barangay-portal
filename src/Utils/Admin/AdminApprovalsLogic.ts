@@ -1,4 +1,4 @@
-import type { AdminDocumentRequest } from "../../Types/Admin/AdminDocumentRequestsType";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
 
 export const PENDING_STATUS = "Pending";
 

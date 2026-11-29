@@ -6,14 +6,14 @@ import {
   fetchRequestDetail,
   type RequestDetail,
 } from "@/shared/api";
-import { getStatusClass } from "../../../Utils/Resident/DashboardLogic";
+import { getStatusClass } from "@/Utils/Resident/DashboardLogic";
 import { withPickupTime } from "@/shared/lib/pickupTime";
 import {
   formatManilaDateTime as formatDateTime,
   formatPickupDate,
 } from "@/shared/lib/manilaTime";
-import type { Request } from "../../../Types/Resident/DashboardType";
-import "../../../Styles/Resident/Components/RequestDetailsModal.css";
+import type { Request } from "@/features/document-requests/DashboardType";
+import "./RequestDetailsModal.css";
 
 type RequestDetailsModalProps = {
   request: Request;

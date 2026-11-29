@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import type { AdminDocumentRequestDetail } from "../../../Types/Admin/AdminDocumentRequestsType";
+import type { AdminDocumentRequestDetail } from "@/features/document-requests/AdminDocumentRequestsType";
 import { fetchAdminDocumentRequestDetail } from "@/shared/api";
 import {
   formatFee,
   formatSubmittedDateTime,
   getDocumentRequestStatusMeta,
-} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+} from "./AdminDocumentRequestsLogic";
 import { withPickupTime } from "@/shared/lib/pickupTime";
 import AdminActionsPanel from "./AdminActionsPanel";
 import RequestAttachmentCard from "./RequestAttachmentCard";

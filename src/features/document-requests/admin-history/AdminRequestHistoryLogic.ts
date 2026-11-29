@@ -1,6 +1,6 @@
-import type { AdminRequestHistoryEntry } from "../../Types/Admin/AdminRequestHistoryType";
-import { getRequestStatusMeta } from "./AdminResidentsLogic";
-import type { ResidentStatusMeta } from "./AdminResidentsLogic";
+import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
+import { getRequestStatusMeta } from "@/Utils/Admin/AdminResidentsLogic";
+import type { ResidentStatusMeta } from "@/Utils/Admin/AdminResidentsLogic";
 
 export type AdminRequestHistoryFiltersState = {
   search: string;

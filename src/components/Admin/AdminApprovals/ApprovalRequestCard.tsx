@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Eye } from "lucide-react";
-import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
+import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
 import {
   formatFee,
   formatSubmittedDateTime,
-} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+} from "@/features/document-requests/admin/AdminDocumentRequestsLogic";
 import { updateAdminDocumentRequest } from "@/shared/api";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
 import RequestReviewDetailsModal from "./RequestReviewDetailsModal";

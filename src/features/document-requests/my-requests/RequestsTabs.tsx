@@ -1,4 +1,4 @@
-import type { RequestsTab } from "../../../Utils/Resident/requestsTab";
+import type { RequestsTab } from "./requestsTab";
 export type { RequestsTab };
 
 type RequestsTabsProps = {
