@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
-import "../../../Styles/Admin/Components/ResidentStatusConfirmModal.css";
-import useModalBehavior from "./useModalBehavior";
+import "@/Styles/Admin/Components/ResidentStatusConfirmModal.css";
+import useModalBehavior from "@/components/Admin/AdminPotholeManagement/useModalBehavior";
 import {
   MAX_POTHOLE_REMARK_LENGTH,
   POTHOLE_ACTION_META,
-} from "../../../Utils/Admin/AdminPotholeManagementLogic";
-import type { PotholeAction } from "../../../Types/Admin/AdminPotholeManagementType";
+} from "./AdminPotholeManagementLogic";
+import type { PotholeAction } from "@/features/potholes/AdminPotholeManagementType";
 
 type PotholeConfirmModalProps = {
   action: PotholeAction;

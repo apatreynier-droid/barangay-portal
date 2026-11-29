@@ -3,7 +3,7 @@ import type {
   PotholeDetectionStatus,
   PotholeLocationSource,
   PotholeStatus,
-} from "../Admin/AdminPotholeManagementType";
+} from "./AdminPotholeManagementType";
 
 /** A resident's own report (GET/POST /api/pothole-reports). */
 export type ResidentPotholeReport = {

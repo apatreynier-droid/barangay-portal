@@ -1,7 +1,7 @@
 import {
   UNSPECIFIED_PUROK,
   type PotholeSummary,
-} from "../../../Types/Admin/AdminPotholeManagementType";
+} from "@/features/potholes/AdminPotholeManagementType";
 
 type PotholePurokSummaryProps = {
   summary: PotholeSummary;

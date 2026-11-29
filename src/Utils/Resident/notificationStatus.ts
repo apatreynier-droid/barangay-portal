@@ -1,5 +1,5 @@
 import type { ApiNotification } from "../Shared/api";
-import { STATUS_DISPLAY } from "./potholeReportDisplay";
+import { STATUS_DISPLAY } from "@/features/potholes/resident/potholeReportDisplay";
 
 export type NotificationStatusTone = "success" | "info" | "warning" | "error";
 

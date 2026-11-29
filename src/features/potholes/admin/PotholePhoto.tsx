@@ -1,5 +1,5 @@
 import { ImageOff, LoaderCircle, RefreshCw } from "lucide-react";
-import type { PotholePhotoState } from "../../../Utils/Admin/potholePhotoCache";
+import type { PotholePhotoState } from "./potholePhotoCache";
 
 type PotholePhotoProps = {
   state: PotholePhotoState;

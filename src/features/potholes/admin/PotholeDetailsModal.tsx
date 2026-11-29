@@ -4,7 +4,7 @@ import { Download, Expand, MapPin, RefreshCw, X } from "lucide-react";
 import PotholeMap from "./PotholeMap";
 import PotholePhoto from "./PotholePhoto";
 import PotholeStatusBadge from "./PotholeStatusBadge";
-import useModalBehavior from "./useModalBehavior";
+import useModalBehavior from "@/components/Admin/AdminPotholeManagement/useModalBehavior";
 import {
   MAX_POTHOLE_REMARK_LENGTH,
   POTHOLE_ACTION_META,
@@ -23,15 +23,15 @@ import {
   getPotholeLocationSourceLabel,
   hasPotholeCoordinates,
   isLowPotholeAccuracy,
-} from "../../../Utils/Admin/AdminPotholeManagementLogic";
-import { usePotholePhoto } from "../../../Utils/Admin/potholePhotoCache";
+} from "./AdminPotholeManagementLogic";
+import { usePotholePhoto } from "./potholePhotoCache";
 import type {
   PotholeAction,
   PotholeHistoryEntry,
   PotholeNearbyReport,
   PotholePhotoKind,
   PotholeReport,
-} from "../../../Types/Admin/AdminPotholeManagementType";
+} from "@/features/potholes/AdminPotholeManagementType";
 
 const ImagePreview = ({
   report,

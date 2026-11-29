@@ -1,9 +1,9 @@
-import potholeIcon from "../../../assets/icons/pothole.png";
-import hourglassIcon from "../../../assets/icons/hourglass.png";
-import acceptIcon from "../../../assets/icons/accept.png";
-import loadingIcon from "../../../assets/icons/loading.png";
-import stampIcon from "../../../assets/icons/stamp.png";
-import type { PotholeSummary } from "../../../Types/Admin/AdminPotholeManagementType";
+import potholeIcon from "@/assets/icons/pothole.png";
+import hourglassIcon from "@/assets/icons/hourglass.png";
+import acceptIcon from "@/assets/icons/accept.png";
+import loadingIcon from "@/assets/icons/loading.png";
+import stampIcon from "@/assets/icons/stamp.png";
+import type { PotholeSummary } from "@/features/potholes/AdminPotholeManagementType";
 
 const PotholeStatsGrid = ({ summary }: { summary: PotholeSummary }) => {
   const { stats } = summary;

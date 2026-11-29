@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, ImageOff, LoaderCircle, Scan, X } from "lucide-react";
-import { fetchMyPotholePhoto } from "../../../Utils/Shared/api";
+import { fetchMyPotholePhoto } from "@/Utils/Shared/api";
 import {
   STATUS_DISPLAY,
   describeReportLocation,
   formatReportDateTime,
-} from "../../../Utils/Resident/potholeReportDisplay";
-import type { PotholePhotoKind } from "../../../Types/Admin/AdminPotholeManagementType";
-import type { ResidentPotholeReport } from "../../../Types/Resident/PotholeReportType";
+} from "./potholeReportDisplay";
+import type { PotholePhotoKind } from "@/features/potholes/AdminPotholeManagementType";
+import type { ResidentPotholeReport } from "@/features/potholes/PotholeReportType";
 
 type PhotoState =
   | { status: "loading" }

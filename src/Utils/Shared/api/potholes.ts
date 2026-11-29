@@ -7,12 +7,12 @@ import type {
   ApiPotholePriorityItem,
   PotholePhotoKind,
   PotholeStatus,
-} from "../../../Types/Admin/AdminPotholeManagementType";
+} from "@/features/potholes/AdminPotholeManagementType";
 import { ApiError, authedFetch, parseErrorMessage, readJson } from "./client";
 import type {
   NewPotholeReport,
   ResidentPotholeReport,
-} from "../../../Types/Resident/PotholeReportType";
+} from "@/features/potholes/PotholeReportType";
 
 /**
  * Sends a resident's pothole report (multipart): photo, typed location and,

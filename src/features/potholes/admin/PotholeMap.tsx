@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import type { PotholeReport } from "../../../Types/Admin/AdminPotholeManagementType";
+import type { PotholeReport } from "@/features/potholes/AdminPotholeManagementType";
 import {
   POTHOLE_STATUS_META,
   displayPurok,
@@ -10,13 +10,13 @@ import {
   formatPotholeDetection,
   getOutsideBarangayWarning,
   hasPotholeCoordinates,
-} from "../../../Utils/Admin/AdminPotholeManagementLogic";
-import { loadPotholePhotoUrl } from "../../../Utils/Admin/potholePhotoCache";
+} from "./AdminPotholeManagementLogic";
+import { loadPotholePhotoUrl } from "./potholePhotoCache";
 import {
   LAGAB_CENTER,
   OSM_ATTRIBUTION,
   OSM_TILE_URL,
-} from "../../../Utils/Shared/mapConfig";
+} from "@/Utils/Shared/mapConfig";
 
 const DEFAULT_ZOOM = 14;
 /** Keeps a single marker (or a tight cluster) from zooming in too far. */

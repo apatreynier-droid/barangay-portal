@@ -5,7 +5,7 @@ import {
   LAGAB_CENTER,
   OSM_ATTRIBUTION,
   OSM_TILE_URL,
-} from "../../../Utils/Shared/mapConfig";
+} from "@/Utils/Shared/mapConfig";
 
 const DEFAULT_ZOOM = 15;
 const POINT_ZOOM = 18;

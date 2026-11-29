@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { fetchAdminPotholePhoto } from "../Shared/api";
-import type { PotholePhotoKind } from "../../Types/Admin/AdminPotholeManagementType";
+import { fetchAdminPotholePhoto } from "@/Utils/Shared/api";
+import type { PotholePhotoKind } from "@/features/potholes/AdminPotholeManagementType";
 
 /**
  * Object-URL cache for pothole photos on the Admin page. Photos come from an

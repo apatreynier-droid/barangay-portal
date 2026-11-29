@@ -1,5 +1,5 @@
-import type { PotholeStatus } from "../../Types/Admin/AdminPotholeManagementType";
-import type { ResidentPotholeReport } from "../../Types/Resident/PotholeReportType";
+import type { PotholeStatus } from "@/features/potholes/AdminPotholeManagementType";
+import type { ResidentPotholeReport } from "@/features/potholes/PotholeReportType";
 
 export const STATUS_DISPLAY: Record<
   PotholeStatus,

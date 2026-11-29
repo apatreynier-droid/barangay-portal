@@ -1,4 +1,4 @@
-import { toUtcTimestamp } from "./AdminDashboardLogic";
+import { toUtcTimestamp } from "@/Utils/Admin/AdminDashboardLogic";
 import {
   UNSPECIFIED_PUROK,
   type ApiAdminPotholeReport,
@@ -13,7 +13,7 @@ import {
   type PotholeSortState,
   type PotholeSummary,
   type PotholeStatus,
-} from "../../Types/Admin/AdminPotholeManagementType";
+} from "@/features/potholes/AdminPotholeManagementType";
 
 /* -------------------------------------------------------------------------- */
 /*  Constants                                                                 */

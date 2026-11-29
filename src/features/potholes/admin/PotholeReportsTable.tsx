@@ -13,13 +13,13 @@ import {
   getPageNumbers,
   hasPotholeCoordinates,
   isLowPotholeAccuracy,
-} from "../../../Utils/Admin/AdminPotholeManagementLogic";
-import { usePotholePhoto } from "../../../Utils/Admin/potholePhotoCache";
+} from "./AdminPotholeManagementLogic";
+import { usePotholePhoto } from "./potholePhotoCache";
 import type {
   PotholeReport,
   PotholeSortKey,
   PotholeSortState,
-} from "../../../Types/Admin/AdminPotholeManagementType";
+} from "@/features/potholes/AdminPotholeManagementType";
 
 const COLUMNS: { label: string; sortKey?: PotholeSortKey }[] = [
   { label: "Report ID", sortKey: "id" },

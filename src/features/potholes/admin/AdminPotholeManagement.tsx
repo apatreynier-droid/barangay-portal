@@ -1,8 +1,8 @@
-import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminLogs.css";
-import "../../../Styles/Admin/Pages/AdminResidents.css";
-import "../../../Styles/Admin/Pages/AdminPotholeManagement.css";
+import { useLiveRefresh, useLiveVersion } from "@/Utils/Shared/liveUpdates";
+import "@/Styles/Admin/Pages/AdminDashboard.css";
+import "@/Styles/Admin/Pages/AdminLogs.css";
+import "@/Styles/Admin/Pages/AdminResidents.css";
+import "./AdminPotholeManagement.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import {
@@ -15,19 +15,19 @@ import {
   retryAdminPotholeDetection,
   setAdminPotholeDuplicate,
   updateAdminPotholeStatus,
-} from "../../../Utils/Shared/api";
-import type { AuthUser } from "../../../Utils/Shared/api";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
-import PotholeConfirmModal from "../../../components/Admin/AdminPotholeManagement/PotholeConfirmModal";
-import PotholeDetailsModal from "../../../components/Admin/AdminPotholeManagement/PotholeDetailsModal";
-import PotholeMap from "../../../components/Admin/AdminPotholeManagement/PotholeMap";
-import PotholePriorityList from "../../../components/Admin/AdminPotholeManagement/PotholePriorityList";
-import PotholePurokSummary from "../../../components/Admin/AdminPotholeManagement/PotholePurokSummary";
-import PotholeReportsTable from "../../../components/Admin/AdminPotholeManagement/PotholeReportsTable";
-import PotholeStatsGrid from "../../../components/Admin/AdminPotholeManagement/PotholeStatsGrid";
-import PotholeToolbar from "../../../components/Admin/AdminPotholeManagement/PotholeToolbar";
+} from "@/Utils/Shared/api";
+import type { AuthUser } from "@/Utils/Shared/api";
+import { getPortalProfileName } from "@/Utils/Admin/AdminDisplay";
+import AdminSidebar from "@/components/Admin/AdminDashboard/AdminSidebar";
+import AdminTopbar from "@/components/Admin/AdminDashboard/AdminTopbar";
+import PotholeConfirmModal from "./PotholeConfirmModal";
+import PotholeDetailsModal from "./PotholeDetailsModal";
+import PotholeMap from "./PotholeMap";
+import PotholePriorityList from "./PotholePriorityList";
+import PotholePurokSummary from "./PotholePurokSummary";
+import PotholeReportsTable from "./PotholeReportsTable";
+import PotholeStatsGrid from "./PotholeStatsGrid";
+import PotholeToolbar from "./PotholeToolbar";
 import {
   DEFAULT_POTHOLE_FILTERS,
   DEFAULT_POTHOLE_PAGE_SIZE,
@@ -43,8 +43,8 @@ import {
   mapApiPotholeReport,
   mapApiPotholeSummary,
   sortPotholeReports,
-} from "../../../Utils/Admin/AdminPotholeManagementLogic";
-import { releasePotholePhotos } from "../../../Utils/Admin/potholePhotoCache";
+} from "./AdminPotholeManagementLogic";
+import { releasePotholePhotos } from "./potholePhotoCache";
 import type {
   PotholeAction,
   PotholeFilters,
@@ -55,9 +55,9 @@ import type {
   PotholeSortKey,
   PotholeSortState,
   PotholeSummary,
-} from "../../../Types/Admin/AdminPotholeManagementType";
-import { isAdministrator } from "../../../Utils/Shared/routePaths";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+} from "@/features/potholes/AdminPotholeManagementType";
+import { isAdministrator } from "@/Utils/Shared/routePaths";
+import useResponsiveSidebar from "@/Utils/Shared/useResponsiveSidebar";
 
 const TOAST_DURATION_MS = 5000;
 

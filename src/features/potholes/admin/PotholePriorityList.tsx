@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import PotholeStatusBadge from "./PotholeStatusBadge";
-import { fetchAdminPotholePriority } from "../../../Utils/Shared/api";
-import { toUtcTimestamp } from "../../../Utils/Admin/AdminDashboardLogic";
+import { fetchAdminPotholePriority } from "@/Utils/Shared/api";
+import { toUtcTimestamp } from "@/Utils/Admin/AdminDashboardLogic";
 import type {
   ApiPotholePriorityItem,
   PotholeReport,
-} from "../../../Types/Admin/AdminPotholeManagementType";
+} from "@/features/potholes/AdminPotholeManagementType";
 
 const SHORT_LIST_SIZE = 5;
 const DAY_MS = 86_400_000;

@@ -12,25 +12,25 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import Sidebar from "../../../components/Resident/Dashboard/Sidebar";
-import Topbar from "../../../components/Resident/Dashboard/Topbar";
-import PotholeDetectionResult from "../../../components/Resident/PotholeDetection/PotholeDetectionResult";
-import { RESIDENT_ROLE_LABEL } from "../../../Utils/Resident/ResidentDisplay";
+import Sidebar from "@/components/Resident/Dashboard/Sidebar";
+import Topbar from "@/components/Resident/Dashboard/Topbar";
+import PotholeDetectionResult from "./PotholeDetectionResult";
+import { RESIDENT_ROLE_LABEL } from "@/Utils/Resident/ResidentDisplay";
 import {
   STATUS_DISPLAY,
   describeReportDetection,
   describeReportLocation,
   formatReportDate,
-} from "../../../Utils/Resident/potholeReportDisplay";
+} from "./potholeReportDisplay";
 import useGpsCapture, {
   LOW_GPS_ACCURACY_M,
-} from "../../../Utils/Resident/useGpsCapture";
+} from "./useGpsCapture";
 import {
   fetchMyPotholeReports,
   submitPotholeReport,
-} from "../../../Utils/Shared/api";
-import { STANDARDIZED_PUROKS } from "../../../Utils/Shared/puroks";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+} from "@/Utils/Shared/api";
+import { STANDARDIZED_PUROKS } from "@/Utils/Shared/puroks";
+import useResponsiveSidebar from "@/Utils/Shared/useResponsiveSidebar";
 import {
   RESIDENT_HOME_PATH,
   RESIDENT_MY_REQUESTS_PATH,
@@ -38,15 +38,15 @@ import {
   RESIDENT_REQUEST_HISTORY_PATH,
   NOTIFICATIONS_PATH,
   POTHOLE_DETECTION_PATH,
-} from "../../../Utils/Shared/routePaths";
+} from "@/Utils/Shared/routePaths";
 import type {
   CapturedLocation,
   ResidentPotholeReport,
-} from "../../../Types/Resident/PotholeReportType";
-import { useLiveRefresh } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Resident/Components/ResidentTopBar.css";
-import "../../../Styles/Resident/Pages/Dashboard.css";
-import "../../../Styles/Resident/Pages/PotholeDetection.css";
+} from "@/features/potholes/PotholeReportType";
+import { useLiveRefresh } from "@/Utils/Shared/liveUpdates";
+import "@/Styles/Resident/Components/ResidentTopBar.css";
+import "@/Styles/Resident/Pages/Dashboard.css";
+import "./PotholeDetection.css";
 
 type PotholeDetectionProps = {
   user: {
@@ -70,7 +70,7 @@ type LocationMode = "gps" | "manual";
 // Leaflet is only downloaded when a map is actually shown.
 const LocationPickerMap = lazy(
   () =>
-    import("../../../components/Resident/PotholeDetection/LocationPickerMap"),
+    import("./LocationPickerMap"),
 );
 
 const MapFallback = () => (

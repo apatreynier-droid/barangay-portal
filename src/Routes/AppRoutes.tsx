@@ -17,7 +17,7 @@ import MyRequests from "../Pages/Resident/MyRequests/MyRequests";
 import RequestHistory from "../Pages/Resident/RequestHistory/RequestHistory";
 import NotificationPage from "../Pages/Resident/Notification/NotificationPage";
 import RequestDocumentPage from "../Pages/Resident/RequestDocument/RequestDocumentPage";
-import PotholeDetection from "../Pages/Resident/PotholeDetection/PotholeDetection";
+import PotholeDetection from "@/features/potholes/resident/PotholeDetection";
 import ForgotPasswordPage from "../Pages/ForgotPassword/ForgotPasswordPage";
 import ResetPasswordPage from "../Pages/ResetPassword/ResetPasswordPage";
 import {
@@ -69,7 +69,7 @@ import {
 
 // Loaded on demand so the map library is only downloaded by those who open it.
 const AdminPotholeManagement = lazy(
-  () => import("../Pages/Admin/AdminPotholeManagement/AdminPotholeManagement"),
+  () => import("@/features/potholes/admin/AdminPotholeManagement"),
 );
 
 /**
