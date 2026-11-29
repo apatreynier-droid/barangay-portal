@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Power } from "lucide-react";
-import LogoutConfirmation from "../LogoutConfirmation/LogoutConfirmation";
-import "../../Styles/Shared/Components/SidebarUserFooter.css";
+import LogoutConfirmation from "./LogoutConfirmation";
+import "./SidebarUserFooter.css";
 
 type SidebarUserFooterProps = {
   firstName: string;

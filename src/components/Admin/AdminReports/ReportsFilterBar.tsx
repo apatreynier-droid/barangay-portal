@@ -1,4 +1,4 @@
-import DatePickerInput from "../../Shared/DatePickerInput";
+import DatePickerInput from "@/shared/components/DatePickerInput";
 import type {
   AdminReportsQuery,
   ReportGranularity,

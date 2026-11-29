@@ -4,7 +4,7 @@ import {
   REPORT_PRINT_GROUPS,
   type ReportPrintSection,
 } from "../../../Utils/Admin/reportPrintSections";
-import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 
 type PrintOptionsDialogProps = {
   /** The sections ticked when the dialog opens (the last choice). */

@@ -7,7 +7,7 @@ import type {
 import {
   fetchResidentDetail,
   updateResidentStatus,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import ResidentProfileCard from "./ResidentProfileCard";
 import ResidentPersonalInfo from "./ResidentPersonalInfo";
 import ResidentRequestHistory from "./ResidentRequestHistory";

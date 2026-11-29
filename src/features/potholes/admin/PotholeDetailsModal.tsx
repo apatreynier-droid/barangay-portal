@@ -4,7 +4,7 @@ import { Download, Expand, MapPin, RefreshCw, X } from "lucide-react";
 import PotholeMap from "./PotholeMap";
 import PotholePhoto from "./PotholePhoto";
 import PotholeStatusBadge from "./PotholeStatusBadge";
-import useModalBehavior from "@/components/Admin/AdminPotholeManagement/useModalBehavior";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 import {
   MAX_POTHOLE_REMARK_LENGTH,
   POTHOLE_ACTION_META,

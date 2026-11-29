@@ -11,7 +11,7 @@ from mysql.connector import MySQLConnection
 logger = logging.getLogger(__name__)
 
 
-#: Frontend route the emailed reset link points at (see src/Utils/Shared/routePaths.ts).
+#: Frontend route the emailed reset link points at (see src/shared/lib/routePaths.ts).
 FRONTEND_RESET_PASSWORD_PATH = "/reset-password"
 
 

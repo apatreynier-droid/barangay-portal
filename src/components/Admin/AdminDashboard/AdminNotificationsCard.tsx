@@ -1,6 +1,6 @@
 import filesIcon from "../../../assets/icons/files.png";
 import type { AdminActivityEntry } from "../../../Types/Admin/AdminDashboardType";
-import type { ApiNotification } from "../../../Utils/Shared/api";
+import type { ApiNotification } from "@/shared/api";
 import {
   formatRelativeTime,
   toUtcTimestamp,

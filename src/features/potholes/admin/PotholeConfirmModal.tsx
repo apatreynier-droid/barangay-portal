@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import "@/Styles/Admin/Components/ResidentStatusConfirmModal.css";
-import useModalBehavior from "@/components/Admin/AdminPotholeManagement/useModalBehavior";
+import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 import {
   MAX_POTHOLE_REMARK_LENGTH,
   POTHOLE_ACTION_META,

@@ -1,18 +1,18 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Sidebar from "../../../components/Resident/Dashboard/Sidebar";
+import Sidebar from "@/shared/layout/resident/Sidebar";
 import type { Request } from "../../../Types/Resident/DashboardType";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import { getStatusClass } from "../../../Utils/Resident/DashboardLogic";
 import { formatDate } from "../../../Utils/Resident/RequestHistory";
-import { RESIDENT_ROLE_LABEL } from "../../../Utils/Resident/ResidentDisplay";
+import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
 import {
   POTHOLE_DETECTION_PATH,
   RESIDENT_REQUEST_HISTORY_PATH,
-} from "../../../Utils/Shared/routePaths";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
-import MobileLogoutButton from "../../../components/Shared/MobileLogoutButton";
-import "../../../Styles/Resident/Pages/Dashboard.css";
+} from "@/shared/lib/routePaths";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
+import MobileLogoutButton from "@/shared/components/MobileLogoutButton";
+import "@/shared/styles/resident/Dashboard.css";
 import "../../../Styles/Resident/Pages/RequestHistory.css";
 
 type RequestHistoryProps = {

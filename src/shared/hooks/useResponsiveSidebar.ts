@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 /**
  * Breakpoint (px) below which the sidebars behave as slide-in drawers
  * instead of the persistent icon rail. Must match the `@media (max-width:
- * 768px)` drawer rules in src/Styles/responsive.css.
+ * 768px)` drawer rules in src/shared/styles/responsive.css.
  */
 export const MOBILE_DRAWER_BREAKPOINT = "(max-width: 768px)";
 

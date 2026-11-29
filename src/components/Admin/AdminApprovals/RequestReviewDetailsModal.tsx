@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import "../../../Styles/Admin/Components/ResidentStatusConfirmModal.css";
+import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
 import type {
   AdminDocumentRequest,
   AdminDocumentRequestDetail,
 } from "../../../Types/Admin/AdminDocumentRequestsType";
-import { fetchAdminDocumentRequestDetail } from "../../../Utils/Shared/api";
+import { fetchAdminDocumentRequestDetail } from "@/shared/api";
 import {
   formatFee,
   formatSubmittedDateTime,
 } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
-import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 import RequestAttachmentCard from "../AdminDocumentRequests/RequestAttachmentCard";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
 import { DetailSection } from "./RegistrationDetailsModal";

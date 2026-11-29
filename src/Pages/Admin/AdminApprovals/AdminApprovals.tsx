@@ -1,20 +1,20 @@
-import { useLiveRefresh } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminResidents.css";
+import { useLiveRefresh } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
+import "@/shared/styles/admin/AdminResidents.css";
 import "../../../Styles/Admin/Pages/AdminDocumentRequests.css";
 import "../../../Styles/Admin/Pages/AdminApprovals.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import {
   fetchPendingRequestQueue,
   fetchRegistrations,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
 import type { AdminRegistration } from "../../../Types/Admin/AdminRegistrationsType";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import ApprovalRequestCard from "../../../components/Admin/AdminApprovals/ApprovalRequestCard";
 import RegistrationApprovals from "../../../components/Admin/AdminApprovals/RegistrationApprovals";
 import {

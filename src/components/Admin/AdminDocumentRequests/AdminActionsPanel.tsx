@@ -3,9 +3,9 @@ import type {
   AdminDocumentRequestActionPayload,
   AdminDocumentRequestDetail,
 } from "../../../Types/Admin/AdminDocumentRequestsType";
-import { updateAdminDocumentRequest } from "../../../Utils/Shared/api";
-import { toTimeInputValue } from "../../../Utils/Shared/pickupTime";
-import DatePickerInput from "../../Shared/DatePickerInput";
+import { updateAdminDocumentRequest } from "@/shared/api";
+import { toTimeInputValue } from "@/shared/lib/pickupTime";
+import DatePickerInput from "@/shared/components/DatePickerInput";
 
 type AdminActionsPanelProps = {
   request: AdminDocumentRequestDetail;

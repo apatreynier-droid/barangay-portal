@@ -1,4 +1,4 @@
-import menuIcon from "../../assets/icons/menu.png";
+import menuIcon from "@/assets/icons/menu.png";
 
 type MobileMenuButtonProps = {
   onOpen: () => void;

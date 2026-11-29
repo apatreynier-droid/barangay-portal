@@ -1,4 +1,4 @@
-import type { AuthUser } from "../Shared/api";
+import type { AuthUser } from "@/shared/api";
 
 // Display name shown for the administrator throughout the Admin Portal
 // (sidebar, topbar/profile, and page headings). Intentionally independent

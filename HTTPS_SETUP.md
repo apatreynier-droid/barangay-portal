@@ -17,7 +17,7 @@ Browser ──HTTPS──► Vite :5173   (pages, JS)
 ```
 
 The frontend works out the API address by itself
-(`src/Utils/Shared/api/client.ts`): it uses **the same protocol and host as the page**,
+(`src/shared/api/client.ts`): it uses **the same protocol and host as the page**,
 on port 8000. So `https://localhost:5173` calls `https://localhost:8000`, and
 `https://192.168.1.25:5173` on a phone calls `https://192.168.1.25:8000`. No API
 URLs are hard-coded anywhere, which also rules out mixed-content errors.

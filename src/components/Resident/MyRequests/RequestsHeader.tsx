@@ -1,8 +1,8 @@
-import "../../../Styles/Resident/Components/ResidentTopBar.css";
+import "@/shared/layout/resident/ResidentTopBar.css";
 
 import { Bell } from "lucide-react";
-import MobileLogoutButton from "../../Shared/MobileLogoutButton";
-import ThemeToggle from "../../Shared/ThemeToggle";
+import MobileLogoutButton from "@/shared/components/MobileLogoutButton";
+import ThemeToggle from "@/shared/components/ThemeToggle";
 
 type RequestsHeaderProps = {
   firstName: string;

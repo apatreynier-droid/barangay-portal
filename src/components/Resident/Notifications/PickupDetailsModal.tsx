@@ -15,13 +15,13 @@ import {
   ApiError,
   fetchRequestDetail,
   type RequestDetail,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import { getStatusClass } from "../../../Utils/Resident/DashboardLogic";
-import { formatPickupTime } from "../../../Utils/Shared/pickupTime";
+import { formatPickupTime } from "@/shared/lib/pickupTime";
 import {
   formatManilaDateTime,
   formatPickupDate,
-} from "../../../Utils/Shared/manilaTime";
+} from "@/shared/lib/manilaTime";
 import type { RequestStatus } from "../../../Types/Resident/DashboardType";
 import "../../../Styles/Resident/Components/RequestDetailsModal.css";
 import "../../../Styles/Resident/Components/PickupDetailsModal.css";

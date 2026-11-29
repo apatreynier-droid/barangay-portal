@@ -1,19 +1,19 @@
-import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminUserManagement.css";
 import { useCallback, useEffect, useState } from "react";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import {
   fetchAdminDashboard,
   fetchStaffAccounts,
   resetStaffPassword,
   updateStaffAccountStatus,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type { AdminStaffAccount } from "../../../Types/Admin/AdminUserManagementType";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import StaffAccountsTable from "../../../components/Admin/AdminUserManagement/StaffAccountsTable";
 import StaffFormModal from "../../../components/Admin/AdminUserManagement/StaffFormModal";
 import StaffActionConfirmModal from "../../../components/Admin/AdminUserManagement/StaffActionConfirmModal";

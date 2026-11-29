@@ -33,9 +33,9 @@ import {
   moveIsoByDays,
   moveIsoByMonths,
   parseDateText,
-} from "../../Utils/Shared/DatePickerLogic";
-import calendarIcon from "../../assets/icons/calendar.png";
-import "../../Styles/Shared/Components/DatePickerInput.css";
+} from "./DatePickerLogic";
+import calendarIcon from "@/assets/icons/calendar.png";
+import "./DatePickerInput.css";
 
 /* -------------------------------------------------------------------------- */
 /*  Types and icons                                                           */

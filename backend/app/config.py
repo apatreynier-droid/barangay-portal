@@ -156,7 +156,7 @@ class Settings:
     pothole_report_max_per_hour: int = int(os.getenv("POTHOLE_REPORT_MAX_PER_HOUR", "30"))
     # GPS stored inside a photo can be old or from elsewhere, so it is used only
     # when it is this close to the barangay. Live device GPS is not limited.
-    # The default center matches LAGAB_CENTER in src/Utils/Shared/mapConfig.ts.
+    # The default center matches LAGAB_CENTER in src/shared/lib/mapConfig.ts.
     barangay_center_latitude: float = float(os.getenv("BARANGAY_CENTER_LATITUDE", "7.6691215"))
     barangay_center_longitude: float = float(os.getenv("BARANGAY_CENTER_LONGITUDE", "126.0648858"))
     photo_gps_max_distance_km: float = float(os.getenv("PHOTO_GPS_MAX_DISTANCE_KM", "25"))

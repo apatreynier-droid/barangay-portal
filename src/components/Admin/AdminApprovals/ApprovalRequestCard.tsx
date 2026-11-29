@@ -5,7 +5,7 @@ import {
   formatFee,
   formatSubmittedDateTime,
 } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
-import { updateAdminDocumentRequest } from "../../../Utils/Shared/api";
+import { updateAdminDocumentRequest } from "@/shared/api";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
 import RequestReviewDetailsModal from "./RequestReviewDetailsModal";
 

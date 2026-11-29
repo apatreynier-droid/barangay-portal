@@ -33,7 +33,7 @@ from .email_templates import SCHEDULE_SET, SCHEDULE_UPDATED, format_pickup_time
 
 logger = logging.getLogger(__name__)
 
-#: Resident "My Requests" page (src/Utils/Shared/routePaths.ts), linked from
+#: Resident "My Requests" page (src/shared/lib/routePaths.ts), linked from
 #: the status emails. Signed-out residents are sent to the login page first.
 FRONTEND_MY_REQUESTS_PATH = "/myRequests"
 

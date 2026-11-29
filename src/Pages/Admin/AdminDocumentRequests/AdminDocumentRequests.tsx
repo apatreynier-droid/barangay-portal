@@ -1,6 +1,6 @@
-import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminResidents.css";
+import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
+import "@/shared/styles/admin/AdminResidents.css";
 import "../../../Styles/Admin/Pages/AdminDocumentRequests.css";
 import {
   useCallback,
@@ -11,20 +11,20 @@ import {
   useState,
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import {
   fetchAdminDashboard,
   fetchAdminDocumentRequests,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import {
   ADMIN_DOCUMENT_REQUESTS_PATH,
   isAdministrator,
-} from "../../../Utils/Shared/routePaths";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
+} from "@/shared/lib/routePaths";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import DocumentRequestsToolbar from "../../../components/Admin/AdminDocumentRequests/DocumentRequestsToolbar";
 import DocumentRequestsTable from "../../../components/Admin/AdminDocumentRequests/DocumentRequestsTable";
 import RequestDetailsView from "../../../components/Admin/AdminDocumentRequests/RequestDetailsView";

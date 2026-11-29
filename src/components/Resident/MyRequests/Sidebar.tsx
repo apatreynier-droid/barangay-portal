@@ -1,10 +1,10 @@
-import "../../../Styles/Resident/Components/ResidentSidebar.css";
+import "@/shared/layout/resident/ResidentSidebar.css";
 
 import wingsLogo from "../../../assets/logo-256.png";
 import ADashIcon from "../../../assets/icons/ADash.png";
 import requestIcon from "../../../assets/icons/DR.png";
 import notificationIcon from "../../../assets/icons/notification-bell.png";
-import SidebarUserFooter from "../../SidebarUserFooter/SidebarUserFooter";
+import SidebarUserFooter from "@/shared/components/SidebarUserFooter";
 
 type SidebarProps = {
   onBackToDashboard: () => void;

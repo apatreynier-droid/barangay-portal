@@ -21,25 +21,25 @@ import {
   UserPlus,
   type LucideIcon,
 } from "lucide-react";
-import { useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminNotification.css";
-import type { ApiNotification, AuthUser } from "../../../Utils/Shared/api";
+import type { ApiNotification, AuthUser } from "@/shared/api";
 import {
   ApiError,
   fetchAdminDashboard,
   markAllNotificationsRead,
   markNotificationRead,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import { formatManilaDateTime } from "../../../Utils/Admin/AdminRegistrationsLogic";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import {
   formatRelativeTime,
   toUtcTimestamp,
 } from "../../../Utils/Admin/AdminDashboardLogic";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 
 type AdminNotificationProps = {
   user: AuthUser;

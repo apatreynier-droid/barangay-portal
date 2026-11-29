@@ -1,21 +1,21 @@
-import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminResidents.css";
+import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
+import "@/shared/styles/admin/AdminResidents.css";
 import "../../../Styles/Admin/Pages/AdminRequestHistory.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import {
   fetchAdminDashboard,
   fetchAdminRequestHistory,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type { AdminRequestHistoryEntry } from "../../../Types/Admin/AdminRequestHistoryType";
 import {
   ADMIN_DISPLAY_NAME,
   getPortalProfileName,
-} from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
+} from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import {
   DEFAULT_ADMIN_REQUEST_HISTORY_FILTERS,
   REQUEST_HISTORY_STATUS_OPTIONS,
@@ -25,8 +25,8 @@ import {
   getUniqueHistoryDocuments,
 } from "../../../Utils/Admin/AdminRequestHistoryLogic";
 import type { AdminRequestHistoryFiltersState } from "../../../Utils/Admin/AdminRequestHistoryLogic";
-import DatePickerInput from "../../../components/Shared/DatePickerInput";
-import "../../../Styles/Shared/Components/DatePickerInput.css";
+import DatePickerInput from "@/shared/components/DatePickerInput";
+import "@/shared/components/DatePickerInput.css";
 
 type AdminRequestHistoryProps = {
   user: AuthUser;

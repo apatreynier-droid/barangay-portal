@@ -41,7 +41,7 @@ from .email_templates import EVENT_APPROVED, EVENT_REGISTERED, EVENT_REJECTED
 
 logger = logging.getLogger(__name__)
 
-#: Frontend route the approval email links to (see src/Utils/Shared/routePaths.ts).
+#: Frontend route the approval email links to (see src/shared/lib/routePaths.ts).
 FRONTEND_LOGIN_PATH = "/login"
 
 #: The account status each email describes. Anything else makes it outdated.

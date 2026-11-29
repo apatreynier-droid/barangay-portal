@@ -10,9 +10,9 @@ import {
   X,
 } from "lucide-react";
 import type { AdminRequestAttachment } from "../../../Types/Admin/AdminDocumentRequestsType";
-import { fetchAdminRequestAttachment } from "../../../Utils/Shared/api";
+import { fetchAdminRequestAttachment } from "@/shared/api";
 import { formatSubmittedDateTime } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
-import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 
 type RequestAttachmentCardProps = {
   requestId: number;

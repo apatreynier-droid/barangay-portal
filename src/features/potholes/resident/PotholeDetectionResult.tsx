@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, ImageOff, LoaderCircle, Scan, X } from "lucide-react";
-import { fetchMyPotholePhoto } from "@/Utils/Shared/api";
+import { fetchMyPotholePhoto } from "@/shared/api";
 import {
   STATUS_DISPLAY,
   describeReportLocation,

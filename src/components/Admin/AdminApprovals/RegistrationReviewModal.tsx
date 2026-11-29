@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import "../../../Styles/Admin/Components/ResidentStatusConfirmModal.css";
-import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
+import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 import { CheckCircle, XCircle } from "lucide-react";
 import { ApproveIcon, RejectIcon } from "./ApprovalIcons";
 

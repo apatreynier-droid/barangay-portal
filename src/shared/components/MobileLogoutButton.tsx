@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { LogOut } from "lucide-react";
-import LogoutConfirmation from "../LogoutConfirmation/LogoutConfirmation";
+import LogoutConfirmation from "./LogoutConfirmation";
 
 type MobileLogoutButtonProps = {
   onLogout: () => void;

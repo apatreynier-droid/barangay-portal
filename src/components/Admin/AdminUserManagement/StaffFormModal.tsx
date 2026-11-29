@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "../../../Styles/Admin/Components/StaffFormModal.css";
-import PasswordToggle from "../../Shared/PasswordToggle";
+import PasswordToggle from "@/shared/components/PasswordToggle";
 import type {
   AdminStaffAccount,
   AdminStaffAccountStatus,
@@ -14,7 +14,7 @@ import {
   getStaffRoleMeta,
   validateStaffForm,
 } from "../../../Utils/Admin/AdminUserManagementLogic";
-import { ApiError, createStaffAccount, updateStaffAccount } from "../../../Utils/Shared/api";
+import { ApiError, createStaffAccount, updateStaffAccount } from "@/shared/api";
 
 type StaffFormModalProps = {
   /** "create" renders the Add Staff form, "edit" the Edit Staff form. */

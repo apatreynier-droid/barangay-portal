@@ -2,7 +2,7 @@ from __future__ import annotations
 
 #: Single source of truth for the seven standardized Purok names (backend).
 #: Do not maintain a separate list elsewhere; the frontend mirror is
-#: src/Utils/Shared/puroks.ts.
+#: src/shared/lib/puroks.ts.
 STANDARDIZED_PUROKS: tuple[str, ...] = (
     "Purok - 1",
     "Purok - 2",

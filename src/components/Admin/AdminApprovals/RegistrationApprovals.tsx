@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import "../../../Styles/Admin/Pages/AdminRequestHistory.css";
-import "../../../Styles/Shared/Components/DatePickerInput.css";
+import "@/shared/components/DatePickerInput.css";
 import type {
   AdminRegistration,
   AdminRegistrationActionResult,
@@ -10,13 +10,13 @@ import {
   approveRegistration,
   rejectRegistration,
   retryRegistrationEmail,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import {
   DEFAULT_REGISTRATION_FILTERS,
   filterRegistrations,
   REGISTRATION_STATUS_OPTIONS,
 } from "../../../Utils/Admin/AdminRegistrationsLogic";
-import DatePickerInput from "../../Shared/DatePickerInput";
+import DatePickerInput from "@/shared/components/DatePickerInput";
 import RegistrationCard from "./RegistrationCard";
 import RegistrationDetailsModal from "./RegistrationDetailsModal";
 import RegistrationReviewModal, {

@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { LogOut } from "lucide-react";
-import "../../Styles/Shared/Components/LogoutConfirmation.css";
+import "./LogoutConfirmation.css";
 
 type LogoutConfirmationProps = {
   isOpen: boolean;

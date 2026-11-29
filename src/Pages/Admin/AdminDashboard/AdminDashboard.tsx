@@ -1,14 +1,14 @@
-import { useLiveRefresh } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveRefresh } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import { useCallback, useEffect, useState } from "react";
-import type { ApiNotification, AuthUser } from "../../../Utils/Shared/api";
-import { fetchAdminDashboard } from "../../../Utils/Shared/api";
+import type { ApiNotification, AuthUser } from "@/shared/api";
+import { fetchAdminDashboard } from "@/shared/api";
 import type { AdminDashboardData } from "../../../Types/Admin/AdminDashboardType";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
-import { isAdministrator } from "../../../Utils/Shared/routePaths";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
+import { isAdministrator } from "@/shared/lib/routePaths";
 import type { AdminStatusFilter } from "../../../Utils/Admin/AdminDashboardLogic";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import AdminStatusStrip from "../../../components/Admin/AdminDashboard/AdminStatusStrip";
 import AdminStatsGrid from "../../../components/Admin/AdminDashboard/AdminStatsGrid";
 import MonthlyRequestsChart from "../../../components/Admin/AdminDashboard/MonthlyRequestsChart";
@@ -24,7 +24,7 @@ import {
   formatCount,
   formatManilaDateTime,
 } from "../../../Utils/Admin/AdminAnalyticsDisplay";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 
 type AdminDashboardProps = {
   user: AuthUser;

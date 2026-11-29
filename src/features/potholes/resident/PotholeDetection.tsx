@@ -12,10 +12,10 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
-import Sidebar from "@/components/Resident/Dashboard/Sidebar";
-import Topbar from "@/components/Resident/Dashboard/Topbar";
+import Sidebar from "@/shared/layout/resident/Sidebar";
+import Topbar from "@/shared/layout/resident/Topbar";
 import PotholeDetectionResult from "./PotholeDetectionResult";
-import { RESIDENT_ROLE_LABEL } from "@/Utils/Resident/ResidentDisplay";
+import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
 import {
   STATUS_DISPLAY,
   describeReportDetection,
@@ -28,9 +28,9 @@ import useGpsCapture, {
 import {
   fetchMyPotholeReports,
   submitPotholeReport,
-} from "@/Utils/Shared/api";
-import { STANDARDIZED_PUROKS } from "@/Utils/Shared/puroks";
-import useResponsiveSidebar from "@/Utils/Shared/useResponsiveSidebar";
+} from "@/shared/api";
+import { STANDARDIZED_PUROKS } from "@/shared/lib/puroks";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import {
   RESIDENT_HOME_PATH,
   RESIDENT_MY_REQUESTS_PATH,
@@ -38,14 +38,14 @@ import {
   RESIDENT_REQUEST_HISTORY_PATH,
   NOTIFICATIONS_PATH,
   POTHOLE_DETECTION_PATH,
-} from "@/Utils/Shared/routePaths";
+} from "@/shared/lib/routePaths";
 import type {
   CapturedLocation,
   ResidentPotholeReport,
 } from "@/features/potholes/PotholeReportType";
-import { useLiveRefresh } from "@/Utils/Shared/liveUpdates";
-import "@/Styles/Resident/Components/ResidentTopBar.css";
-import "@/Styles/Resident/Pages/Dashboard.css";
+import { useLiveRefresh } from "@/shared/lib/liveUpdates";
+import "@/shared/layout/resident/ResidentTopBar.css";
+import "@/shared/styles/resident/Dashboard.css";
 import "./PotholeDetection.css";
 
 type PotholeDetectionProps = {

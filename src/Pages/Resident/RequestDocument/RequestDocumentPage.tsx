@@ -10,24 +10,24 @@ import {
   Send,
   Trash2,
 } from "lucide-react";
-import Sidebar from "../../../components/Resident/Dashboard/Sidebar";
+import Sidebar from "@/shared/layout/resident/Sidebar";
 import {
   ApiError,
   createDocumentRequestWithAttachment,
   fetchDocumentTypes,
   type DocumentTypeOption,
   type AuthUser,
-} from "../../../Utils/Shared/api";
-import { RESIDENT_ROLE_LABEL } from "../../../Utils/Resident/ResidentDisplay";
+} from "@/shared/api";
+import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
 import {
   POTHOLE_DETECTION_PATH,
   RESIDENT_REQUEST_DOCUMENT_PATH,
-} from "../../../Utils/Shared/routePaths";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
-import MobileLogoutButton from "../../../components/Shared/MobileLogoutButton";
-import ThemeToggle from "../../../components/Shared/ThemeToggle";
-import "../../../Styles/Resident/Components/ResidentTopBar.css";
-import "../../../Styles/Resident/Pages/Dashboard.css";
+} from "@/shared/lib/routePaths";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
+import MobileLogoutButton from "@/shared/components/MobileLogoutButton";
+import ThemeToggle from "@/shared/components/ThemeToggle";
+import "@/shared/layout/resident/ResidentTopBar.css";
+import "@/shared/styles/resident/Dashboard.css";
 import "../../../Styles/Resident/Pages/RequestDocumentPage.css";
 
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];

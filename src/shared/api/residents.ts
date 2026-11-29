@@ -5,7 +5,7 @@ import type {
   AdminResidentAccountStatus,
   AdminResidentDetail,
   AdminResidentUpdatePayload,
-} from "../../../Types/Admin/AdminResidentsType";
+} from "@/Types/Admin/AdminResidentsType";
 import { ApiError, authedFetch, parseErrorMessage } from "./client";
 
 export const fetchResidents = async (): Promise<AdminResident[]> => {

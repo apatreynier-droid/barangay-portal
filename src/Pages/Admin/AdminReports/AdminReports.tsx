@@ -1,14 +1,14 @@
-import { useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminReports.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import {
   ApiError,
   fetchAdminDashboard,
   fetchAdminReports,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type {
   AdminReportsData,
   AdminReportsQuery,
@@ -16,10 +16,10 @@ import type {
 import {
   getPortalProfileName,
   getPortalRoleLabel,
-} from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+} from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import ReportsStatsGrid from "../../../components/Admin/AdminReports/ReportsStatsGrid";
 import MonthlyVolumeLineChart from "../../../components/Admin/AdminReports/MonthlyVolumeLineChart";
 import ResidentsByPurokChart from "../../../components/Admin/AdminReports/ResidentsByPurokChart";

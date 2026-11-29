@@ -16,7 +16,7 @@ import {
   LAGAB_CENTER,
   OSM_ATTRIBUTION,
   OSM_TILE_URL,
-} from "@/Utils/Shared/mapConfig";
+} from "@/shared/lib/mapConfig";
 
 const DEFAULT_ZOOM = 14;
 /** Keeps a single marker (or a tight cluster) from zooming in too far. */

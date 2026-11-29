@@ -1,5 +1,5 @@
-import DatePickerInput from "@/components/Shared/DatePickerInput";
-import { STANDARDIZED_PUROKS } from "@/Utils/Shared/puroks";
+import DatePickerInput from "@/shared/components/DatePickerInput";
+import { STANDARDIZED_PUROKS } from "@/shared/lib/puroks";
 import {
   POTHOLE_STATUSES,
   POTHOLE_STATUS_META,

@@ -17,7 +17,7 @@ import {
   User,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import PasswordToggle from "../Shared/PasswordToggle";
+import PasswordToggle from "@/shared/components/PasswordToggle";
 
 import type {
   CreateAccountFormData,
@@ -33,10 +33,10 @@ import {
   getCreateAccountError,
   getCreateAccountErrorField,
 } from "../../Utils/Auth/CreateAccountLogic";
-import { purokOptions } from "../../Utils/Shared/puroks";
+import { purokOptions } from "@/shared/lib/puroks";
 
-import DatePickerInput from "../Shared/DatePickerInput";
-import "../../Styles/Shared/Components/DatePickerInput.css";
+import DatePickerInput from "@/shared/components/DatePickerInput";
+import "@/shared/components/DatePickerInput.css";
 
 import "../../Styles/Shared/Components/CreateAccountForm.css";
 

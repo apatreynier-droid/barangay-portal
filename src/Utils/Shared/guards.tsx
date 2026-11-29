@@ -7,8 +7,8 @@ import {
   isAdministrator,
   LOGIN_PATH,
   RESIDENT_HOME_PATH,
-} from "./routePaths";
-import type { AuthUser } from "./api";
+} from "@/shared/lib/routePaths";
+import type { AuthUser } from "@/shared/api";
 
 type GuardProps = {
   user: AuthUser | null;

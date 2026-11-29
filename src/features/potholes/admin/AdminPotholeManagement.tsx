@@ -1,7 +1,7 @@
-import { useLiveRefresh, useLiveVersion } from "@/Utils/Shared/liveUpdates";
-import "@/Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import "@/Styles/Admin/Pages/AdminLogs.css";
-import "@/Styles/Admin/Pages/AdminResidents.css";
+import "@/shared/styles/admin/AdminResidents.css";
 import "./AdminPotholeManagement.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
@@ -15,11 +15,11 @@ import {
   retryAdminPotholeDetection,
   setAdminPotholeDuplicate,
   updateAdminPotholeStatus,
-} from "@/Utils/Shared/api";
-import type { AuthUser } from "@/Utils/Shared/api";
-import { getPortalProfileName } from "@/Utils/Admin/AdminDisplay";
-import AdminSidebar from "@/components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "@/components/Admin/AdminDashboard/AdminTopbar";
+} from "@/shared/api";
+import type { AuthUser } from "@/shared/api";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import PotholeConfirmModal from "./PotholeConfirmModal";
 import PotholeDetailsModal from "./PotholeDetailsModal";
 import PotholeMap from "./PotholeMap";
@@ -56,8 +56,8 @@ import type {
   PotholeSortState,
   PotholeSummary,
 } from "@/features/potholes/AdminPotholeManagementType";
-import { isAdministrator } from "@/Utils/Shared/routePaths";
-import useResponsiveSidebar from "@/Utils/Shared/useResponsiveSidebar";
+import { isAdministrator } from "@/shared/lib/routePaths";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 
 const TOAST_DURATION_MS = 5000;
 

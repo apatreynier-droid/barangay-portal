@@ -10,7 +10,7 @@ import {
   matchesAdminStatusFilter,
   type AdminStatusFilter,
 } from "../../../Utils/Admin/AdminDashboardLogic";
-import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 
 type AdminRecentRequestsModalProps = {
   /** Latest requests (from GET /api/admin/dashboard). */

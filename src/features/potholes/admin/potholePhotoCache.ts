@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchAdminPotholePhoto } from "@/Utils/Shared/api";
+import { fetchAdminPotholePhoto } from "@/shared/api";
 import type { PotholePhotoKind } from "@/features/potholes/AdminPotholeManagementType";
 
 /**

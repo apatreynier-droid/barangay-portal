@@ -1,9 +1,9 @@
-import "../../../Styles/Resident/Components/ResidentTopBar.css";
+import "./ResidentTopBar.css";
 
 import { Bell } from "lucide-react";
 import { useLocation } from "react-router-dom";
-import MobileLogoutButton from "../../Shared/MobileLogoutButton";
-import ThemeToggle from "../../Shared/ThemeToggle";
+import MobileLogoutButton from "@/shared/components/MobileLogoutButton";
+import ThemeToggle from "@/shared/components/ThemeToggle";
 import {
   LEGACY_RESIDENT_HOME_PATH,
   NOTIFICATIONS_PATH,
@@ -12,7 +12,7 @@ import {
   RESIDENT_MY_REQUESTS_PATH,
   RESIDENT_REQUEST_DOCUMENT_PATH,
   RESIDENT_REQUEST_HISTORY_PATH,
-} from "../../../Utils/Shared/routePaths";
+} from "@/shared/lib/routePaths";
 
 type TopbarProps = {
   unreadCount?: number;

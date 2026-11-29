@@ -4,8 +4,8 @@ import { ApiError, authedFetch, parseErrorMessage } from "./client";
 import type {
   Request,
   RequestStatus,
-} from "../../../Types/Resident/DashboardType";
-import { withPickupTime } from "../pickupTime";
+} from "@/Types/Resident/DashboardType";
+import { withPickupTime } from "@/shared/lib/pickupTime";
 
 export type ApiRequest = {
   id: number;

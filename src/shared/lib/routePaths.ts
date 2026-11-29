@@ -1,4 +1,4 @@
-import type { AuthUser } from "./api";
+import type { AuthUser } from "@/shared/api";
 
 export const LOGIN_PATH = "/login";
 export const CREATE_ACCOUNT_PATH = "/create-account";

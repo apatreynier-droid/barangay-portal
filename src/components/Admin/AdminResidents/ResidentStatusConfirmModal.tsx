@@ -1,4 +1,4 @@
-import "../../../Styles/Admin/Components/ResidentStatusConfirmModal.css";
+import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
 
 type ResidentStatusConfirmModalProps = {
   mode: "deactivate" | "activate";

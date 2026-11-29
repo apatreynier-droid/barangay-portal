@@ -19,7 +19,7 @@ from app.security import hash_password  # noqa: E402
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@barangaylagab.com")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "Admin@123")
 # Shown as the generic "Administrator" across the portal (see
-# src/Utils/Admin/AdminDisplay.ts), so the profile keeps an empty last name.
+# src/shared/layout/admin/AdminDisplay.ts), so the profile keeps an empty last name.
 ADMIN_FIRST_NAME = "Administrator"
 ADMIN_LAST_NAME = ""
 

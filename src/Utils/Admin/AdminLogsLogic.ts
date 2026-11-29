@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { AdminActivityLog } from "../../Types/Admin/AdminLogsType";
-import { ADMIN_DISPLAY_NAME } from "./AdminDisplay";
+import { ADMIN_DISPLAY_NAME } from "@/shared/layout/admin/AdminDisplay";
 
 export type ActivityLogsFiltersState = {
   search: string;

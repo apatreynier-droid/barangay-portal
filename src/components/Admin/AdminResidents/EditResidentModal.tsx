@@ -4,11 +4,11 @@ import type {
   AdminResidentDetail,
   AdminResidentUpdatePayload,
 } from "../../../Types/Admin/AdminResidentsType";
-import { updateResident } from "../../../Utils/Shared/api";
-import { purokOptions } from "../../../Utils/Shared/puroks";
+import { updateResident } from "@/shared/api";
+import { purokOptions } from "@/shared/lib/puroks";
 import calendarIcon from "../../../assets/icons/calendar.png";
-import { openNativeDatePicker } from "../../Shared/openNativeDatePicker";
-import "../../../Styles/Shared/Components/DatePickerInput.css";
+import { openNativeDatePicker } from "@/shared/components/openNativeDatePicker";
+import "@/shared/components/DatePickerInput.css";
 
 type EditResidentModalProps = {
   resident: AdminResidentDetail;

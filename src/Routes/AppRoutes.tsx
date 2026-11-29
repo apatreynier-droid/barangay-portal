@@ -30,7 +30,7 @@ import {
   watchForChanges,
   type ApiNotification,
   type AuthUser,
-} from "../Utils/Shared/api";
+} from "@/shared/api";
 import type { Request } from "../Types/Resident/DashboardType";
 import {
   ADMIN_APPROVALS_PATH,
@@ -56,8 +56,8 @@ import {
   RESIDENT_REQUEST_HISTORY_PATH,
   RESET_PASSWORD_PATH,
   POTHOLE_DETECTION_PATH,
-} from "../Utils/Shared/routePaths";
-import { announceLiveUpdate } from "../Utils/Shared/liveUpdates";
+} from "@/shared/lib/routePaths";
+import { announceLiveUpdate } from "@/shared/lib/liveUpdates";
 import {
   HomeRoute,
   PublicOnly,

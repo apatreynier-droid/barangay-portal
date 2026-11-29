@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import "../../../Styles/Admin/Components/ResidentStatusConfirmModal.css";
+import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
 import type { AdminRegistration } from "../../../Types/Admin/AdminRegistrationsType";
 import {
   formatManilaDateTime,
@@ -7,7 +7,7 @@ import {
   getRegistrationStatusMeta,
   PENDING_REGISTRATION_STATUS,
 } from "../../../Utils/Admin/AdminRegistrationsLogic";
-import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
+import useModalBehavior from "@/shared/hooks/useModalBehavior";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
 
 type RegistrationDetailsModalProps = {

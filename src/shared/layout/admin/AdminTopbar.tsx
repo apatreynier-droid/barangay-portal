@@ -1,7 +1,7 @@
-import "../../../Styles/Admin/Components/AdminTopBar.css";
+import "./AdminTopBar.css";
 
-import MobileMenuButton from "../../Shared/MobileMenuButton";
-import notificationIcon from "../../../assets/icons/notification-bell.png";
+import MobileMenuButton from "@/shared/components/MobileMenuButton";
+import notificationIcon from "@/assets/icons/notification-bell.png";
 
 type AdminTopbarProps = {
   fullName: string;

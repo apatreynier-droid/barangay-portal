@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "../../../Styles/Resident/Components/ResidentSidebar.css";
+import "./ResidentSidebar.css";
 
 import {
   AlertTriangle,
@@ -14,14 +14,14 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import wingsLogo from "../../../assets/logo-256.png";
-import SidebarUserFooter from "../../SidebarUserFooter/SidebarUserFooter";
+import wingsLogo from "@/assets/logo-256.png";
+import SidebarUserFooter from "@/shared/components/SidebarUserFooter";
 import {
   readRequestsTab,
   selectRequestsTab,
   subscribeRequestsTab,
   type RequestsTab,
-} from "../../../Utils/Resident/requestsTab";
+} from "@/Utils/Resident/requestsTab";
 
 type SidebarProps = {
   firstName: string;

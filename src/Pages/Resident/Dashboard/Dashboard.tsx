@@ -1,19 +1,19 @@
-import "../../../Styles/Resident/Pages/Dashboard.css";
+import "@/shared/styles/resident/Dashboard.css";
 import type { Request } from "../../../Types/Resident/DashboardType";
-import type { ApiNotification, AuthUser } from "../../../Utils/Shared/api";
-import Sidebar from "../../../components/Resident/Dashboard/Sidebar";
-import Topbar from "../../../components/Resident/Dashboard/Topbar";
+import type { ApiNotification, AuthUser } from "@/shared/api";
+import Sidebar from "@/shared/layout/resident/Sidebar";
+import Topbar from "@/shared/layout/resident/Topbar";
 import WelcomeCard from "../../../components/Resident/Dashboard/WelcomeCard";
 import StatsGrid from "../../../components/Resident/Dashboard/StatsGrid";
 import RecentRequests from "../../../components/Resident/Dashboard/RecentRequests";
 import QuickActions from "../../../components/Resident/Dashboard/QuickActions";
 import { useNavigate } from "react-router-dom";
-import { RESIDENT_ROLE_LABEL } from "../../../Utils/Resident/ResidentDisplay";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import {
   POTHOLE_DETECTION_PATH,
   RESIDENT_REQUEST_HISTORY_PATH,
-} from "../../../Utils/Shared/routePaths";
+} from "@/shared/lib/routePaths";
 
 type DashboardProps = {
   user: AuthUser;

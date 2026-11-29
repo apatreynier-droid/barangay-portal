@@ -5,7 +5,7 @@ import type {
   AdminStaffAccountStatus,
   AdminStaffCreatePayload,
   AdminStaffUpdatePayload,
-} from "../../../Types/Admin/AdminUserManagementType";
+} from "@/Types/Admin/AdminUserManagementType";
 import { ApiError, authedFetch, parseErrorMessage } from "./client";
 
 export const fetchStaffAccounts = async (): Promise<AdminStaffAccount[]> => {

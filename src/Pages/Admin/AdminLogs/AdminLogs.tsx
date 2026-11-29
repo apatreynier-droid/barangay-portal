@@ -1,13 +1,13 @@
-import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminLogs.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { AuthUser } from "../../../Utils/Shared/api";
-import { fetchAdminDashboard, fetchActivityLogs } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
+import { fetchAdminDashboard, fetchActivityLogs } from "@/shared/api";
 import type { AdminActivityLog } from "../../../Types/Admin/AdminLogsType";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import ActivityLogsToolbar from "../../../components/Admin/AdminLogs/ActivityLogsToolbar";
 import ActivityLogsTable from "../../../components/Admin/AdminLogs/ActivityLogsTable";
 import {
@@ -15,7 +15,7 @@ import {
   filterActivityLogs,
 } from "../../../Utils/Admin/AdminLogsLogic";
 import type { ActivityLogsFiltersState } from "../../../Utils/Admin/AdminLogsLogic";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 
 type AdminLogsProps = {
   user: AuthUser;

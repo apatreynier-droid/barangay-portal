@@ -7,7 +7,7 @@ import {
   ApiError,
   registerUser,
   type RegistrationResult,
-} from "../Shared/api";
+} from "@/shared/api";
 
 /** Digits in a mobile number, e.g. 09171234567. Same rule as the backend. */
 export const MOBILE_NUMBER_LENGTH = 11;

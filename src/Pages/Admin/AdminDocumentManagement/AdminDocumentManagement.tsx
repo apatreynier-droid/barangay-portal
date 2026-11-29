@@ -1,20 +1,20 @@
-import { useLiveVersion } from "../../../Utils/Shared/liveUpdates";
-import "../../../Styles/Admin/Pages/AdminDashboard.css";
+import { useLiveVersion } from "@/shared/lib/liveUpdates";
+import "@/shared/styles/admin/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminDocumentManagement.css";
 import { useCallback, useEffect, useState } from "react";
 import { Eye, FileDown, Printer } from "lucide-react";
-import type { AuthUser } from "../../../Utils/Shared/api";
+import type { AuthUser } from "@/shared/api";
 import {
   fetchAdminDashboard,
   fetchAdminRequestHistory,
   fetchDocumentTypes,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type { AdminRequestHistoryEntry } from "../../../Types/Admin/AdminRequestHistoryType";
-import type { DocumentTypeOption } from "../../../Utils/Shared/api";
-import { getPortalProfileName } from "../../../Utils/Admin/AdminDisplay";
-import AdminSidebar from "../../../components/Admin/AdminDashboard/AdminSidebar";
-import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
-import useResponsiveSidebar from "../../../Utils/Shared/useResponsiveSidebar";
+import type { DocumentTypeOption } from "@/shared/api";
+import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
+import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
+import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
+import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import {
   ensureIssuanceRecordPrintable,
   getDocumentTemplateMeta,

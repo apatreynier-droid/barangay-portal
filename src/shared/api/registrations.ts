@@ -3,7 +3,7 @@
 import type {
   AdminRegistration,
   AdminRegistrationActionResult,
-} from "../../../Types/Admin/AdminRegistrationsType";
+} from "@/Types/Admin/AdminRegistrationsType";
 import { ApiError, authedFetch, parseErrorMessage } from "./client";
 
 export const fetchRegistrations = async (): Promise<AdminRegistration[]> => {

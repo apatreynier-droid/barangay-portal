@@ -1,13 +1,13 @@
 /** Admin dashboard, reports and activity logs. */
 
-import type { AdminActivityLog } from "../../../Types/Admin/AdminLogsType";
+import type { AdminActivityLog } from "@/Types/Admin/AdminLogsType";
 import type {
   AdminDashboardData,
-} from "../../../Types/Admin/AdminDashboardType";
+} from "@/Types/Admin/AdminDashboardType";
 import type {
   AdminReportsData,
   AdminReportsQuery,
-} from "../../../Types/Admin/AdminReportsType";
+} from "@/Types/Admin/AdminReportsType";
 import { ApiError, authedFetch, parseErrorMessage } from "./client";
 
 export const fetchAdminDashboard = async (): Promise<AdminDashboardData> => {

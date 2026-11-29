@@ -4,7 +4,7 @@ import {
   ApiError,
   mapApiRequest,
   updateDocumentRequest,
-} from "../../../Utils/Shared/api";
+} from "@/shared/api";
 import type { Request } from "../../../Types/Resident/DashboardType";
 import "../../../Styles/Resident/Components/EditRequestModal.css";
 
