@@ -1,10 +1,10 @@
-import type { AdminActivityLog } from "../../../Types/Admin/AdminLogsType";
+import type { AdminActivityLog } from "./AdminLogsType";
 import {
   formatLogActorName,
   formatLogActorRole,
   formatLogTimestamp,
   getActivityLogTypeMeta,
-} from "../../../Utils/Admin/AdminLogsLogic";
+} from "./AdminLogsLogic";
 
 type ActivityLogsTableProps = {
   logs: AdminActivityLog[];

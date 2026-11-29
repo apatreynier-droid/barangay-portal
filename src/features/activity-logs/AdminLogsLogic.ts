@@ -9,7 +9,7 @@ import {
   Trash2,
   type LucideIcon,
 } from "lucide-react";
-import type { AdminActivityLog } from "../../Types/Admin/AdminLogsType";
+import type { AdminActivityLog } from "./AdminLogsType";
 import { ADMIN_DISPLAY_NAME } from "@/shared/layout/admin/AdminDisplay";
 
 export type ActivityLogsFiltersState = {

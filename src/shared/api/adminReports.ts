@@ -1,6 +1,6 @@
 /** Admin dashboard, reports and activity logs. */
 
-import type { AdminActivityLog } from "@/Types/Admin/AdminLogsType";
+import type { AdminActivityLog } from "@/features/activity-logs/AdminLogsType";
 import type {
   AdminDashboardData,
 } from "@/features/dashboard/admin/AdminDashboardType";

@@ -1,6 +1,6 @@
 import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
-import "@/Styles/Admin/Pages/AdminLogs.css";
+import "@/features/activity-logs/AdminLogs.css";
 import "@/shared/styles/admin/AdminResidents.css";
 import "./AdminPotholeManagement.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
