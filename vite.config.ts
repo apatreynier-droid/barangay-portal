@@ -78,6 +78,8 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
+    // "@/..." imports start at src/ (see also tsconfig.app.json).
+    resolve: { alias: { '@': resolve(projectRoot, 'src') } },
     server: {
       https,
       // Listen on every network interface so phones on the same network can
