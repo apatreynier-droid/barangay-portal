@@ -1,7 +1,7 @@
 import { ArrowDownAZ, ArrowUpDown, ArrowUpZA } from "lucide-react";
-import { getUniquePuroks } from "../../../Utils/Admin/AdminResidentsLogic";
-import type { ResidentsSortOrder } from "../../../Utils/Admin/AdminResidentsLogic";
-import type { AdminResident } from "../../../Types/Admin/AdminResidentsType";
+import { getUniquePuroks } from "./AdminResidentsLogic";
+import type { ResidentsSortOrder } from "./AdminResidentsLogic";
+import type { AdminResident } from "./AdminResidentsType";
 
 const SORT_BUTTON_META = {
   default: { label: "Sort by name", Icon: ArrowUpDown },

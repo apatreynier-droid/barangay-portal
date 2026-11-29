@@ -1,4 +1,4 @@
-import type { AdminResidentDetail } from "../../../Types/Admin/AdminResidentsType";
+import type { AdminResidentDetail } from "./AdminResidentsType";
 
 type ResidentPersonalInfoProps = {
   resident: AdminResidentDetail;

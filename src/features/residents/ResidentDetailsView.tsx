@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type {
   AdminResidentAccountStatus,
   AdminResidentDetail,
-} from "../../../Types/Admin/AdminResidentsType";
+} from "./AdminResidentsType";
 import {
   fetchResidentDetail,
   updateResidentStatus,

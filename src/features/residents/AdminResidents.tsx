@@ -4,25 +4,25 @@ import "@/shared/styles/admin/AdminResidents.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "@/shared/api";
 import { fetchAdminDashboard, fetchResidents } from "@/shared/api";
-import type { AdminResident } from "../../../Types/Admin/AdminResidentsType";
+import type { AdminResident } from "./AdminResidentsType";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import { isAdministrator } from "@/shared/lib/routePaths";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
-import ResidentsToolbar from "../../../components/Admin/AdminResidents/ResidentsToolbar";
-import ResidentsTable from "../../../components/Admin/AdminResidents/ResidentsTable";
-import ResidentDetailsView from "../../../components/Admin/AdminResidents/ResidentDetailsView";
+import ResidentsToolbar from "./ResidentsToolbar";
+import ResidentsTable from "./ResidentsTable";
+import ResidentDetailsView from "./ResidentDetailsView";
 import {
   DEFAULT_RESIDENTS_FILTERS,
   NEXT_RESIDENTS_SORT,
   filterResidents,
   sortResidents,
-} from "../../../Utils/Admin/AdminResidentsLogic";
+} from "./AdminResidentsLogic";
 import type {
   ResidentsFiltersState,
   ResidentsSortOrder,
-} from "../../../Utils/Admin/AdminResidentsLogic";
+} from "./AdminResidentsLogic";
 
 type AdminResidentsProps = {
   user: AuthUser;

@@ -1,4 +1,4 @@
-import type { AdminResident } from "../../Types/Admin/AdminResidentsType";
+import type { AdminResident } from "./AdminResidentsType";
 
 export type ResidentsFiltersState = {
   search: string;

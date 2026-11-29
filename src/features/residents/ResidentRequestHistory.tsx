@@ -1,8 +1,8 @@
-import type { AdminResidentDetail } from "../../../Types/Admin/AdminResidentsType";
+import type { AdminResidentDetail } from "./AdminResidentsType";
 import {
   formatRegisteredDate,
   getRequestStatusMeta,
-} from "../../../Utils/Admin/AdminResidentsLogic";
+} from "./AdminResidentsLogic";
 
 type ResidentRequestHistoryProps = {
   resident: AdminResidentDetail;

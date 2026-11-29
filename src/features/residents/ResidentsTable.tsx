@@ -1,10 +1,10 @@
-import type { AdminResident } from "../../../Types/Admin/AdminResidentsType";
+import type { AdminResident } from "./AdminResidentsType";
 import {
   formatRegisteredDate,
   getAvatarClass,
   getResidentInitials,
   getResidentStatusMeta,
-} from "../../../Utils/Admin/AdminResidentsLogic";
+} from "./AdminResidentsLogic";
 
 type ResidentsTableProps = {
   residents: AdminResident[];

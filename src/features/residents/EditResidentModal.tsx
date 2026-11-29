@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
-import "../../../Styles/Admin/Components/EditResidentModal.css";
+import "./EditResidentModal.css";
 import type {
   AdminResidentDetail,
   AdminResidentUpdatePayload,
-} from "../../../Types/Admin/AdminResidentsType";
+} from "./AdminResidentsType";
 import { updateResident } from "@/shared/api";
 import { purokOptions } from "@/shared/lib/puroks";
-import calendarIcon from "../../../assets/icons/calendar.png";
+import calendarIcon from "@/assets/icons/calendar.png";
 import { openNativeDatePicker } from "@/shared/components/openNativeDatePicker";
 import "@/shared/components/DatePickerInput.css";
 

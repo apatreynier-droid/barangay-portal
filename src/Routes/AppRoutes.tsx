@@ -4,7 +4,7 @@ import LoginPage from "@/features/auth/login/LoginPage";
 import CreateAccount from "@/features/auth/create-account/CreateAccount";
 import Dashboard from "@/features/dashboard/resident/Dashboard";
 import AdminDashboard from "@/features/dashboard/admin/AdminDashboard";
-import AdminResidents from "../Pages/Admin/AdminResidents/AdminResidents";
+import AdminResidents from "@/features/residents/AdminResidents";
 import AdminDocumentRequests from "@/features/document-requests/admin/AdminDocumentRequests";
 import AdminRequestHistory from "@/features/document-requests/admin-history/AdminRequestHistory";
 import AdminDocumentManagement from "@/features/official-documents/AdminDocumentManagement";
