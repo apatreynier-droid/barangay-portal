@@ -1,7 +1,7 @@
 import type {
   CreateAccountFormData,
   CreateAccountErrors,
-} from "../../Types/Auth/CreateAccountType";
+} from "./CreateAccountType";
 
 import {
   ApiError,

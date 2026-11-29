@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
-import logo from "../../assets/logo-256.png";
-import "../../Styles/Shared/Components/CreateAccountHeader.css";
+import logo from "@/assets/logo-256.png";
+import "./CreateAccountHeader.css";
 
 const STEPS = ["Personal Info", "Address & Contact", "Emergency Contact"];
 

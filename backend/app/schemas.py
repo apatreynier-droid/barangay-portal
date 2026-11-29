@@ -13,13 +13,13 @@ _EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 #: Registration password rule: at least 8 characters, one uppercase letter and
 #: one number. Same rule as PASSWORD_PATTERN in the frontend
-#: (src/Utils/Auth/CreateAccountLogic.ts). `[0-9]` instead of `\d` because
+#: (src/features/auth/create-account/CreateAccountLogic.ts). `[0-9]` instead of `\d` because
 #: Python's `\d` also matches non-ASCII digits, JavaScript's does not.
 _REGISTRATION_PASSWORD_PATTERN = re.compile(r"^(?=.*[A-Z])(?=.*[0-9]).{8,}$")
 
 
 #: Mobile numbers at registration: exactly 11 digits (e.g. 09171234567). Same
-#: rule as mobileNumberError in src/Utils/Auth/CreateAccountLogic.ts.
+#: rule as mobileNumberError in src/features/auth/create-account/CreateAccountLogic.ts.
 _MOBILE_NUMBER_PATTERN = r"^[0-9]{11}$"
 
 

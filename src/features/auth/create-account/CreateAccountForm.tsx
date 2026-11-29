@@ -22,7 +22,7 @@ import PasswordToggle from "@/shared/components/PasswordToggle";
 import type {
   CreateAccountFormData,
   CreateAccountErrors,
-} from "../../Types/Auth/CreateAccountType";
+} from "./CreateAccountType";
 
 import {
   MOBILE_NUMBER_LENGTH,
@@ -32,13 +32,13 @@ import {
   submitRegistration,
   getCreateAccountError,
   getCreateAccountErrorField,
-} from "../../Utils/Auth/CreateAccountLogic";
+} from "./CreateAccountLogic";
 import { purokOptions } from "@/shared/lib/puroks";
 
 import DatePickerInput from "@/shared/components/DatePickerInput";
 import "@/shared/components/DatePickerInput.css";
 
-import "../../Styles/Shared/Components/CreateAccountForm.css";
+import "./CreateAccountForm.css";
 
 const TOTAL_STEPS = 3;
 

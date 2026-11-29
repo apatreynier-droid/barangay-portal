@@ -1,4 +1,4 @@
-import type { FormData, FormErrors } from "../../Types/Auth/LoginType";
+import type { FormData, FormErrors } from "./LoginType";
 
 import { ApiError, loginUser } from "@/shared/api";
 

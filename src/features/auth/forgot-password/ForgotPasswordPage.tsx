@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { ChangeEvent, FormEvent } from "react";
-import type { FormData, FormErrors } from "../../Types/Auth/ForgotPasswordType";
+import type { FormData, FormErrors } from "./ForgotPasswordType";
 import {
   submitPasswordResetRequest,
   validateForm,
-} from "../../Utils/Auth/ForgotPasswordLogic";
-import logo from "../../assets/logo-256.png";
-import "../../Styles/Shared/Pages/ForgotPasswordPage.css";
+} from "./ForgotPasswordLogic";
+import logo from "@/assets/logo-256.png";
+import "./ForgotPasswordPage.css";
 
 type ForgotPasswordPageProps = {
   onBackToLogin: () => void;

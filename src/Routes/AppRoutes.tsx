@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
-import LoginPage from "../Pages/Login/LoginPage";
-import CreateAccount from "../Pages/CreateAccount/CreateAccount";
+import LoginPage from "@/features/auth/login/LoginPage";
+import CreateAccount from "@/features/auth/create-account/CreateAccount";
 import Dashboard from "../Pages/Resident/Dashboard/Dashboard";
 import AdminDashboard from "../Pages/Admin/AdminDashboard/AdminDashboard";
 import AdminResidents from "../Pages/Admin/AdminResidents/AdminResidents";
@@ -18,8 +18,8 @@ import RequestHistory from "../Pages/Resident/RequestHistory/RequestHistory";
 import NotificationPage from "../Pages/Resident/Notification/NotificationPage";
 import RequestDocumentPage from "../Pages/Resident/RequestDocument/RequestDocumentPage";
 import PotholeDetection from "@/features/potholes/resident/PotholeDetection";
-import ForgotPasswordPage from "../Pages/ForgotPassword/ForgotPasswordPage";
-import ResetPasswordPage from "../Pages/ResetPassword/ResetPasswordPage";
+import ForgotPasswordPage from "@/features/auth/forgot-password/ForgotPasswordPage";
+import ResetPasswordPage from "@/features/auth/reset-password/ResetPasswordPage";
 import {
   clearSession,
   fetchNotifications,

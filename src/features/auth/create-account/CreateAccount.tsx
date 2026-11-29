@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 
-import CreateAccountHeader from "../../components/CreateAccount/CreateAccountHeader";
-import CreateAccountForm from "../../components/CreateAccount/CreateAccountForm";
+import CreateAccountHeader from "./CreateAccountHeader";
+import CreateAccountForm from "./CreateAccountForm";
 
-import "../../Styles/Shared/Pages/CreateAccount.css";
+import "./CreateAccount.css";
 
 type CreateAccountProps = {
   onBackToLogin: () => void;

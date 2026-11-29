@@ -1,4 +1,4 @@
-import type { FormData, FormErrors } from "../../Types/Auth/ForgotPasswordType";
+import type { FormData, FormErrors } from "./ForgotPasswordType";
 import { ApiError, requestPasswordResetEmail } from "@/shared/api";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

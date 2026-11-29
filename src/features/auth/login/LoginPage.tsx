@@ -4,19 +4,19 @@ import type {
   FormEvent,
   MouseEvent as ReactMouseEvent,
 } from "react";
-import type { FormData, FormErrors } from "../../Types/Auth/LoginType";
-import { validateForm, authenticateUser } from "../../Utils/Auth/LoginLogic";
+import type { FormData, FormErrors } from "./LoginType";
+import { validateForm, authenticateUser } from "./LoginLogic";
 import {
   forgetRememberedEmail,
   offerBrowserPasswordSave,
   readRememberedEmail,
   saveRememberedEmail,
-} from "../../Utils/Auth/RememberMe";
-import logo from "../../assets/logo-256.png";
-import lagab from "../../assets/lagab.jpg";
-import showIcon from "../../assets/show.png";
-import hideIcon from "../../assets/hide.png";
-import "../../Styles/Shared/Pages/LoginPage.css";
+} from "./RememberMe";
+import logo from "@/assets/logo-256.png";
+import lagab from "@/assets/lagab.jpg";
+import showIcon from "@/assets/show.png";
+import hideIcon from "@/assets/hide.png";
+import "./LoginPage.css";
 
 type LoginPageProps = {
   onLoginSuccess: () => void;

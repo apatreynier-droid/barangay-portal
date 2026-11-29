@@ -1,4 +1,4 @@
-import type { FormData, FormErrors } from "../../Types/Auth/ResetPasswordType";
+import type { FormData, FormErrors } from "./ResetPasswordType";
 import { ApiError, confirmPasswordReset } from "@/shared/api";
 
 /** Matches the backend rule in app/schemas.py (ResetPasswordInput). */
