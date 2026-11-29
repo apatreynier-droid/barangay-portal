@@ -150,6 +150,14 @@
   font-weight: 700;
 }
 
+/* A profile photo fills the round avatar. */
+.residents-avatar-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
 /* Resident avatars use the same muted palette as the dashboard cards. */
 .residents-avatar-1 {
   background: #3d6ea8;
@@ -343,6 +351,7 @@
 }
 
 .residents-profile-avatar {
+  flex-shrink: 0;
   width: 64px;
   height: 64px;
   display: flex;

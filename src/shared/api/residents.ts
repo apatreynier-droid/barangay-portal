@@ -22,6 +22,23 @@ export const fetchResidents = async (): Promise<AdminResident[]> => {
   return (body as AdminResident[]) ?? [];
 };
 
+/** A resident's profile photo (only when the list reports a photo_version). */
+export const fetchResidentPhoto = async (residentId: number): Promise<Blob> => {
+  const response = await authedFetch(
+    `/api/admin/residents/${residentId}/photo`,
+  );
+
+  if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null);
+    throw new ApiError(
+      response.status,
+      parseErrorMessage(body, "Could not load the photo."),
+    );
+  }
+
+  return response.blob();
+};
+
 export const fetchResidentDetail = async (
   residentId: number,
 ): Promise<AdminResidentDetail> => {

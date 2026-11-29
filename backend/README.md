@@ -534,15 +534,24 @@ Every notable action in the portal is written once to the append-only
 
 ## Document request attachments
 
-Residents attach one image (JPG, PNG or WebP, up to 5 MB) when they submit a
-document request; administrators and Staff see it under **Resident Attachment**
-in the request details, can open a larger preview and download the original.
+Residents attach two images (JPG, PNG or WebP, up to 5 MB each) when they submit
+a document request: a **Purok Clearance** and a **Valid ID**. Administrators and
+Staff see both in the request details, can open a larger preview and download the
+originals. Requests submitted before the valid ID was required have only the
+first image.
+
+Migration `017` stores the two images. Apply it once (idempotent) before running
+this version:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\apply_attachment_type_migration.py
+```
 
 - **Storage:** the file is saved in `backend/uploads/request_attachments/`
   (override with `UPLOAD_DIR`) under a random `<uuid>.<ext>` name. The
   `request_attachments` table (migration `011`) stores the original filename,
-  type, size, uploader and upload time, linked to `requests.id` (one image per
-  request). Files are kept on disk rather than as MySQL BLOBs so the database
+  type, size, uploader and upload time, linked to `requests.id` (one image of
+  each type per request). Files are kept on disk rather than as MySQL BLOBs so the database
   and its backups stay small. **Back up the `uploads` folder together with the
   database.**
 - **Atomic upload:** `POST /api/requests/with-attachment` creates the request
@@ -562,3 +571,20 @@ in the request details, can open a larger preview and download the original.
   upload, storage, the database link, admin preview/download, access control,
   requests without images, invalid uploads, persistence in a freshly started
   backend process and deletion, then removes everything it created.
+
+## Resident profile
+
+Residents open **My Profile** from the account card at the bottom of the
+sidebar. It shows their registration details (read-only) and lets them add,
+change or remove a profile photo (JPG, PNG or WebP, up to 5 MB). Photos are
+saved in `backend/uploads/profile_photos/` (or Cloudinary) and only their owner
+can fetch them.
+
+Photos need migration `018`. Apply it once (idempotent):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\apply_profile_photos_migration.py
+```
+
+With the API's virtual environment active, `tests\test_profile.py` checks the
+endpoints and removes everything it creates.

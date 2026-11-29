@@ -9,7 +9,10 @@ export type AdminDocumentRequest = {
   fee: number;
 };
 
-/** Metadata of the resident's image (bytes come from the attachment endpoint). */
+/** The images attached to a request. */
+export type AdminRequestAttachmentKind = "purok_clearance" | "valid_id";
+
+/** Metadata of a resident's image (bytes come from the attachment endpoint). */
 export type AdminRequestAttachment = {
   id: number;
   original_filename: string;
@@ -52,8 +55,10 @@ export type AdminDocumentRequestDetail = {
   pickup_time: string | null;
   fee: number;
   processed_by: string | null;
-  /** Null for requests submitted without an image (e.g. older requests). */
+  /** The Purok Clearance. Null for requests submitted without an image. */
   attachment?: AdminRequestAttachment | null;
+  /** Null for requests submitted before a valid ID was required. */
+  valid_id_attachment?: AdminRequestAttachment | null;
   resident?: AdminRequestResident | null;
 };
 

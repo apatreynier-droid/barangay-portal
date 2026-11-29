@@ -143,9 +143,18 @@ const RequestDetailsView = ({
               </section>
 
               <RequestAttachmentCard
-                key={request.id}
+                key={`purok_clearance-${request.id}`}
                 requestId={request.id}
+                kind="purok_clearance"
+                title="Purok Clearance"
                 attachment={request.attachment}
+              />
+              <RequestAttachmentCard
+                key={`valid_id-${request.id}`}
+                requestId={request.id}
+                kind="valid_id"
+                title="Valid ID"
+                attachment={request.valid_id_attachment}
               />
             </div>
 

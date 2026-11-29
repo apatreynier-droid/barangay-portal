@@ -5,7 +5,7 @@ Storage:
 * Files live in ``settings.upload_dir / request_attachments``, never served
   statically; downloads go through authenticated endpoints.
 * ``request_attachments`` holds the metadata and generated ``stored_filename``
-  (one image per request). Files are kept on disk rather than as BLOBs to keep
+  (one image of each :data:`AttachmentKind` per request). Files are kept on disk rather than as BLOBs to keep
   the database and its backups small.
 
 Security:
@@ -28,6 +28,7 @@ import unicodedata
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal, get_args
 from urllib.parse import quote
 
 import mysql.connector
@@ -42,6 +43,12 @@ logger = logging.getLogger(__name__)
 
 #: Sub-folder of ``settings.upload_dir`` that holds request attachments.
 REQUEST_ATTACHMENTS_SUBDIR = "request_attachments"
+
+#: The images a resident attaches to a document request.
+AttachmentKind = Literal["purok_clearance", "valid_id"]
+ATTACHMENT_KINDS: tuple[str, ...] = get_args(AttachmentKind)
+PUROK_CLEARANCE: AttachmentKind = "purok_clearance"
+VALID_ID: AttachmentKind = "valid_id"
 
 #: MySQL error number raised when a table does not exist yet.
 TABLE_MISSING_ERROR = 1146
@@ -292,16 +299,18 @@ def insert_attachment_row(
     image: ValidatedImage,
     stored_filename: str,
     uploaded_by: object,
+    kind: AttachmentKind,
 ) -> None:
     cursor.execute(
         """
         INSERT INTO request_attachments
-          (request_id, original_filename, stored_filename, content_type,
-           file_size, uploaded_by)
-        VALUES (%s, %s, %s, %s, %s, %s)
+          (request_id, attachment_type, original_filename, stored_filename,
+           content_type, file_size, uploaded_by)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
         """,
         (
             request_id,
+            kind,
             image.original_filename,
             stored_filename,
             image.content_type,
@@ -315,8 +324,9 @@ def fetch_attachment_row(
     connection: MySQLConnection,
     request_id: int,
     owner_user_id: object | None = None,
+    kind: AttachmentKind = PUROK_CLEARANCE,
 ) -> dict[str, object] | None:
-    """Load the attachment of ``request_id``.
+    """Load one attachment of ``request_id``.
 
     With ``owner_user_id`` the request must also belong to that user, so a
     resident can only ever reach their own attachment.
@@ -331,11 +341,12 @@ def fetch_attachment_row(
         FROM request_attachments
         JOIN requests ON requests.id = request_attachments.request_id
         WHERE request_attachments.request_id = %s
+          AND request_attachments.attachment_type = %s
     """
-    params: tuple[object, ...] = (request_id,)
+    params: tuple[object, ...] = (request_id, kind)
     if owner_user_id is not None:
         query += " AND requests.user_id = %s"
-        params = (request_id, owner_user_id)
+        params += (owner_user_id,)
 
     cursor = connection.cursor(dictionary=True)
     try:
@@ -356,9 +367,11 @@ def fetch_attachment_row(
 
 
 def load_attachment_meta(
-    connection: MySQLConnection, request_id: int
+    connection: MySQLConnection,
+    request_id: int,
+    kind: AttachmentKind = PUROK_CLEARANCE,
 ) -> RequestAttachmentResponse | None:
-    row = fetch_attachment_row(connection, request_id)
+    row = fetch_attachment_row(connection, request_id, kind=kind)
     if row is None:
         return None
 

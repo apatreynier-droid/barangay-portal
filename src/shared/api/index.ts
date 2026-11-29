@@ -18,6 +18,15 @@ export {
   clearSession,
 } from "./client";
 
+export type { UserProfile } from "./profile";
+
+export {
+  fetchProfile,
+  fetchProfilePhoto,
+  uploadProfilePhoto,
+  removeProfilePhoto,
+} from "./profile";
+
 export type {
   RegistrationResult,
   RegisterPayload,
@@ -69,6 +78,7 @@ export {
 export {
   fetchResidents,
   fetchResidentDetail,
+  fetchResidentPhoto,
   updateResident,
   updateResidentStatus,
 } from "./residents";

@@ -6,9 +6,18 @@ from datetime import datetime, timezone
 
 import mysql.connector
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import FileResponse, Response
 from mysql.connector import MySQLConnection
 
+from app.core.attachments import build_attachment_response
 from app.features.activity_logs.service import record_activity_log
+from app.features.profile.photos import (
+    NOT_FOUND as NO_PHOTO,
+    PROFILE_PHOTOS_SUBDIR,
+    photo_row,
+    photo_version,
+    photo_versions,
+)
 from app.core.common import actor_display_name, clean_optional, normalize_email
 from app.core.database import get_db
 from app.core.dependencies import get_current_admin_portal_user, get_current_admin_user
@@ -44,7 +53,8 @@ def list_residents(
                resident_profiles.purok,
                resident_profiles.contact_number,
                users.account_status AS status,
-               resident_profiles.created_at
+               resident_profiles.created_at,
+               users.id AS user_id
         FROM resident_profiles
         JOIN users ON users.id = resident_profiles.user_id
         WHERE users.role = 'resident'
@@ -52,6 +62,8 @@ def list_residents(
         ORDER BY resident_profiles.id ASC
         """
     )
+    rows = cursor.fetchall()
+    photos = photo_versions(connection)
     residents = [
         AdminResidentResponse(
             id=row["id"],
@@ -62,8 +74,9 @@ def list_residents(
             contact_number=row["contact_number"],
             status=row["status"],
             registered_at=row["created_at"],
+            photo_version=photos.get(row["user_id"]),
         )
-        for row in cursor.fetchall()
+        for row in rows
     ]
     cursor.close()
     return residents
@@ -144,6 +157,7 @@ def load_resident_detail(
         occupation=profile["occupation"],
         status=profile["account_status"],
         requests=requests,
+        photo_version=photo_version(connection, profile["user_id"]),
     )
 
 
@@ -154,6 +168,35 @@ def get_resident_detail(
     current_user: dict[str, object] = Depends(get_current_admin_portal_user),
 ) -> AdminResidentDetailResponse:
     return load_resident_detail(connection, resident_id)
+
+
+@router.get("/api/admin/residents/{resident_id}/photo", response_class=FileResponse)
+def get_resident_photo(
+    resident_id: int,
+    connection: MySQLConnection = Depends(get_db),
+    current_user: dict[str, object] = Depends(get_current_admin_portal_user),
+) -> Response:
+    """A resident's profile photo, for Staff and administrators."""
+    cursor = connection.cursor(dictionary=True)
+    cursor.execute(
+        """
+        SELECT users.id AS user_id
+        FROM resident_profiles
+        JOIN users ON users.id = resident_profiles.user_id
+        WHERE resident_profiles.id = %s AND users.role = 'resident'
+        """,
+        (resident_id,),
+    )
+    resident = cursor.fetchone()
+    cursor.close()
+    if resident is None:
+        raise HTTPException(status_code=404, detail="Resident was not found.")
+
+    return build_attachment_response(
+        photo_row(connection, resident["user_id"]),
+        subdir=PROFILE_PHOTOS_SUBDIR,
+        not_found_detail=NO_PHOTO,
+    )
 
 
 @router.put("/api/admin/residents/{resident_id}", response_model=AdminResidentDetailResponse)

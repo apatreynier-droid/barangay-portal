@@ -9,13 +9,19 @@ import {
   RefreshCw,
   X,
 } from "lucide-react";
-import type { AdminRequestAttachment } from "@/features/document-requests/AdminDocumentRequestsType";
+import type {
+  AdminRequestAttachment,
+  AdminRequestAttachmentKind,
+} from "@/features/document-requests/AdminDocumentRequestsType";
 import { fetchAdminRequestAttachment } from "@/shared/api";
 import { formatSubmittedDateTime } from "./AdminDocumentRequestsLogic";
 import useModalBehavior from "@/shared/hooks/useModalBehavior";
 
 type RequestAttachmentCardProps = {
   requestId: number;
+  kind: AdminRequestAttachmentKind;
+  /** Card heading, e.g. "Valid ID". */
+  title: string;
   attachment: AdminRequestAttachment | null | undefined;
   /** Lets a surrounding dialog ignore Escape/Tab while the preview is open. */
   onPreviewChange?: (isOpen: boolean) => void;
@@ -127,12 +133,14 @@ const AttachmentLightbox = ({
 };
 
 /**
- * "Resident Attachment" section of the admin request details. The image is
+ * One resident image in the admin request details. It is
  * loaded from the authenticated attachment endpoint for exactly this
  * request ID; the object URL only lives while the card is shown.
  */
 const RequestAttachmentCard = ({
   requestId,
+  kind,
+  title,
   attachment,
   onPreviewChange,
 }: RequestAttachmentCardProps) => {
@@ -160,7 +168,7 @@ const RequestAttachmentCard = ({
     setError("");
     setObjectUrl(null);
 
-    fetchAdminRequestAttachment(requestId)
+    fetchAdminRequestAttachment(requestId, kind)
       .then((blob) => {
         if (cancelled) return;
         createdUrl = URL.createObjectURL(blob);
@@ -183,14 +191,14 @@ const RequestAttachmentCard = ({
       cancelled = true;
       if (createdUrl) URL.revokeObjectURL(createdUrl);
     };
-  }, [requestId, attachmentId, reloadKey]);
+  }, [requestId, kind, attachmentId, reloadKey]);
 
   return (
     <section className="residents-info-card docreq-attachment-card">
       <div className="docreq-details-header">
         <h3 className="docreq-attachment-title">
           <FileImage size={18} strokeWidth={ICON_STROKE} aria-hidden="true" />
-          Resident Attachment
+          {title}
         </h3>
       </div>
 
@@ -200,7 +208,7 @@ const RequestAttachmentCard = ({
             <ImageOff size={22} strokeWidth={ICON_STROKE} />
           </span>
           <p>No attachment available.</p>
-          <span>This request was submitted without an image.</span>
+          <span>This request was submitted without this image.</span>
         </div>
       ) : (
         <div className="docreq-attachment-content">

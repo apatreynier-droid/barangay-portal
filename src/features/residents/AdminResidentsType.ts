@@ -7,6 +7,8 @@ export type AdminResident = {
   contact_number: string | null;
   status: string;
   registered_at: string;
+  /** Set when the resident has a profile photo. */
+  photo_version?: string | null;
 };
 
 export type AdminResidentRequestHistoryEntry = {
@@ -34,6 +36,7 @@ export type AdminResidentDetail = {
   occupation: string | null;
   status: string;
   requests: AdminResidentRequestHistoryEntry[];
+  photo_version?: string | null;
 };
 
 export type AdminResidentAccountStatus = "active" | "inactive";

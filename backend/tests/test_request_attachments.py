@@ -122,6 +122,7 @@ def submit_with_attachment(
     document_type_id: int,
     purpose: str,
     file: tuple[str, bytes, str] | None,
+    valid_id: tuple[str, bytes, str] | None | str = "default",
 ) -> tuple[int, Any]:
     """POST /api/requests/with-attachment as multipart/form-data."""
     boundary = uuid.uuid4().hex
@@ -131,12 +132,16 @@ def submit_with_attachment(
             f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n'
             f"{value}\r\n".encode("utf-8")
         )
-    if file is not None:
-        filename, content, content_type = file
+    if valid_id == "default":
+        valid_id = ("valid id.webp", WEBP_1X1, "image/webp")
+    for field, upload in (("attachment", file), ("valid_id", valid_id)):
+        if upload is None:
+            continue
+        filename, content, content_type = upload
         parts.append(
             (
                 f"--{boundary}\r\nContent-Disposition: form-data; "
-                f'name="attachment"; filename="{filename}"\r\n'
+                f'name="{field}"; filename="{filename}"\r\n'
                 f"Content-Type: {content_type}\r\n\r\n"
             ).encode("utf-8")
             + content
@@ -395,8 +400,12 @@ def run_checks() -> None:
     rows = db_query(
         "SELECT * FROM request_attachments WHERE request_id = %s", (request_id,)
     )
-    check(len(rows) == 1, "exactly one request_attachments row has this request ID")
-    row = rows[0] if rows else {}
+    by_type = {entry["attachment_type"]: entry for entry in rows}
+    check(
+        len(rows) == 2 and set(by_type) == {"purok_clearance", "valid_id"},
+        "the request has one Purok Clearance row and one valid ID row",
+    )
+    row = by_type.get("purok_clearance", {})
     check(
         bool(STORED_FILENAME_PATTERN.fullmatch(row.get("stored_filename", ""))),
         f"stored under a generated safe name ({row.get('stored_filename')})",
@@ -452,6 +461,21 @@ def run_checks() -> None:
         and "barangay%20id.png" in headers.get("content-disposition", ""),
         "?download=true answers as a download with the original filename",
     )
+
+    valid_id = (detail or {}).get("valid_id_attachment") or {}
+    check(
+        valid_id.get("original_filename") == "valid id.webp",
+        "request details include the valid ID",
+    )
+    status, _, body = http(
+        f"/api/admin/document-requests/{request_id}/attachment?kind=valid_id",
+        token=admin_token,
+    )
+    check(status == 200 and body == WEBP_1X1, "administrator downloads the valid ID")
+    status, _, body = http(
+        f"/api/requests/{request_id}/attachment?kind=valid_id", token=token_b
+    )
+    check(status == 404, "another resident cannot fetch the valid ID")
 
     # 10. Still accessible after logging out and back in.
     request_json("/api/auth/logout", method="POST", token=admin_token)
@@ -540,6 +564,18 @@ def run_checks() -> None:
             token_a, document_type_id, "Attachment probe: invalid", file
         )
         check(status == expected, f"{label} is rejected with {expected} (got {status})")
+    for label, valid_id, expected in (
+        ("missing valid ID", None, 422),
+        ("text file as the valid ID", ("id.png", b"not an image", "image/png"), 415),
+    ):
+        status, _ = submit_with_attachment(
+            token_a,
+            document_type_id,
+            "Attachment probe: invalid",
+            ("ok.png", png, "image/png"),
+            valid_id,
+        )
+        check(status == expected, f"{label} is rejected with {expected} (got {status})")
     status, _ = submit_with_attachment(
         token_a, document_type_id, "   ", ("ok.png", png, "image/png")
     )
@@ -572,14 +608,17 @@ def run_checks() -> None:
     webp_row = db_query(
         "SELECT stored_filename FROM request_attachments WHERE request_id = %s", (webp_id,)
     )
-    webp_path = request_attachments_dir() / (webp_row[0]["stored_filename"] if webp_row else "-")
+    webp_paths = [request_attachments_dir() / entry["stored_filename"] for entry in webp_row]
     status, _ = request_json(f"/api/requests/{webp_id}", method="DELETE", token=token_a)
     check(status == 204, f"the resident deletes the pending WebP request (got {status})")
     check(
         not db_query("SELECT id FROM request_attachments WHERE request_id = %s", (webp_id,)),
         "its attachment row is removed",
     )
-    check(not webp_path.exists(), "its file is removed from disk")
+    check(
+        len(webp_paths) == 2 and not any(path.exists() for path in webp_paths),
+        "both of its files are removed from disk",
+    )
 
 
 if __name__ == "__main__":

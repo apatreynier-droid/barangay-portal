@@ -23,6 +23,10 @@ from mysql.connector import MySQLConnection
 
 from app.features.activity_logs.service import record_activity_log
 from app.core.attachments import (
+    ATTACHMENT_KINDS,
+    PUROK_CLEARANCE,
+    VALID_ID,
+    AttachmentKind,
     ValidatedImage,
     build_attachment_response,
     delete_stored_file,
@@ -164,7 +168,7 @@ def create_request(
         current_user,
         document_type_id=payload.document_type_id,
         purpose=payload.purpose,
-        image=None,
+        images=None,
     )
 
 
@@ -178,12 +182,14 @@ def create_request_with_attachment(
     document_type_id: int = Form(gt=0),
     purpose: str = Form(min_length=1, max_length=2000),
     attachment: UploadFile = File(),
+    valid_id: UploadFile = File(),
     connection: MySQLConnection = Depends(get_db),
     current_user: dict[str, object] = Depends(get_current_user),
 ) -> RequestResponse:
-    """Submit a document request with its required image (multipart).
+    """Submit a document request with its two required images (multipart):
+    ``attachment`` is the Purok Clearance and ``valid_id`` a valid ID.
 
-    The request, attachment row and stored file are created atomically (see
+    The request, attachment rows and stored files are created atomically (see
     ``create_document_request_record``). ``POST /api/requests`` remains for
     JSON requests without an attachment.
     """
@@ -193,14 +199,18 @@ def create_request_with_attachment(
             detail="Please tell us why you need this document.",
         )
 
-    image = read_validated_image(attachment)
+    # Both are checked before anything is saved.
+    images: dict[AttachmentKind, ValidatedImage] = {
+        PUROK_CLEARANCE: read_validated_image(attachment),
+        VALID_ID: read_validated_image(valid_id),
+    }
     return create_document_request_record(
         connection,
         request,
         current_user,
         document_type_id=document_type_id,
         purpose=purpose,
-        image=image,
+        images=images,
     )
 
 
@@ -208,12 +218,13 @@ def create_request_with_attachment(
 def get_request_attachment(
     request_id: int,
     download: bool = False,
+    kind: AttachmentKind = PUROK_CLEARANCE,
     connection: MySQLConnection = Depends(get_db),
     current_user: dict[str, object] = Depends(get_current_user),
 ) -> FileResponse:
     """A resident's own attachment. Another resident's request answers 404."""
     row = fetch_attachment_row(
-        connection, request_id, owner_user_id=current_user["id"]
+        connection, request_id, owner_user_id=current_user["id"], kind=kind
     )
     return build_attachment_response(row, download=download)
 
@@ -225,10 +236,10 @@ def create_document_request_record(
     *,
     document_type_id: int,
     purpose: str,
-    image: ValidatedImage | None,
+    images: dict[AttachmentKind, ValidatedImage] | None,
 ) -> RequestResponse:
     purpose = purpose.strip()
-    stored_filename: str | None = None
+    stored_filenames: list[str] = []
     cursor = connection.cursor(dictionary=True)
     try:
         cursor.execute(
@@ -301,29 +312,34 @@ def create_document_request_record(
                 action_time_bucket(),
             ),
         )
-        # The image is written and recorded inside the same transaction, so a
-        # request is never created without the attachment it was sent with.
-        if image is not None:
+        # The images are written and recorded inside the same transaction, so a
+        # request is never created without the attachments it was sent with.
+        for kind, image in (images or {}).items():
             stored_filename = store_image_file(image)
+            stored_filenames.append(stored_filename)
             insert_attachment_row(
                 cursor,
                 request_id=request_id,
                 image=image,
                 stored_filename=stored_filename,
                 uploaded_by=current_user["id"],
+                kind=kind,
             )
         connection.commit()
     except HTTPException:
         connection.rollback()
-        delete_stored_file(stored_filename)
+        for stored_filename in stored_filenames:
+            delete_stored_file(stored_filename)
         raise
     except mysql.connector.Error as error:
         connection.rollback()
-        delete_stored_file(stored_filename)
+        for stored_filename in stored_filenames:
+            delete_stored_file(stored_filename)
         raise HTTPException(status_code=500, detail="Could not create the request.") from error
     except OSError as error:
         connection.rollback()
-        delete_stored_file(stored_filename)
+        for stored_filename in stored_filenames:
+            delete_stored_file(stored_filename)
         logger.exception("Could not store a request attachment")
         raise HTTPException(
             status_code=500, detail="Could not save the attached image."
@@ -470,14 +486,20 @@ def delete_request(
             detail="Only requests that are still pending can be deleted.",
         )
 
-    # Owner-scoped lookup; None when there is no attachment (or no table yet).
-    attachment = fetch_attachment_row(
-        connection, request_id, owner_user_id=current_user["id"]
-    )
+    # Owner-scoped lookup; empty when there is no attachment (or no table yet).
+    attachments = [
+        row
+        for kind in ATTACHMENT_KINDS
+        if (
+            row := fetch_attachment_row(
+                connection, request_id, owner_user_id=current_user["id"], kind=kind
+            )
+        )
+    ]
 
     cursor = connection.cursor()
     try:
-        if attachment is not None:
+        if attachments:
             cursor.execute(
                 "DELETE FROM request_attachments WHERE request_id = %s",
                 (request_id,),
@@ -514,8 +536,8 @@ def delete_request(
     finally:
         cursor.close()
 
-    # Only after the commit: a failed delete keeps the request and its image.
-    if attachment is not None:
+    # Only after the commit: a failed delete keeps the request and its images.
+    for attachment in attachments:
         delete_stored_file(str(attachment["stored_filename"]))
 
     return Response(status_code=status.HTTP_204_NO_CONTENT)

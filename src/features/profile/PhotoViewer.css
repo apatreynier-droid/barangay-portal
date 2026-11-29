@@ -1,0 +1,52 @@
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  /* Above the sidebar, the phone tab bar and the page's top bar. */
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 16px 24px;
+  background: rgba(4, 12, 9, 0.92);
+}
+
+.photo-viewer img {
+  /* The whole picture at the largest size that fits; small ones are enlarged. */
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  /* The space around the picture still closes the viewer. */
+  pointer-events: none;
+}
+
+.photo-viewer-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.photo-viewer-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.photo-viewer:focus {
+  outline: none;
+}
+
+.photo-viewer-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

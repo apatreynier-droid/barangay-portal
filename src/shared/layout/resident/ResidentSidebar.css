@@ -219,7 +219,7 @@
   font-weight: 600;
 }
 
-.sidebar .sidebar-user-info span {
+.sidebar .sidebar-user-info > span {
   overflow: hidden;
   color: var(--sb-muted);
   text-overflow: ellipsis;
@@ -250,6 +250,43 @@
   outline-offset: 2px;
 }
 
+/* The account itself opens the account menu. */
+.sidebar .sidebar-user-trigger {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  margin: -4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar .sidebar-user-trigger:hover,
+.sidebar .sidebar-user-trigger[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .sidebar-user-trigger:focus-visible {
+  outline: 2px solid var(--sb-gold);
+  outline-offset: 0;
+}
+
+.sidebar .sidebar-user-avatar {
+  overflow: hidden;
+}
+
+.sidebar .sidebar-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Narrow icon rail: stack the avatar above the logout button. */
 @media (min-width: 769px) and (max-width: 1024px) {
   .sidebar .sidebar-nav {
@@ -260,6 +297,11 @@
   .sidebar .sidebar-user-footer {
     flex-direction: column;
     padding: 8px 0;
+  }
+
+  .sidebar .sidebar-user-trigger {
+    flex: none;
+    margin: 0;
   }
 }
 
@@ -467,7 +509,7 @@
     bottom: 0;
     z-index: 30; /* above content, below the drawer (39/40) and modals (50) */
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
     padding: 6px max(8px, env(safe-area-inset-right, 0px))
       calc(6px + env(safe-area-inset-bottom, 0px))
@@ -515,6 +557,13 @@
 
   .mobile-tab.is-active .mobile-tab-icon {
     background: var(--db-brand-soft, #dcefe6);
+  }
+
+  .mobile-tab-photo {
+    width: 26px;
+    height: 26px;
+    border-radius: 99px;
+    object-fit: cover;
   }
 
   .mobile-tab-count {

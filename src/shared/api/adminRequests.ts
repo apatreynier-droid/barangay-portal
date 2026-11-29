@@ -4,6 +4,7 @@ import type {
   AdminDocumentRequest,
   AdminDocumentRequestActionPayload,
   AdminDocumentRequestDetail,
+  AdminRequestAttachmentKind,
 } from "@/features/document-requests/AdminDocumentRequestsType";
 import type {
   AdminRequestHistoryEntry,
@@ -102,14 +103,15 @@ export const updateAdminDocumentRequest = async (
 };
 
 /**
- * Downloads a request's image as a Blob (authenticated endpoint only).
+ * Downloads one of a request's images as a Blob (authenticated endpoint only).
  * Callers display it via an object URL and revoke it when done.
  */
 export const fetchAdminRequestAttachment = async (
   requestId: number,
+  kind: AdminRequestAttachmentKind,
 ): Promise<Blob> => {
   const response = await authedFetch(
-    `/api/admin/document-requests/${requestId}/attachment`,
+    `/api/admin/document-requests/${requestId}/attachment?kind=${kind}`,
   );
 
   if (!response.ok) {

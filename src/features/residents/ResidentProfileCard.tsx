@@ -1,8 +1,6 @@
 import type { AdminResidentDetail } from "./AdminResidentsType";
-import {
-  getResidentInitials,
-  getResidentStatusMeta,
-} from "./AdminResidentsLogic";
+import { getResidentStatusMeta } from "./AdminResidentsLogic";
+import ResidentAvatar from "./ResidentAvatar";
 
 type ResidentProfileCardProps = {
   resident: AdminResidentDetail;
@@ -27,9 +25,12 @@ const ResidentProfileCard = ({
 
   return (
     <aside className="residents-profile-card">
-      <span className="residents-profile-avatar">
-        {getResidentInitials(resident.name)}
-      </span>
+      <ResidentAvatar
+        residentId={resident.id}
+        name={resident.name}
+        photoVersion={resident.photo_version}
+        className="residents-profile-avatar"
+      />
 
       <h2>{resident.name}</h2>
       <span className="residents-profile-code">{resident.resident_code}</span>

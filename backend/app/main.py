@@ -18,6 +18,7 @@ from .features.document_requests import resident_router as resident_requests
 from .features.live_updates import router as events
 from .features.notifications import router as notifications
 from .features.potholes import router as pothole_router
+from .features.profile import router as profile
 from .features.registrations import router as registrations
 from .features.registrations.emails import start_registration_email_worker
 from .features.reports import router as admin_reports
@@ -83,6 +84,7 @@ app.include_router(residents.router)
 app.include_router(registrations.router)
 app.include_router(admin_requests.router)
 app.include_router(staff.router)
+app.include_router(profile.router)
 app.include_router(activity_logs.router)
 app.include_router(notifications.router)
 app.include_router(events.router)

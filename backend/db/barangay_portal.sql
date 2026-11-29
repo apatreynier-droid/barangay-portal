@@ -394,11 +394,13 @@ CREATE TABLE `registration_emails` (
 --
 -- Resident image attached to a document request (migration 011). The file is
 -- stored in backend/uploads/request_attachments/ under `stored_filename`;
--- this row keeps its metadata. One attachment per request.
+-- this row keeps its metadata. One Purok Clearance and one valid ID per
+-- request (migration 017).
 
 CREATE TABLE `request_attachments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `request_id` int(11) NOT NULL,
+  `attachment_type` varchar(20) NOT NULL DEFAULT 'purok_clearance',
   `original_filename` varchar(255) NOT NULL,
   `stored_filename` varchar(64) NOT NULL,
   `content_type` varchar(50) NOT NULL,
@@ -406,7 +408,7 @@ CREATE TABLE `request_attachments` (
   `uploaded_by` int(11) DEFAULT NULL,
   `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_request_attachment_request` (`request_id`),
+  UNIQUE KEY `uq_request_attachment_type` (`request_id`,`attachment_type`),
   UNIQUE KEY `uq_request_attachment_stored` (`stored_filename`),
   KEY `fk_request_attachment_user` (`uploaded_by`),
   CONSTRAINT `fk_request_attachment_request` FOREIGN KEY (`request_id`) REFERENCES `requests` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -543,3 +545,23 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `profile_photos` (migration 018). Declared last
+-- because it references `users`.
+--
+
+CREATE TABLE IF NOT EXISTS `profile_photos` (
+  `user_id` int(11) NOT NULL,
+  `original_filename` varchar(255) NOT NULL,
+  `stored_filename` varchar(64) NOT NULL,
+  `content_type` varchar(50) NOT NULL,
+  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `uq_profile_photo_stored` (`stored_filename`),
+  CONSTRAINT `fk_profile_photo_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

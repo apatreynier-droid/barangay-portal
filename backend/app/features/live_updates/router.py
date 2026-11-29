@@ -24,6 +24,7 @@ from fastapi.responses import StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from mysql.connector import MySQLConnection
 
+from app.core.attachments import TABLE_MISSING_ERROR
 from app.core.database import create_connection
 from app.core.dependencies import ADMIN_PORTAL_ROLES, bearer_scheme, get_current_user
 
@@ -93,6 +94,15 @@ def read_state(connection: MySQLConnection, user: dict[str, object]) -> str | No
         if user["role"] in ADMIN_PORTAL_ROLES:
             cursor.execute("SELECT COALESCE(MAX(id), 0) FROM activity_logs")
             values.extend(cursor.fetchone())
+            # Residents' photo changes are not in the activity log.
+            try:
+                cursor.execute(
+                    "SELECT COUNT(*), COALESCE(MAX(uploaded_at), 0) FROM profile_photos"
+                )
+                values.extend(cursor.fetchone())
+            except mysql.connector.Error as error:
+                if error.errno != TABLE_MISSING_ERROR:  # before migration 018
+                    raise
     finally:
         cursor.close()
         # Ends the transaction, so the next check sees newly committed rows.

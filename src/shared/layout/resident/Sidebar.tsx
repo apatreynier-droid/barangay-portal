@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./ResidentSidebar.css";
 
 import {
@@ -12,11 +13,14 @@ import {
   Loader,
   LogOut,
   PackageCheck,
+  UserRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import wingsLogo from "@/assets/logo-256.png";
 import SidebarUserFooter from "@/shared/components/SidebarUserFooter";
+import useProfilePhoto from "@/shared/hooks/useProfilePhoto";
+import { RESIDENT_PROFILE_PATH } from "@/shared/lib/routePaths";
 import {
   readRequestsTab,
   selectRequestsTab,
@@ -34,7 +38,8 @@ type SidebarProps = {
     | "request-document"
     | "request-history"
     | "notifications"
-    | "pothole-detection";
+    | "pothole-detection"
+    | "profile";
   onDashboard?: () => void;
   onMyRequests?: () => void;
   onRequestDocument?: () => void;
@@ -97,6 +102,7 @@ const TAB_LABELS: Record<(typeof NAV_ITEMS)[number]["key"], string> = {
   "request-history": "History",
   notifications: "Notifications",
   "pothole-detection": "Potholes",
+  profile: "Profile",
 };
 
 // Each page renders its own sidebar, so the "Main" section's open/closed
@@ -149,6 +155,9 @@ const Sidebar = ({
     onNotifications,
     onPotholeDetection,
   };
+
+  const navigate = useNavigate();
+  const photoUrl = useProfilePhoto();
 
   const closeThen = (action: () => void) => () => {
     onNavigate?.();
@@ -324,6 +333,8 @@ const Sidebar = ({
           role={role}
           onLogout={onLogout}
           logoutIcon={LogOut}
+          photoUrl={photoUrl}
+          onProfile={closeThen(() => navigate(RESIDENT_PROFILE_PATH))}
         />
       </aside>
 
@@ -366,6 +377,25 @@ const Sidebar = ({
             </button>
           );
         })}
+
+        {/* Phones have no sidebar card, so the profile has its own tab. */}
+        <button
+          type="button"
+          className={`mobile-tab${activePage === "profile" ? " is-active" : ""}`}
+          onClick={() => {
+            if (activePage !== "profile") navigate(RESIDENT_PROFILE_PATH);
+          }}
+          aria-current={activePage === "profile" ? "page" : undefined}
+        >
+          <span className="mobile-tab-icon">
+            {photoUrl ? (
+              <img src={photoUrl} alt="" className="mobile-tab-photo" />
+            ) : (
+              <UserRound size={22} strokeWidth={1.9} aria-hidden="true" />
+            )}
+          </span>
+          <span className="mobile-tab-label">{TAB_LABELS.profile}</span>
+        </button>
       </nav>
     </>
   );

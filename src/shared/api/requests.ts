@@ -126,18 +126,20 @@ export const createDocumentRequest = async (
 };
 
 /**
- * Submits a document request with its required image (multipart). The backend
- * stores both atomically, so a failed upload never leaves a request behind.
+ * Submits a document request with its two required images (multipart). The
+ * backend stores everything atomically, so a failed upload never leaves a request behind.
  */
 export const createDocumentRequestWithAttachment = async (
   documentTypeId: number,
   purpose: string,
-  attachment: File,
+  purokClearance: File,
+  validId: File,
 ): Promise<ApiRequest> => {
   const formData = new FormData();
   formData.append("document_type_id", String(documentTypeId));
   formData.append("purpose", purpose);
-  formData.append("attachment", attachment, attachment.name);
+  formData.append("attachment", purokClearance, purokClearance.name);
+  formData.append("valid_id", validId, validId.name);
 
   // No Content-Type header: the browser sets the multipart boundary itself.
   const response = await authedFetch("/api/requests/with-attachment", {

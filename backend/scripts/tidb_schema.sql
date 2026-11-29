@@ -161,6 +161,7 @@ CREATE TABLE `registration_emails` (
 CREATE TABLE `request_attachments` (
   `id` int NOT NULL AUTO_INCREMENT,
   `request_id` int NOT NULL,
+  `attachment_type` varchar(20) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'purok_clearance',
   `original_filename` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
   `stored_filename` varchar(64) COLLATE utf8mb4_general_ci NOT NULL,
   `content_type` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
@@ -168,7 +169,7 @@ CREATE TABLE `request_attachments` (
   `uploaded_by` int DEFAULT NULL,
   `uploaded_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
-  UNIQUE KEY `uq_request_attachment_request` (`request_id`),
+  UNIQUE KEY `uq_request_attachment_type` (`request_id`,`attachment_type`),
   UNIQUE KEY `uq_request_attachment_stored` (`stored_filename`),
   KEY `fk_request_attachment_user` (`uploaded_by`),
   CONSTRAINT `fk_request_attachment_request` FOREIGN KEY (`request_id`) REFERENCES `requests` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -277,3 +278,16 @@ CREATE TABLE `users` (
 INSERT INTO document_types (document_name, description, fee, is_active) VALUES ('Business Permit','Barangay business clearance required to operate a business within the barangay.',100.00,1);
 INSERT INTO document_types (document_name, description, fee, is_active) VALUES ('Certificate of Indigency','Certifies that the resident belongs to a low-income household, for financial, medical or legal assistance.',0.00,1);
 INSERT INTO document_types (document_name, description, fee, is_active) VALUES ('Travel Pass','Certifies the resident''s identity and residency for travel outside the barangay.',100.00,1);
+
+CREATE TABLE `profile_photos` (
+  `user_id` int NOT NULL,
+  `original_filename` varchar(255) NOT NULL,
+  `stored_filename` varchar(64) NOT NULL,
+  `content_type` varchar(50) NOT NULL,
+  `uploaded_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `uq_profile_photo_stored` (`stored_filename`),
+  CONSTRAINT `fk_profile_photo_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -10,6 +10,7 @@ import {
   POTHOLE_DETECTION_PATH,
   RESIDENT_HOME_PATH,
   RESIDENT_MY_REQUESTS_PATH,
+  RESIDENT_PROFILE_PATH,
   RESIDENT_REQUEST_DOCUMENT_PATH,
   RESIDENT_REQUEST_HISTORY_PATH,
 } from "@/shared/lib/routePaths";
@@ -35,6 +36,7 @@ const RESIDENT_PAGE_TITLES: Record<string, string> = {
   [RESIDENT_REQUEST_HISTORY_PATH]: "Request History",
   [NOTIFICATIONS_PATH]: "Notifications",
   [POTHOLE_DETECTION_PATH]: "Pothole Detection",
+  [RESIDENT_PROFILE_PATH]: "My Profile",
 };
 
 const resolveTitle = (pathname: string): string =>

@@ -2,9 +2,9 @@ import type { AdminResident } from "./AdminResidentsType";
 import {
   formatRegisteredDate,
   getAvatarClass,
-  getResidentInitials,
   getResidentStatusMeta,
 } from "./AdminResidentsLogic";
+import ResidentAvatar from "./ResidentAvatar";
 
 type ResidentsTableProps = {
   residents: AdminResident[];
@@ -41,9 +41,12 @@ const ResidentsTable = ({ residents, onView }: ResidentsTableProps) => {
                 <tr key={resident.id}>
                   <td>
                     <div className="residents-resident-cell">
-                      <span className={getAvatarClass(index)}>
-                        {getResidentInitials(resident.name)}
-                      </span>
+                      <ResidentAvatar
+                        residentId={resident.id}
+                        name={resident.name}
+                        photoVersion={resident.photo_version}
+                        className={getAvatarClass(index)}
+                      />
                       <div className="residents-resident-info">
                         <strong>{resident.name}</strong>
                         <span>{resident.email}</span>

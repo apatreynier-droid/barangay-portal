@@ -1,15 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { ChangeEvent, DragEvent, FormEvent } from "react";
-import {
-  Bell,
-  Camera,
-  ImagePlus,
-  Images,
-  RefreshCw,
-  Send,
-  Trash2,
-} from "lucide-react";
+import type { ChangeEvent, FormEvent } from "react";
+import { Bell, Send } from "lucide-react";
 import Sidebar from "@/shared/layout/resident/Sidebar";
 import {
   ApiError,
@@ -29,15 +21,25 @@ import ThemeToggle from "@/shared/components/ThemeToggle";
 import "@/shared/layout/resident/ResidentTopBar.css";
 import "@/shared/styles/resident/Dashboard.css";
 import "./RequestDocumentPage.css";
+import ImageUploadField from "./ImageUploadField";
 
-const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_IMAGE_MB = 5;
-const MAX_IMAGE_BYTES = MAX_IMAGE_MB * 1024 * 1024;
+/** The images every request needs, in the order they are shown. */
+const ATTACHMENT_FIELDS = [
+  {
+    key: "purokClearance",
+    id: "purok-clearance",
+    label: "Purok Clearance",
+    hint: "Attach a clear photo of your Purok Clearance.",
+  },
+  {
+    key: "validId",
+    id: "valid-id",
+    label: "Valid ID",
+    hint: "Attach a clear photo of your valid ID so the Barangay Hall can verify your identity.",
+  },
+] as const;
 
-const formatFileSize = (bytes: number): string =>
-  bytes >= 1024 * 1024
-    ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+type AttachmentKey = (typeof ATTACHMENT_FIELDS)[number]["key"];
 
 type RequestDocumentPageProps = {
   user: AuthUser;
@@ -55,11 +57,6 @@ type RequestDocumentPageProps = {
 type RequestFormData = {
   documentTypeId: string;
   purpose: string;
-};
-
-type SelectedImage = {
-  file: File;
-  previewUrl: string;
 };
 
 function RequestDocumentPage({
@@ -83,14 +80,15 @@ function RequestDocumentPage({
   });
   const [formError, setFormError] = useState("");
 
-  // Required image attachment.
-  const [attachment, setAttachment] = useState<SelectedImage | null>(null);
-  const [attachmentError, setAttachmentError] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  // Opens the phone's rear camera directly (ignored on desktop browsers).
-  const cameraInputRef = useRef<HTMLInputElement>(null);
-  const previewUrlRef = useRef<string | null>(null);
+  // Required images.
+  const [files, setFiles] = useState<Record<AttachmentKey, File | null>>({
+    purokClearance: null,
+    validId: null,
+  });
+  const [fileErrors, setFileErrors] = useState<Record<AttachmentKey, string>>({
+    purokClearance: "",
+    validId: "",
+  });
 
   const { isDrawerOpen, closeDrawer } = useResponsiveSidebar();
 
@@ -136,72 +134,12 @@ function RequestDocumentPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Release the preview's memory when leaving the page.
-  useEffect(() => {
-    return () => {
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
-      }
-    };
-  }, []);
-
   const handleChange = (
     event: ChangeEvent<HTMLSelectElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = event.target;
     setFormData((current) => ({ ...current, [name]: value }));
     setFormError("");
-  };
-
-  const applyFile = (file: File | undefined) => {
-    if (!file) return;
-
-    if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
-      setAttachmentError("Please attach a JPG, PNG or WebP image.");
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_BYTES) {
-      setAttachmentError(`The image must be ${MAX_IMAGE_MB} MB or smaller.`);
-      return;
-    }
-
-    if (previewUrlRef.current) {
-      URL.revokeObjectURL(previewUrlRef.current);
-    }
-
-    const previewUrl = URL.createObjectURL(file);
-    previewUrlRef.current = previewUrl;
-
-    setAttachment({ file, previewUrl });
-    setAttachmentError("");
-  };
-
-  const handleFileInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    applyFile(event.target.files?.[0]);
-    // Lets the same file be chosen again after removing it.
-    event.target.value = "";
-  };
-
-  const handleRemoveAttachment = () => {
-    if (previewUrlRef.current) {
-      URL.revokeObjectURL(previewUrlRef.current);
-      previewUrlRef.current = null;
-    }
-
-    setAttachment(null);
-    setAttachmentError("");
-  };
-
-  const handleDragOver = (event: DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-    if (!isSubmitting) setIsDragging(true);
-  };
-
-  const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-    setIsDragging(false);
-    if (!isSubmitting) applyFile(event.dataTransfer.files?.[0]);
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -219,8 +157,16 @@ function RequestDocumentPage({
       return;
     }
 
-    if (!attachment) {
-      setAttachmentError("Please attach an image before submitting.");
+    const { purokClearance, validId } = files;
+
+    if (!purokClearance || !validId) {
+      // Every missing image is pointed out at once.
+      setFileErrors({
+        purokClearance: purokClearance
+          ? ""
+          : "Please attach your Purok Clearance before submitting.",
+        validId: validId ? "" : "Please attach your valid ID before submitting.",
+      });
       return;
     }
 
@@ -228,12 +174,13 @@ function RequestDocumentPage({
     setFormError("");
 
     try {
-      // The selected image is uploaded with the request and stored on the
-      // server (the blob: preview URL is only used for the on-page preview).
+      // The selected images are uploaded with the request and stored on the
+      // server (the blob: preview URLs are only used for the on-page preview).
       await createDocumentRequestWithAttachment(
         documentTypeId,
         formData.purpose.trim(),
-        attachment.file,
+        purokClearance,
+        validId,
       );
       onRequestSubmitted();
     } catch (error) {
@@ -362,133 +309,26 @@ function RequestDocumentPage({
               />
             </div>
 
-            <div className="request-document-field">
-              <label htmlFor="attachment">Attach an image *</label>
-
-              <input
-                ref={fileInputRef}
-                id="attachment"
-                type="file"
-                className="request-document-file-input"
-                accept={ACCEPTED_IMAGE_TYPES.join(",")}
-                onChange={handleFileInputChange}
+            {ATTACHMENT_FIELDS.map((field) => (
+              <ImageUploadField
+                key={field.key}
+                id={field.id}
+                label={field.label}
+                hint={field.hint}
+                file={files[field.key]}
+                onChange={(file) =>
+                  setFiles((current) => ({ ...current, [field.key]: file }))
+                }
+                error={fileErrors[field.key]}
+                onErrorChange={(error) =>
+                  setFileErrors((current) => ({
+                    ...current,
+                    [field.key]: error,
+                  }))
+                }
                 disabled={isSubmitting}
-                tabIndex={attachment ? -1 : 0}
-                aria-describedby="attachment-hint"
               />
-
-              {attachment ? (
-                <div className="request-document-preview">
-                  <img
-                    src={attachment.previewUrl}
-                    alt="Preview of the attached image"
-                  />
-
-                  <div className="request-document-preview-info">
-                    <span className="request-document-preview-name">
-                      {attachment.file.name}
-                    </span>
-                    <span className="request-document-preview-size">
-                      {formatFileSize(attachment.file.size)}
-                    </span>
-                  </div>
-
-                  <div className="request-document-preview-actions">
-                    <button
-                      type="button"
-                      className="request-document-file-button photo-touch-only"
-                      onClick={() => cameraInputRef.current?.click()}
-                      disabled={isSubmitting}
-                    >
-                      <Camera size={15} strokeWidth={2} aria-hidden="true" />
-                      Retake
-                    </button>
-                    <button
-                      type="button"
-                      className="request-document-file-button"
-                      onClick={() => fileInputRef.current?.click()}
-                      disabled={isSubmitting}
-                    >
-                      <RefreshCw size={15} strokeWidth={2} aria-hidden="true" />
-                      Replace
-                    </button>
-                    <button
-                      type="button"
-                      className="request-document-file-button danger"
-                      onClick={handleRemoveAttachment}
-                      disabled={isSubmitting}
-                    >
-                      <Trash2 size={15} strokeWidth={2} aria-hidden="true" />
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <label
-                  htmlFor="attachment"
-                  className={`request-document-dropzone${
-                    isDragging ? " is-dragging" : ""
-                  }${attachmentError ? " has-error" : ""}`}
-                  onDragOver={handleDragOver}
-                  onDragLeave={() => setIsDragging(false)}
-                  onDrop={handleDrop}
-                >
-                  <span className="request-document-dropzone-icon">
-                    <ImagePlus size={24} strokeWidth={1.8} aria-hidden="true" />
-                  </span>
-                  <strong>Drop an image here or click to browse</strong>
-                  <span>JPG, PNG or WebP, up to {MAX_IMAGE_MB} MB</span>
-                </label>
-              )}
-
-              {/* Kept after the dropzone so the "input + dropzone" focus
-                  style in RequestDocumentPage.css still works. */}
-              <input
-                ref={cameraInputRef}
-                type="file"
-                className="request-document-file-input"
-                accept="image/*"
-                capture="environment"
-                onChange={handleFileInputChange}
-                disabled={isSubmitting}
-                tabIndex={-1}
-                aria-hidden="true"
-              />
-
-              {!attachment && (
-                <div className="photo-source">
-                  <button
-                    type="button"
-                    className="photo-source-btn is-primary"
-                    onClick={() => cameraInputRef.current?.click()}
-                    disabled={isSubmitting}
-                  >
-                    <Camera size={18} strokeWidth={2} aria-hidden="true" />
-                    Take a photo
-                  </button>
-                  <button
-                    type="button"
-                    className="photo-source-btn"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isSubmitting}
-                  >
-                    <Images size={18} strokeWidth={2} aria-hidden="true" />
-                    Gallery
-                  </button>
-                </div>
-              )}
-
-              <p id="attachment-hint" className="request-document-hint">
-                Attach a clear photo of your valid ID or proof of address so the
-                Barangay Hall can verify your request.
-              </p>
-
-              {attachmentError && (
-                <p className="request-document-error" role="alert">
-                  {attachmentError}
-                </p>
-              )}
-            </div>
+            ))}
 
             {formError && (
               <p className="request-document-error" role="alert">

@@ -157,7 +157,16 @@ const RequestReviewDetailsModal = ({
 
             <RequestAttachmentCard
               requestId={detail.id}
+              kind="purok_clearance"
+              title="Purok Clearance"
               attachment={detail.attachment}
+              onPreviewChange={setIsPreviewOpen}
+            />
+            <RequestAttachmentCard
+              requestId={detail.id}
+              kind="valid_id"
+              title="Valid ID"
+              attachment={detail.valid_id_attachment}
               onPreviewChange={setIsPreviewOpen}
             />
           </>

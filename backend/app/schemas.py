@@ -369,6 +369,8 @@ class AdminResidentResponse(BaseModel):
     contact_number: str | None
     status: str
     registered_at: datetime
+    #: Set when the resident has a profile photo; changes with the photo.
+    photo_version: str | None = None
 
 
 class AdminResidentRequestEntry(BaseModel):
@@ -396,6 +398,7 @@ class AdminResidentDetailResponse(BaseModel):
     occupation: str | None
     status: str
     requests: list[AdminResidentRequestEntry]
+    photo_version: str | None = None
 
 
 class AdminResidentUpdateInput(BaseModel):
@@ -526,6 +529,38 @@ class RequestAttachmentResponse(BaseModel):
     uploaded_at: datetime
 
 
+class ProfileResponse(BaseModel):
+    """The signed-in user's own details. Account secrets are never included."""
+
+    resident_code: str
+    email: str
+    account_status: str
+    member_since: datetime
+    first_name: str
+    middle_name: str | None
+    last_name: str
+    suffix: str | None
+    date_of_birth: date | None
+    place_of_birth: str | None
+    sex: str | None
+    civil_status: str | None
+    nationality: str | None
+    religion: str | None
+    voter_status: str | None
+    house_no: str | None
+    street: str | None
+    purok: str | None
+    years_of_residency: int | None
+    occupation: str | None
+    employer: str | None
+    contact_number: str | None
+    address: str | None
+    emergency_contact_name: str | None
+    emergency_contact_relationship: str | None
+    emergency_contact_number: str | None
+    emergency_contact_address: str | None
+
+
 class AdminRequestResidentResponse(BaseModel):
     """The requesting resident's profile, shown so the request can be checked
     before it is approved. Account secrets (password, sessions) are never
@@ -562,7 +597,10 @@ class AdminDocumentRequestDetailResponse(BaseModel):
     pickup_time: PickupTime = None
     fee: float
     processed_by: str | None
+    #: The Purok Clearance image.
     attachment: RequestAttachmentResponse | None = None
+    #: None for requests submitted before a valid ID was required.
+    valid_id_attachment: RequestAttachmentResponse | None = None
     resident: AdminRequestResidentResponse | None = None
 
 

@@ -16,6 +16,9 @@ from mysql.connector import MySQLConnection
 
 from app.features.activity_logs.service import record_activity_log
 from app.core.attachments import (
+    PUROK_CLEARANCE,
+    VALID_ID,
+    AttachmentKind,
     build_attachment_response,
     fetch_attachment_row,
     load_attachment_meta,
@@ -294,6 +297,7 @@ def load_document_request_detail(
         fee=float(request["fee"]),
         processed_by=request["processed_by"],
         attachment=load_attachment_meta(connection, request_id),
+        valid_id_attachment=load_attachment_meta(connection, request_id, VALID_ID),
         resident=resident,
     )
 
@@ -317,13 +321,14 @@ def get_document_request_detail(
 def get_document_request_attachment(
     request_id: int,
     download: bool = False,
+    kind: AttachmentKind = PUROK_CLEARANCE,
     connection: MySQLConnection = Depends(get_db),
     current_user: dict[str, object] = Depends(get_current_admin_portal_user),
 ) -> FileResponse:
-    """The resident's image for this request (Staff and administrators only;
-    the same roles that can open the request details)."""
+    """One of the resident's images for this request (Staff and administrators
+    only; the same roles that can open the request details)."""
     return build_attachment_response(
-        fetch_attachment_row(connection, request_id), download=download
+        fetch_attachment_row(connection, request_id, kind=kind), download=download
     )
 
 

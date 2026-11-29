@@ -18,6 +18,7 @@ import RequestHistory from "@/features/document-requests/request-history/Request
 import NotificationPage from "@/features/notifications/resident/NotificationPage";
 import RequestDocumentPage from "@/features/document-requests/request-document/RequestDocumentPage";
 import PotholeDetection from "@/features/potholes/resident/PotholeDetection";
+import ResidentProfilePage from "@/features/profile/ResidentProfilePage";
 import ForgotPasswordPage from "@/features/auth/forgot-password/ForgotPasswordPage";
 import ResetPasswordPage from "@/features/auth/reset-password/ResetPasswordPage";
 import {
@@ -52,6 +53,7 @@ import {
   NOTIFICATIONS_PATH,
   RESIDENT_HOME_PATH,
   RESIDENT_MY_REQUESTS_PATH,
+  RESIDENT_PROFILE_PATH,
   RESIDENT_REQUEST_DOCUMENT_PATH,
   RESIDENT_REQUEST_HISTORY_PATH,
   RESET_PASSWORD_PATH,
@@ -331,6 +333,24 @@ function AppRoutes() {
                 onRequestHistory={() => navigate(RESIDENT_REQUEST_HISTORY_PATH)}
                 onNotifications={() => navigate(NOTIFICATIONS_PATH)}
                 onRequestSubmitted={handleRequestCreated}
+                onSessionExpired={handleSessionExpired}
+                onLogout={handleLogout}
+              />
+            )}
+          </RequireResident>
+        }
+      />
+
+      <Route
+        path={RESIDENT_PROFILE_PATH}
+        element={
+          <RequireResident user={user}>
+            {(authUser) => (
+              <ResidentProfilePage
+                user={authUser}
+                unreadCount={unreadCount}
+                onBackToDashboard={() => navigate(RESIDENT_HOME_PATH)}
+                onMyRequests={() => navigate(RESIDENT_MY_REQUESTS_PATH)}
                 onSessionExpired={handleSessionExpired}
                 onLogout={handleLogout}
               />
