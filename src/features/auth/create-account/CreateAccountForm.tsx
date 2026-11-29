@@ -25,9 +25,10 @@ import type {
 } from "./CreateAccountType";
 
 import {
-  MOBILE_NUMBER_LENGTH,
+  dateOfBirthError,
+  latestBirthDate,
   PASSWORD_REQUIREMENTS,
-  mobileNumberError,
+  toMobileNumberInput,
   validateStep,
   submitRegistration,
   getCreateAccountError,
@@ -226,10 +227,14 @@ const CreateAccountForm = ({
   ) => {
     const target = event.target;
     const { name } = target;
+    const isMobileNumber =
+      name === "contactNumber" || name === "emergencyContactNumber";
     const value =
       target instanceof HTMLInputElement && target.type === "checkbox"
         ? target.checked
-        : target.value;
+        : isMobileNumber
+          ? toMobileNumberInput(target.value)
+          : target.value;
 
     setFormData((previous) => ({
       ...previous,
@@ -240,15 +245,7 @@ const CreateAccountForm = ({
       setFormError("");
     }
 
-    if (name === "contactNumber" || name === "emergencyContactNumber") {
-      // Letters and symbols are reported while typing; a number that is only
-      // too short waits for Next / Submit.
-      const typed = String(value);
-      setErrors((previous) => ({
-        ...previous,
-        [name]: /[^0-9]/.test(typed) ? mobileNumberError(typed) : undefined,
-      }));
-    } else if (errors[name as keyof CreateAccountErrors]) {
+    if (errors[name as keyof CreateAccountErrors]) {
       setErrors((previous) => ({
         ...previous,
         [name]: undefined,
@@ -426,6 +423,7 @@ const CreateAccountForm = ({
                 <DatePickerInput
                   id="dateOfBirth"
                   value={formData.dateOfBirth}
+                  max={latestBirthDate()}
                   onChange={(value) => {
                     setFormData((previous) => ({
                       ...previous,
@@ -436,12 +434,11 @@ const CreateAccountForm = ({
                       setFormError("");
                     }
 
-                    if (errors.dateOfBirth) {
-                      setErrors((previous) => ({
-                        ...previous,
-                        dateOfBirth: undefined,
-                      }));
-                    }
+                    // A typed date that is too recent is reported at once.
+                    setErrors((previous) => ({
+                      ...previous,
+                      dateOfBirth: value ? dateOfBirthError(value) : undefined,
+                    }));
                   }}
                   disabled={isLoading}
                   toggleIcon={
@@ -664,7 +661,6 @@ const CreateAccountForm = ({
                   name="contactNumber"
                   type="tel"
                   inputMode="numeric"
-                  maxLength={MOBILE_NUMBER_LENGTH}
                   value={formData.contactNumber}
                   onChange={handleChange}
                   placeholder="09XXXXXXXXX"
@@ -785,7 +781,6 @@ const CreateAccountForm = ({
                   name="emergencyContactNumber"
                   type="tel"
                   inputMode="numeric"
-                  maxLength={MOBILE_NUMBER_LENGTH}
                   value={formData.emergencyContactNumber}
                   onChange={handleChange}
                   placeholder="09XXXXXXXXX"

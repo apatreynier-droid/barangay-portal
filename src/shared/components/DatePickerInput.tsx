@@ -33,6 +33,7 @@ import {
   moveIsoByDays,
   moveIsoByMonths,
   parseDateText,
+  toIsoDate,
 } from "./DatePickerLogic";
 import calendarIcon from "@/assets/icons/calendar.png";
 import "./DatePickerInput.css";
@@ -66,6 +67,8 @@ export type DatePickerInputProps = {
   ariaLabel?: string;
   placeholder?: string;
   id?: string;
+  /** Latest ISO date the calendar allows; typed dates are checked by the parent. */
+  max?: string;
   /** Optional icon for the calendar button; defaults to the calendar image. */
   toggleIcon?: ReactNode;
 };
@@ -103,6 +106,7 @@ const DatePickerInput = ({
   placeholder = DEFAULT_DATE_PLACEHOLDER,
   id,
   toggleIcon,
+  max,
 }: DatePickerInputProps) => {
   const reactId = useId();
   const panelId = `${id ?? "date-picker"}-calendar-${reactId}`;
@@ -113,6 +117,7 @@ const DatePickerInput = ({
   const gridRef = useRef<HTMLDivElement | null>(null);
 
   const todayIso = useMemo(() => getTodayIso(), []);
+  const isAfterMax = (iso: string) => max !== undefined && iso > max;
 
   const [text, setText] = useState(() => formatIsoToDisplay(value));
   const [isOpen, setIsOpen] = useState(false);
@@ -178,7 +183,9 @@ const DatePickerInput = ({
     (target: FocusTarget = null) => {
       const parsed = parseDateText(text);
       const typedIso = parsed.status === "valid" ? parsed.iso : "";
-      const anchorIso = selectedIso || typedIso || todayIso;
+      // An empty field opens on today, or on the latest allowed date.
+      const startIso = max !== undefined && todayIso > max ? max : todayIso;
+      const anchorIso = selectedIso || typedIso || startIso;
       const nextView = getViewMonthFromIso(anchorIso);
 
       setViewMonth(nextView);
@@ -190,7 +197,7 @@ const DatePickerInput = ({
       setFocusTarget(target);
       setIsOpen(true);
     },
-    [selectedIso, text, todayIso],
+    [max, selectedIso, text, todayIso],
   );
 
   const toggleCalendar = () => {
@@ -424,6 +431,9 @@ const DatePickerInput = ({
     if (!nextIso) return;
 
     event.preventDefault();
+    if (max !== undefined && nextIso > max) {
+      nextIso = max;
+    }
     setViewMonth(getViewMonthFromIso(nextIso));
     setActiveIso(nextIso);
     setFocusTarget("grid");
@@ -553,6 +563,18 @@ const DatePickerInput = ({
         ? "Next year"
         : "Next years";
   const monthTitle = formatMonthYear(viewMonth.year, viewMonth.month);
+  // The first month shown after pressing "next" in the current view.
+  const following =
+    view === "days"
+      ? addMonths(viewMonth.year, viewMonth.month, 1)
+      : {
+          year:
+            view === "months"
+              ? viewMonth.year + 1
+              : yearRangeStart + YEAR_RANGE_SIZE,
+          month: 0,
+        };
+  const isNextDisabled = isAfterMax(toIsoDate(following.year, following.month, 1));
 
 
   return (
@@ -674,6 +696,7 @@ const DatePickerInput = ({
               aria-label={nextLabel}
               title={nextLabel}
               onClick={goToNext}
+              disabled={isNextDisabled}
             >
               <ChevronIcon direction="next" />
             </button>
@@ -720,6 +743,7 @@ const DatePickerInput = ({
                       aria-selected={day.iso === selectedIso}
                       aria-current={day.isToday ? "date" : undefined}
                       aria-label={formatDayAriaLabel(day.iso)}
+                      disabled={isAfterMax(day.iso)}
                       onClick={() => handleSelectDay(day.iso)}
                     >
                       {day.day}
@@ -762,6 +786,9 @@ const DatePickerInput = ({
                         }`}
                         tabIndex={viewMonth.month === monthIndex ? 0 : -1}
                         aria-selected={isSelected}
+                        disabled={isAfterMax(
+                          toIsoDate(viewMonth.year, monthIndex, 1),
+                        )}
                         onClick={() => handleSelectMonth(monthIndex)}
                       >
                         {monthName}
@@ -801,6 +828,7 @@ const DatePickerInput = ({
                         }`}
                         tabIndex={viewMonth.year === year ? 0 : -1}
                         aria-selected={isSelected}
+                        disabled={isAfterMax(toIsoDate(year, 0, 1))}
                         onClick={() => handleSelectYear(year)}
                       >
                         {year}
@@ -817,6 +845,7 @@ const DatePickerInput = ({
               type="button"
               className="date-picker-footer-button"
               onClick={handleSelectToday}
+              disabled={isAfterMax(todayIso)}
             >
               Today
             </button>

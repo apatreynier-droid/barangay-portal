@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator, Field, field_validator
 
+from .core.common import MANILA_TIMEZONE
 from .core.puroks import validate_purok
 
 #: Basic deliverability check; registration emails are sent to this address.
@@ -21,6 +22,11 @@ _REGISTRATION_PASSWORD_PATTERN = re.compile(r"^(?=.*[A-Z])(?=.*[0-9]).{8,}$")
 #: Mobile numbers at registration: exactly 11 digits (e.g. 09171234567). Same
 #: rule as mobileNumberError in src/features/auth/create-account/CreateAccountLogic.ts.
 _MOBILE_NUMBER_PATTERN = r"^[0-9]{11}$"
+
+
+#: Youngest age that may register. Same rule as MINIMUM_AGE in the frontend
+#: (src/features/auth/create-account/CreateAccountLogic.ts).
+MINIMUM_REGISTRATION_AGE = 18
 
 
 def pickup_time_from_db(value: object) -> object:
@@ -57,7 +63,7 @@ class RegisterInput(BaseModel):
     # Extended registration details (all optional to stay backward compatible)
     middle_name: str | None = Field(default=None, max_length=100)
     suffix: str | None = Field(default=None, max_length=20)
-    date_of_birth: date | None = None
+    date_of_birth: date
     place_of_birth: str | None = Field(default=None, max_length=255)
     sex: str | None = Field(default=None, max_length=10)
     civil_status: str | None = Field(default=None, max_length=20)
@@ -68,6 +74,19 @@ class RegisterInput(BaseModel):
     street: str | None = Field(default=None, max_length=150)
     purok: str | None = Field(default=None, max_length=50)
     years_of_residency: int | None = Field(default=None, ge=0, le=150)
+
+    @field_validator("date_of_birth")
+    @classmethod
+    def _validate_age(cls, value: date) -> date:
+        """Only adults may register; ages are counted in Philippine time."""
+        today = datetime.now(MANILA_TIMEZONE).date()
+        had_birthday = (today.month, today.day) >= (value.month, value.day)
+        age = today.year - value.year - (0 if had_birthday else 1)
+        if age < MINIMUM_REGISTRATION_AGE:
+            raise ValueError(
+                f"You must be at least {MINIMUM_REGISTRATION_AGE} years old to register."
+            )
+        return value
 
     @field_validator("email")
     @classmethod

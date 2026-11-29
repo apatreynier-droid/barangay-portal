@@ -200,6 +200,7 @@ def run_flow(admin_token: str) -> None:
             "email": PROBE_EMAIL,
             "password": PROBE_PASSWORD,
             "phone": "09171234567",
+            "date_of_birth": "1990-01-15",
             "address": "Purok Notification, Barangay Lagab",
             "purok": "Purok - 1",
         },

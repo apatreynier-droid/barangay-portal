@@ -190,6 +190,7 @@ def register(local_part: str, **extra: Any) -> tuple[str, int, Any]:
             "email": email,
             "password": PASSWORD,
             "phone": "09171234567",
+            "date_of_birth": "1990-01-15",
             "address": "1 Probe Street",
             "purok": "Purok - 1",
             **extra,

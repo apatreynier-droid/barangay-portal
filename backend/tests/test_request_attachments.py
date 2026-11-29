@@ -278,7 +278,8 @@ def create_resident(admin_token: str, email: str, last_name: str) -> str | None:
             "last_name": last_name,
             "email": email,
             "password": RESIDENT_PASSWORD,
-            "phone": "+639000000000",
+            "phone": "09171234567",
+            "date_of_birth": "1990-01-15",
             "address": "1 Probe Street, Purok 1",
         },
     )

@@ -8,6 +8,48 @@ import {
   registerUser,
   type RegistrationResult,
 } from "@/shared/api";
+import { PHILIPPINE_TIMEZONE } from "@/shared/lib/manilaTime";
+
+/** Youngest age that may register. Same rule as the backend (app/schemas.py). */
+export const MINIMUM_AGE = 18;
+
+export const UNDERAGE_MESSAGE = `You must be at least ${MINIMUM_AGE} years old to register`;
+
+/**
+ * The latest date of birth (`yyyy-mm-dd`) that is old enough today, using the
+ * date in Philippine time.
+ */
+export const latestBirthDate = (now: Date = new Date()): string => {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: PHILIPPINE_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const year = Number(today.slice(0, 4)) - MINIMUM_AGE;
+  const monthDay = today.slice(5);
+  const isLeapYear = new Date(year, 1, 29).getDate() === 29;
+
+  return `${year}-${monthDay === "02-29" && !isLeapYear ? "02-28" : monthDay}`;
+};
+
+/** What is wrong with a date of birth, or undefined when it is valid. */
+export const dateOfBirthError = (value: string): string | undefined => {
+  if (!value) {
+    return "Date of birth is required";
+  }
+  // ISO dates compare correctly as text.
+  return value > latestBirthDate() ? UNDERAGE_MESSAGE : undefined;
+};
+
+/**
+ * Keeps only the digits of a typed or pasted mobile number. A pasted
+ * "+63 917 123 4567" becomes the local form, "09171234567".
+ */
+export const toMobileNumberInput = (value: string): string => {
+  const local = value.trim().replace(/^\+63\s*/, "0");
+  return local.replace(/[^0-9]/g, "").slice(0, MOBILE_NUMBER_LENGTH);
+};
 
 /** Digits in a mobile number, e.g. 09171234567. Same rule as the backend. */
 export const MOBILE_NUMBER_LENGTH = 11;
@@ -93,8 +135,9 @@ export const validateStep = (
       errors.firstName = "First name is required";
     }
 
-    if (!formData.dateOfBirth) {
-      errors.dateOfBirth = "Date of birth is required";
+    const birthDateError = dateOfBirthError(formData.dateOfBirth);
+    if (birthDateError) {
+      errors.dateOfBirth = birthDateError;
     }
 
     if (!formData.placeOfBirth.trim()) {
