@@ -98,8 +98,8 @@ def summarize() -> None:
     print("All activity-log checks passed.")
 def start_probe_resident() -> None:
     """Create (or reset) the throwaway resident used for the 403 check."""
-    from app.database import create_connection
-    from app.security import hash_password
+    from app.core.database import create_connection
+    from app.core.security import hash_password
 
     connection = create_connection()
     try:
@@ -132,7 +132,7 @@ def start_probe_resident() -> None:
 
 def remove_probe_resident() -> None:
     """Delete the throwaway resident account (its audit rows are kept)."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -144,7 +144,7 @@ def remove_probe_resident() -> None:
         connection.close()
 def log_id_watermark() -> int:
     """Highest audit id before the run, so this script's rows can be removed."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -159,7 +159,7 @@ def log_id_watermark() -> int:
 
 def remove_test_log_entries(watermark: int) -> None:
     """Delete only the audit rows this script created during the run."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -175,7 +175,7 @@ def remove_test_log_entries(watermark: int) -> None:
 
 def probe_resident_id() -> int:
     """Return the probe resident's ``resident_profiles.id``."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -214,7 +214,7 @@ def latest_entry(
 
 def cleanup_flow(request_id: int | None) -> None:
     """Remove the probe request and resident account created by the flow."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:

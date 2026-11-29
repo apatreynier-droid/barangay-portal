@@ -6,16 +6,21 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator, Field, field_validator
 
-from .puroks import validate_purok
+from .core.puroks import validate_purok
 
 #: Basic deliverability check; registration emails are sent to this address.
 _EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 #: Registration password rule: at least 8 characters, one uppercase letter and
 #: one number. Same rule as PASSWORD_PATTERN in the frontend
-#: (src/Utils/Auth/CreateAccountLogic.ts). `[0-9]` instead of `\d` because
+#: (src/features/auth/create-account/CreateAccountLogic.ts). `[0-9]` instead of `\d` because
 #: Python's `\d` also matches non-ASCII digits, JavaScript's does not.
 _REGISTRATION_PASSWORD_PATTERN = re.compile(r"^(?=.*[A-Z])(?=.*[0-9]).{8,}$")
+
+
+#: Mobile numbers at registration: exactly 11 digits (e.g. 09171234567). Same
+#: rule as mobileNumberError in src/features/auth/create-account/CreateAccountLogic.ts.
+_MOBILE_NUMBER_PATTERN = r"^[0-9]{11}$"
 
 
 def pickup_time_from_db(value: object) -> object:
@@ -47,7 +52,7 @@ class RegisterInput(BaseModel):
     last_name: str = Field(min_length=1, max_length=100)
     email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=8, max_length=128)
-    phone: str = Field(min_length=10, max_length=20)
+    phone: str = Field(pattern=_MOBILE_NUMBER_PATTERN)
     address: str = Field(min_length=1, max_length=255)
     # Extended registration details (all optional to stay backward compatible)
     middle_name: str | None = Field(default=None, max_length=100)
@@ -97,7 +102,9 @@ class RegisterInput(BaseModel):
     emergency_contact_relationship: str | None = Field(
         default=None, max_length=50
     )
-    emergency_contact_number: str | None = Field(default=None, max_length=20)
+    emergency_contact_number: str | None = Field(
+        default=None, pattern=_MOBILE_NUMBER_PATTERN
+    )
     emergency_contact_address: str | None = Field(default=None, max_length=255)
 
 
@@ -221,7 +228,7 @@ class DashboardSummaryResponse(BaseModel):
 
 
 class AdminStatusStats(BaseModel):
-    """Dashboard counters (computed in app/analytics.py).
+    """Dashboard counters (computed in app/features/reports/analytics.py).
 
     ``pending``/``approved``/``processing``/``ready_for_pickup`` are the
     current number of requests in that exact status. ``completed`` and
@@ -500,6 +507,27 @@ class RequestAttachmentResponse(BaseModel):
     uploaded_at: datetime
 
 
+class AdminRequestResidentResponse(BaseModel):
+    """The requesting resident's profile, shown so the request can be checked
+    before it is approved. Account secrets (password, sessions) are never
+    included."""
+
+    resident_code: str
+    full_name: str
+    account_status: str
+    date_of_birth: date | None
+    place_of_birth: str | None
+    sex: str | None
+    civil_status: str | None
+    nationality: str | None
+    voter_status: str | None
+    occupation: str | None
+    address: str | None
+    purok: str | None
+    years_of_residency: int | None
+    contact_number: str | None
+
+
 class AdminDocumentRequestDetailResponse(BaseModel):
     id: int
     request_number: str
@@ -516,6 +544,7 @@ class AdminDocumentRequestDetailResponse(BaseModel):
     fee: float
     processed_by: str | None
     attachment: RequestAttachmentResponse | None = None
+    resident: AdminRequestResidentResponse | None = None
 
 
 class AdminRequestActionInput(BaseModel):
@@ -783,7 +812,7 @@ class AdminReportsResponse(BaseModel):
 
 
 # --------------------------------------------------------------------------- #
-#  Pothole reports (see app/potholes/, migration 012)                       #
+#  Pothole reports (see app/features/potholes/, migration 012)                       #
 # --------------------------------------------------------------------------- #
 
 PotholeStatus = Literal[
@@ -887,6 +916,21 @@ class AdminPotholeNearbyReport(BaseModel):
     distance_m: float
     detection_count: int | None
     duplicate_of_report_id: int | None
+    reported_at: datetime
+
+
+class AdminPotholePriorityItem(BaseModel):
+    """One place in the repair priority list (1 is the most urgent)."""
+
+    rank: int
+    id: int
+    report_number: str
+    status: PotholeStatus
+    purok: str | None
+    location_description: str
+    #: The count used for ranking: confirmed by an administrator, else the AI's.
+    pothole_count: int
+    count_source: Literal["confirmed", "ai", "none"]
     reported_at: datetime
 
 

@@ -22,8 +22,8 @@ sys.path.insert(0, str(BACKEND_DIR))
 from fastapi import HTTPException  # noqa: E402
 from starlette.requests import Request as StarletteRequest  # noqa: E402
 
-from app.routers.auth import login  # noqa: E402
-from app.rate_limit import (  # noqa: E402
+from app.features.auth.router import login  # noqa: E402
+from app.core.rate_limit import (  # noqa: E402
     IPRateLimiter,
     LoginRateLimiter,
     RateLimitConfig,

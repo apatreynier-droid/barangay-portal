@@ -28,11 +28,11 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-import app.request_notifications as request_notifications  # noqa: E402
-from app.database import create_connection
-from app.email_templates import render_request_status_email
-from app.email_service import EmailDeliveryError
-from app.request_notifications import (
+import app.features.document_requests.notifications as request_notifications  # noqa: E402
+from app.core.database import create_connection
+from app.mail.templates import render_request_status_email
+from app.mail.service import EmailDeliveryError
+from app.features.document_requests.notifications import (
     DELIVERY_DUPLICATE,
     DELIVERY_FAILED,
     DELIVERY_SKIPPED,
@@ -41,7 +41,7 @@ from app.request_notifications import (
     load_request_owner,
     send_request_status_email,
 )
-from app.security import hash_password
+from app.core.security import hash_password
 
 logger = logging.getLogger(__name__)
 

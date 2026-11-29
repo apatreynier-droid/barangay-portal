@@ -103,7 +103,7 @@ def summarize() -> None:
 
 def table_watermark(table: str) -> int:
     """Highest id in ``table`` before the run, so this run's rows can be removed."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -117,7 +117,7 @@ def table_watermark(table: str) -> int:
 
 
 def probe_user_id() -> int | None:
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -412,7 +412,7 @@ def main() -> None:
 
 def first_resident_user_id() -> int | None:
     """Id of any real resident account, used for the 404 check."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -431,7 +431,7 @@ def cleanup(
     probe_id: int | None, log_watermark: int, notification_watermark: int
 ) -> None:
     """Delete the probe account and every row this run created."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:

@@ -18,7 +18,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.database import create_connection  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
 
 MIGRATION_FILE = BACKEND_DIR / "scripts" / "migrations" / "013_add_pothole_detection.sql"
 ADD_COLUMN = re.compile(r"ADD COLUMN `(\w+)`")

@@ -1,7 +1,7 @@
 r"""Idempotently add the ``notifications.dedupe_key`` duplicate guard.
 
 The UNIQUE index on ``dedupe_key`` lets the database reject duplicate admin
-notifications for a repeated action (see ``app/notifications.py``).
+notifications for a repeated action (see ``app/features/notifications/service.py``).
 
 Checks ``information_schema`` first, so it is safe to run multiple times:
 
@@ -19,7 +19,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.database import create_connection  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
 
 TABLE_NAME = "notifications"
 COLUMN_NAME = "dedupe_key"

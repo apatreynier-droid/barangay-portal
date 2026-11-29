@@ -2,11 +2,11 @@ r"""Generate the Lucide icon PNGs used inside HTML emails.
 
 Gmail (and most mail apps) do not render inline ``<svg>`` and block ``data:``
 image URLs, so email icons are shipped as small PNGs embedded in the message
-as CID inline images (see ``app/email_assets.py``). This script draws the
+as CID inline images (see ``app/mail/assets.py``). This script draws the
 original Lucide SVG geometry (24x24 viewBox, stroke-width 2, round caps/joins,
 copied from lucide-react v1.61.0, ISC license) with headless Microsoft Edge at
 4x resolution on a transparent background and saves 96x96 PNGs to
-``app/email_assets/``. The committed PNGs are what the backend uses; run this
+``app/mail/images/``. The committed PNGs are what the backend uses; run this
 only to change or add icons (Windows + Edge required):
 
     cd backend
@@ -24,7 +24,7 @@ import zlib
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-ASSET_DIR = BACKEND_DIR / "app" / "email_assets"
+ASSET_DIR = BACKEND_DIR / "app" / "mail" / "images"
 SIZE = 96  # pixels (24 * 4) - displayed at 18-32px, so crisp on retina screens
 
 EDGE_CANDIDATES = (

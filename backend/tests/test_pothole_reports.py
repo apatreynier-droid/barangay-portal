@@ -43,10 +43,10 @@ for path in (BACKEND_DIR, BACKEND_DIR / "tests"):
 import test_request_attachments as base  # noqa: E402  (shared HTTP/DB helpers)
 from PIL import Image  # noqa: E402
 
-from app.attachments import STORED_FILENAME_PATTERN  # noqa: E402
-from app.config import settings  # noqa: E402
-from app.database import create_connection  # noqa: E402
-from app.potholes import pothole_photos_dir  # noqa: E402
+from app.core.attachments import STORED_FILENAME_PATTERN  # noqa: E402
+from app.core.config import settings  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
+from app.features.potholes import pothole_photos_dir  # noqa: E402
 
 check = base.check
 http = base.http

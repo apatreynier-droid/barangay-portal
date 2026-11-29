@@ -17,7 +17,7 @@ Browser ──HTTPS──► Vite :5173   (pages, JS)
 ```
 
 The frontend works out the API address by itself
-(`src/Utils/Shared/api/client.ts`): it uses **the same protocol and host as the page**,
+(`src/shared/api/client.ts`): it uses **the same protocol and host as the page**,
 on port 8000. So `https://localhost:5173` calls `https://localhost:8000`, and
 `https://192.168.1.25:5173` on a phone calls `https://192.168.1.25:8000`. No API
 URLs are hard-coded anywhere, which also rules out mixed-content errors.
@@ -149,13 +149,13 @@ re-optimizes dependencies.
 | `backend/run_https.py` | **New.** Starts uvicorn with `--ssl-certfile/--ssl-keyfile`, `--reload`, host `0.0.0.0`, port `8000`. |
 | `backend/.env` | `FRONTEND_URL=https://...`, `CORS_ORIGINS` and `CORS_ORIGIN_REGEX` accept **https** origins only, plus `DEV_SSL_CERTFILE` / `DEV_SSL_KEYFILE`. |
 | `backend/.env.example` | Same, as a template. |
-| `backend/app/config.py` | Fallback defaults (used only when `.env` lacks a value) are now `https://localhost:5173`. |
+| `backend/app/core/config.py` | Fallback defaults (used only when `.env` lacks a value) are now `https://localhost:5173`. |
 | `.env.example` (frontend, **new**) | Documents `VITE_API_BASE_URL` for production. |
 | `.gitignore` | Ignores `certs/`, `*.pem`, `*.key`, `*.crt`, `*.p12`, `*.pfx`. |
 | `backend/tests/test_*.py` | Scripts that call the running server now use `https://localhost:8000` (override with `$env:API_BASE_URL`). Scripts that start their own private server on another port are unchanged. |
 | `backend/README.md` | "Run the API" section now uses HTTPS. |
 
-**Not changed:** `src/Utils/Shared/api/`, all pages, components and styles,
+**Not changed:** `src/shared/api/`, all pages, components and styles,
 authentication, tokens, rate limits, database schema, API routes, SMTP, file
 uploads and pothole detection.
 

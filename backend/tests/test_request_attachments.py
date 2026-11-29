@@ -40,12 +40,12 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.attachments import (  # noqa: E402
+from app.core.attachments import (  # noqa: E402
     STORED_FILENAME_PATTERN,
     request_attachments_dir,
 )
-from app.config import settings  # noqa: E402
-from app.database import create_connection  # noqa: E402
+from app.core.config import settings  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
 
 # The dev server runs over HTTPS (run_https.py). Override with API_BASE_URL.
 BASE_URL = os.getenv("API_BASE_URL", "https://localhost:8000").rstrip("/")

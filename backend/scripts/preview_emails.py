@@ -1,7 +1,7 @@
 r"""Render every portal email to local HTML files for visual review.
 
 Nothing is sent: this only calls the template renderers in
-``app/email_templates.py`` with clearly marked SAMPLE data and writes
+``app/mail/templates.py`` with clearly marked SAMPLE data and writes
 
 * ``<out>/<name>.html``  - the HTML email exactly as a mail client receives it
 * ``<out>/<name>.txt``   - its plain-text fallback
@@ -25,8 +25,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.email_assets import html_with_data_uris  # noqa: E402
-from app.email_templates import (  # noqa: E402
+from app.mail.assets import html_with_data_uris  # noqa: E402
+from app.mail.templates import (  # noqa: E402
     EVENT_APPROVED,
     EVENT_REGISTERED,
     EVENT_REJECTED,

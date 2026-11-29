@@ -48,7 +48,7 @@ const loadHttpsOptions = (env: Record<string, string>) => {
  * The backend's certificate is still verified: Node does not read the Windows
  * trust store, so the mkcert root (from `mkcert -CAROOT`) is added to the
  * normal public roots. X-Forwarded-For carries the phone's real IP, which the
- * backend's rate limits use (app/rate_limit.py).
+ * backend's rate limits use (app/core/rate_limit.py).
  */
 const loadApiProxy = (env: Record<string, string>) => {
   const target = env.DEV_API_PROXY_TARGET || 'https://localhost:8000'
@@ -78,6 +78,8 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
+    // "@/..." imports start at src/ (see also tsconfig.app.json).
+    resolve: { alias: { '@': resolve(projectRoot, 'src') } },
     server: {
       https,
       // Listen on every network interface so phones on the same network can

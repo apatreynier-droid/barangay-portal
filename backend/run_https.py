@@ -83,6 +83,8 @@ def main() -> int:
         host=host,
         port=port,
         reload=True,
+        # Open live update streams (/api/events) must not delay a restart.
+        timeout_graceful_shutdown=2,
         # Only watch the application code, not uploads/ or ml_training/.
         reload_dirs=[str(BACKEND_DIR / "app")],
         ssl_certfile=str(certfile),

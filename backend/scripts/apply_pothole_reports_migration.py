@@ -20,8 +20,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.database import create_connection  # noqa: E402
-from app.potholes import pothole_photos_dir  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
+from app.features.potholes import pothole_photos_dir  # noqa: E402
 
 MIGRATION_FILE = BACKEND_DIR / "scripts" / "migrations" / "012_add_pothole_reports.sql"
 CREATE_PATTERN = re.compile(r"CREATE TABLE IF NOT EXISTS `(\w+)`")

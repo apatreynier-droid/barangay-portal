@@ -23,7 +23,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.email_templates import (  # noqa: E402
+from app.mail.templates import (  # noqa: E402
     EVENT_APPROVED,
     EVENT_REGISTERED,
     EVENT_REJECTED,
@@ -34,8 +34,8 @@ from app.email_templates import (  # noqa: E402
     render_registration_email,
     render_request_status_email,
 )
-from app.email_service import build_message  # noqa: E402
-from app.request_notifications import NOTIFIABLE_STATUSES  # noqa: E402
+from app.mail.service import build_message  # noqa: E402
+from app.features.document_requests.notifications import NOTIFIABLE_STATUSES  # noqa: E402
 
 failures: list[str] = []
 
