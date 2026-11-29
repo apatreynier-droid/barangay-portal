@@ -11,6 +11,7 @@
   padding: 20px 14px 16px;
   background: #10243e;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -68,14 +69,22 @@
 
 .admin-nav {
   display: flex;
+  /* Scrolls on short screens so the account card stays at the bottom. */
+  flex: 1 1 auto;
+  min-height: 0;
   flex-direction: column;
   gap: 4px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
 /* Subtle grouping: small muted labels separate the MAIN tools from the
    reporting/system tools without adding much height. */
 .admin-nav-section {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: 4px;
 }
@@ -204,4 +213,70 @@
   font-weight: 700;
 }
 
-/* Footer styles live in the shared SidebarUserFooter.css. */
+/* ------------------------------ Account card ------------------------------- */
+/* Admin look for the shared SidebarUserFooter; the avatar matches the one in
+   the top bar. */
+
+.admin-sidebar .sidebar-user-footer {
+  flex-shrink: 0;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-sidebar .sidebar-user-avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.3);
+  font-size: 14px;
+}
+
+.admin-sidebar .sidebar-user-info {
+  flex: 1;
+  line-height: 1.35;
+}
+
+.admin-sidebar .sidebar-user-info strong {
+  font-weight: 600;
+}
+
+.admin-sidebar .sidebar-user-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-sidebar .sidebar-user-logout {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.admin-sidebar .sidebar-user-logout:hover {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.admin-sidebar .sidebar-user-logout:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Narrow icon rail: stack the avatar above the logout button. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .admin-sidebar .sidebar-user-footer {
+    flex-direction: column;
+    padding: 8px 0;
+  }
+}

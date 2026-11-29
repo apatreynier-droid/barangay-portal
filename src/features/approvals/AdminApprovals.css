@@ -5,8 +5,8 @@
   width: fit-content;
   padding: 7px 16px;
   border-radius: 999px;
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
   font-size: 13px;
   font-weight: 700;
 }
@@ -23,9 +23,9 @@
   flex-direction: column;
   gap: 16px;
   padding: 20px 22px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 12px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
 }
 
 .approvals-card-header {
@@ -35,21 +35,21 @@
 }
 
 .approvals-card-id {
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font-size: 13px;
   font-weight: 700;
 }
 
 .approvals-card-position {
   margin-left: auto;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12px;
   font-weight: 700;
 }
 
 .approvals-queue-note {
   margin: 8px 0 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
 }
 
@@ -72,7 +72,7 @@
 
 .approvals-card-field dt {
   margin-bottom: 4px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -81,7 +81,7 @@
 
 .approvals-card-field dd {
   margin: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -95,8 +95,8 @@
   margin: 0;
   padding: 8px 12px;
   border-radius: 9px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: light-dark(#fef2f2, #1b273e);
+  color: light-dark(#b91c1c, #ee8c8c);
   font-size: 12px;
   font-weight: 600;
 }
@@ -192,8 +192,8 @@
 /* Registration confirm dialog: green Approve variant. The shared
    ResidentStatusConfirmModal.css keeps its danger/info styles untouched. */
 .residents-confirm-icon.approve {
-  background: #dcfce7;
-  color: #16a34a;
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#16a34a, #8aefaf);
 }
 
 .approvals-confirm-accept {
@@ -243,21 +243,21 @@
   gap: 6px;
   margin-top: 16px;
   padding: 40px 24px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 12px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   text-align: center;
 }
 
 .approvals-empty p {
   margin: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 14px;
   font-weight: 700;
 }
 
 .approvals-empty span {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
 }
 
@@ -272,10 +272,10 @@
 
 .approvals-tab {
   padding: 9px 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 999px;
-  background: #ffffff;
-  color: #475569;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#475569, #bbc8dc);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -298,25 +298,25 @@
 }
 
 .admin-status-pill.status-deactivated {
-  background: #e2e8f0;
-  color: #334155;
+  background: light-dark(#e2e8f0, #293651);
+  color: light-dark(#334155, #ced8e8);
 }
 
 .approvals-notice {
   margin: 0 0 16px;
   padding: 10px 14px;
-  border: 1px solid #a7f3d0;
+  border: 1px solid light-dark(#a7f3d0, #227750);
   border-radius: 10px;
-  background: #ecfdf5;
-  color: #065f46;
+  background: light-dark(#ecfdf5, #1f2b45);
+  color: light-dark(#065f46, #84f5d5);
   font-size: 13px;
   font-weight: 600;
 }
 
 .approvals-notice.is-warning {
-  border-color: #fde68a;
-  background: #fffbeb;
-  color: #92400e;
+  border-color: light-dark(#fde68a, #776622);
+  background: light-dark(#fffbeb, #1f2b45);
+  color: light-dark(#92400e, #f3af86);
 }
 
 .approvals-card-note {
@@ -325,13 +325,13 @@
   align-items: center;
   gap: 4px 10px;
   margin: 0;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
 
 .approvals-card-note.is-warning {
-  color: #92400e;
+  color: light-dark(#92400e, #f3af86);
   font-weight: 600;
 }
 
@@ -339,7 +339,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #1d4ed8;
+  color: light-dark(#1d4ed8, #8aa5ef);
   font-size: 12px;
   font-weight: 700;
   font-family: inherit;
@@ -354,10 +354,10 @@
 
 .approvals-secondary-button {
   padding: 9px 20px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid light-dark(#cbd5e1, #3a4a68);
   border-radius: 9px;
-  background: #ffffff;
-  color: #1e293b;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#1e293b, #dfe6f2);
   font-size: 13px;
   font-weight: 700;
   font-family: inherit;
@@ -365,7 +365,7 @@
 }
 
 .approvals-secondary-button:hover {
-  background: #f1f5f9;
+  background: light-dark(#f1f5f9, #1f2b45);
 }
 
 .approvals-secondary-button:focus-visible {
@@ -385,7 +385,7 @@
 .registration-details-dialog .docreq-attachment-card {
   padding: 14px 0;
   border: 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 0;
 }
 
@@ -399,7 +399,7 @@
   overflow-y: auto;
   padding: 24px 26px;
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.25);
 }
 
@@ -413,19 +413,19 @@
 
 .registration-details-header h2 {
   margin: 0 0 4px;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 18px;
   overflow-wrap: anywhere;
 }
 
 .registration-details-section {
   padding: 14px 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .registration-details-section h3 {
   margin: 0 0 12px;
-  color: #152a63;
+  color: light-dark(#152a63, #92a9e8);
   font-size: 13px;
   font-weight: 700;
 }
@@ -440,7 +440,7 @@
 .registration-details-actions {
   flex-wrap: wrap;
   padding-top: 14px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .registration-reason-field {
@@ -452,7 +452,7 @@
 }
 
 .registration-reason-field label {
-  color: #1e293b;
+  color: light-dark(#1e293b, #dfe6f2);
   font-size: 13px;
   font-weight: 700;
 }
@@ -460,10 +460,10 @@
 .registration-reason-field textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid light-dark(#cbd5e1, #3a4a68);
   border-radius: 9px;
-  background: #ffffff;
-  color: #0f172a;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-family: inherit;
   resize: vertical;
@@ -471,12 +471,12 @@
 }
 
 .registration-reason-field textarea:focus {
-  outline: 2px solid #bfdbfe;
+  outline: 2px solid light-dark(#bfdbfe, #224877);
   border-color: #2563eb;
 }
 
 .registration-reason-error {
-  color: #b91c1c;
+  color: light-dark(#b91c1c, #ee8c8c);
   font-size: 12px;
   font-weight: 600;
 }

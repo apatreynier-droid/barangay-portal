@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   List,
   Loader,
+  LogOut,
   PackageCheck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -322,6 +323,7 @@ const Sidebar = ({
           lastName={lastName}
           role={role}
           onLogout={onLogout}
+          logoutIcon={LogOut}
         />
       </aside>
 

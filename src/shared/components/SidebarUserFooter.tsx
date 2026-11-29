@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Power } from "lucide-react";
+import { Power, type LucideIcon } from "lucide-react";
 import LogoutConfirmation from "./LogoutConfirmation";
 import "./SidebarUserFooter.css";
 
@@ -8,6 +8,8 @@ type SidebarUserFooterProps = {
   lastName: string;
   role: string;
   onLogout: () => void;
+  /** Icon on the logout button. */
+  logoutIcon?: LucideIcon;
 };
 
 /**
@@ -19,6 +21,7 @@ const SidebarUserFooter = ({
   lastName,
   role,
   onLogout,
+  logoutIcon: LogoutIcon = Power,
 }: SidebarUserFooterProps) => {
   const [isLogoutConfirmationOpen, setIsLogoutConfirmationOpen] =
     useState(false);
@@ -31,7 +34,8 @@ const SidebarUserFooter = ({
         </span>
 
         <div className="sidebar-user-info">
-          <strong>
+          {/* The tooltip shows a name that is too long to fit. */}
+          <strong title={`${firstName} ${lastName}`.trim()}>
             {firstName} {lastName}
           </strong>
           <span>{role}</span>
@@ -44,7 +48,7 @@ const SidebarUserFooter = ({
           aria-label="Logout"
           title="Logout"
         >
-          <Power size={18} strokeWidth={2} aria-hidden="true" />
+          <LogoutIcon size={18} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 

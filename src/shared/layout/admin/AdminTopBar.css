@@ -4,70 +4,21 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #f1f5f9;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-  /* Light hairline divider that keeps the pinned bar separated. */
-  border-bottom: 1px solid #e2e8f0;
+  gap: 16px;
+  /* The negative margins cancel `.admin-main`'s padding, so the bar spans the
+     full width and sits flush with the top. Keep them in step with that
+     padding at each breakpoint below. */
+  margin: -24px -28px 24px;
+  padding: 14px 28px;
+  background: light-dark(#ffffff, #131c2e);
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
-.admin-topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-/* Notification bell: same asset and hit target as the resident top bar,
-   with an unread-count badge instead of a bare dot. */
-.admin-notif-button {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #ffffff;
-  cursor: pointer;
-}
-
-.admin-notif-button:focus-visible {
-  outline: 2px solid #1d4ed8;
-  outline-offset: 2px;
-}
-
-.admin-notif-icon {
-  display: block;
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.admin-notif-badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #f1f5f9;
-  border-radius: 999px;
-  background: #dc2626;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-}
+/* --------------------------------- Heading --------------------------------- */
 
 .admin-topbar-heading {
   display: flex;
@@ -80,26 +31,239 @@
   min-width: 0;
 }
 
-.admin-topbar-heading h1 {
+.admin-topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.admin-topbar-breadcrumb-current {
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  color: light-dark(#1d4ed8, #8aa5ef);
+  font-weight: 600;
 }
 
 .admin-topbar-heading h1 {
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 20px;
-  color: #0f172a;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .admin-topbar-heading p {
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   font-size: 13px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 /* The dashboard greeting uses a short single line on phones. The hidden
    variant uses display: none, so it stays out of the accessibility tree. */
 .admin-welcome--short {
   display: none;
+}
+
+/* --------------------------------- Actions --------------------------------- */
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.admin-topbar-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
+  border-radius: 999px;
+  background: light-dark(#f8fafc, #18243a);
+  color: light-dark(#475569, #bbc8dc);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Light / dark switch (the shared ThemeToggle, restyled for this bar). */
+.admin-topbar .theme-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
+  border-radius: 999px;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#475569, #bbc8dc);
+}
+
+.admin-topbar .theme-toggle:hover {
+  border-color: light-dark(#cbd5e1, #3a4a68);
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#0f172a, #e9eef7);
+}
+
+.admin-topbar .theme-toggle:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.admin-notif-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
+  border-radius: 999px;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#475569, #bbc8dc);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-notif-button:hover {
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#0f172a, #e9eef7);
+}
+
+.admin-notif-button:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.admin-notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid light-dark(#ffffff, #1e293f);
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Signed-in account, separated from the controls by a hairline. */
+.admin-topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 1px solid light-dark(#e2e8f0, #2a3651);
+}
+
+.admin-topbar-avatar {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8, #0f2a5c);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px light-dark(#dbeafe, #26334d);
+}
+
+.admin-topbar-identity {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.admin-topbar-identity strong {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: light-dark(#0f172a, #e9eef7);
+}
+
+.admin-topbar-identity small {
+  font-size: 11px;
+  color: light-dark(#64748b, #98a7c0);
+}
+
+/* ------------------------------- Breakpoints ------------------------------- */
+
+@media (max-width: 1200px) {
+  .admin-topbar-date {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .admin-topbar {
+    margin: -20px -20px 20px;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-topbar {
+    margin: -20px -16px 18px;
+    padding: 10px 16px;
+  }
+
+  /* 44px touch target, like the other app-bar controls. */
+  .admin-topbar .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .admin-topbar-breadcrumb,
+  .admin-topbar-identity {
+    display: none;
+  }
+
+  .admin-topbar-profile {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-topbar {
+    margin: -16px -14px 16px;
+    padding: 10px 14px;
+  }
+
+  .admin-topbar-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 375px) {
+  .admin-topbar {
+    margin-right: -12px;
+    margin-left: -12px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
 }

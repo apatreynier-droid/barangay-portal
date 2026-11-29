@@ -9,9 +9,9 @@
 
 .reports-stat-card {
   padding: 20px 22px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
 }
 
 .reports-stat-value {
@@ -22,7 +22,7 @@
 }
 
 .reports-stat-blue {
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
 }
 
 .reports-stat-purple {
@@ -30,7 +30,7 @@
 }
 
 .reports-stat-green {
-  color: #059669;
+  color: light-dark(#059669, #84f5d2);
 }
 
 .reports-stat-red {
@@ -39,7 +39,7 @@
 
 .reports-stat-label {
   margin: 10px 0 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-weight: 600;
 }
@@ -88,7 +88,7 @@
 }
 
 .reports-line-cursor {
-  stroke: #cbd5e1;
+  stroke: light-dark(#cbd5e1, #3a4a68);
   stroke-width: 1;
   stroke-dasharray: 4 4;
 }
@@ -117,7 +117,7 @@
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12px;
 }
 
@@ -130,7 +130,7 @@
 /* ---------------------------- Purok bar labels ------------------------------ */
 
 .reports-purok-label {
-  fill: #64748b;
+  fill: light-dark(#64748b, #98a7c0);
   font-size: 11px;
 }
 
@@ -146,14 +146,14 @@
 
 .reports-generate-title {
   margin: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 15px;
   font-weight: 600;
 }
 
 .reports-generate-subtitle {
   margin: 4px 0 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
 }
 
@@ -181,13 +181,13 @@
 }
 
 .reports-export-button {
-  border: 1px solid #bfdbfe;
-  background: #dbeafe;
-  color: #1d4ed8;
+  border: 1px solid light-dark(#bfdbfe, #224877);
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1d4ed8, #8aa5ef);
 }
 
 .reports-export-button:hover {
-  background: #cfe0fd;
+  background: light-dark(#cfe0fd, #1c3154);
 }
 
 .reports-print-button {
@@ -232,7 +232,7 @@
 }
 
 .reports-filter-field > span {
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12px;
   font-weight: 600;
 }
@@ -247,9 +247,9 @@
 .reports-interval-group {
   display: inline-flex;
   padding: 3px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 10px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .reports-interval-button {
@@ -258,7 +258,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -286,17 +286,17 @@
   justify-content: space-between;
   gap: 8px 16px;
   margin-top: 12px;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12px;
 }
 
 .reports-filter-warning {
-  color: #b91c1c;
+  color: light-dark(#b91c1c, #ee8c8c);
   font-weight: 600;
 }
 
 .reports-filter-timezone {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 /* Stale data stays visible (dimmed) while the next range loads. */
@@ -316,7 +316,7 @@
 /* ----------------------------- Analytics panels ----------------------------- */
 
 .reports-purok-value {
-  fill: #0f172a;
+  fill: light-dark(#0f172a, #e9eef7);
   font-size: 11px;
   font-weight: 700;
 }
@@ -330,7 +330,7 @@
 }
 
 .analytics-counter dd small {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   font-weight: 600;
 }
@@ -345,18 +345,18 @@
 .reports-duration-tiles div {
   padding: 10px;
   border-radius: 10px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .reports-duration-tiles dt {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 600;
 }
 
 .reports-duration-tiles dd {
   margin: 4px 0 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 16px;
   font-weight: 800;
 }
@@ -379,13 +379,13 @@
 
 .reports-stage-name {
   overflow: hidden;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .reports-stage-value {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 700;
   text-align: right;
   white-space: nowrap;
@@ -405,7 +405,7 @@
 .reports-mini-table th,
 .reports-mini-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
   text-align: right;
   white-space: nowrap;
 }
@@ -415,52 +415,52 @@
 }
 
 .reports-mini-table thead th {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 600;
 }
 
 .reports-mini-table tbody th {
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   font-weight: 600;
 }
 
 .reports-mini-table td {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .reports-mini-table tfoot th,
 .reports-mini-table tfoot td {
   border-bottom: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 700;
 }
 
 .reports-mini-table td.is-top {
-  color: #1d4ed8;
+  color: light-dark(#1d4ed8, #8aa5ef);
   font-weight: 800;
 }
 
 .reports-mini-table tr.is-unspecified th {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-style: italic;
 }
 
 .reports-change.is-up {
-  color: #166534;
+  color: light-dark(#166534, #92e7b2);
 }
 
 .reports-change.is-down {
-  color: #b91c1c;
+  color: light-dark(#b91c1c, #ee8c8c);
 }
 
 .reports-change.is-flat {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 .reports-inline-facts {
   margin: 0 0 18px;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -598,8 +598,8 @@
   width: min(460px, 100%);
   max-height: calc(100vh - 32px);
   border-radius: 16px;
-  background: #ffffff;
-  color: #0f172a;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#0f172a, #e9eef7);
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
 }
 
@@ -625,7 +625,7 @@
 
 .reports-print-dialog header p {
   margin: 4px 0 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
 }
 
@@ -633,14 +633,14 @@
   display: flex;
   gap: 14px;
   padding-block: 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .reports-print-dialog-shortcuts button {
   padding: 0;
   border: 0;
   background: none;
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -680,7 +680,7 @@
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: #2563eb;
+  accent-color: light-dark(#2563eb, #86a8f4);
 }
 
 .reports-print-dialog footer {
@@ -690,21 +690,21 @@
   justify-content: flex-end;
   gap: 10px;
   padding-block: 14px 18px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .reports-print-dialog footer span {
   margin-right: auto;
-  color: #b91c1c;
+  color: light-dark(#b91c1c, #ee8c8c);
   font-size: 12.5px;
 }
 
 .reports-print-dialog-cancel {
   padding: 10px 18px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid light-dark(#cbd5e1, #3a4a68);
   border-radius: 10px;
-  background: #ffffff;
-  color: #334155;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#334155, #ced8e8);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -736,13 +736,13 @@
 
   @bottom-left {
     content: "Barangay Lagab - Barangay Reports and Analytics";
-    color: #4b5563;
+    color: light-dark(#4b5563, #bcc9dc);
     font: 8pt Arial, Helvetica, sans-serif;
   }
 
   @bottom-right {
     content: "Page " counter(page) " of " counter(pages);
-    color: #4b5563;
+    color: light-dark(#4b5563, #bcc9dc);
     font: 8pt Arial, Helvetica, sans-serif;
   }
 }
@@ -1136,4 +1136,9 @@
     font-size: 9pt;
     text-align: center;
   }
+}
+
+/* Hollow chart points match the card behind them in both themes. */
+.reports-line-chart-wrapper circle {
+  fill: light-dark(#ffffff, #131c2e);
 }

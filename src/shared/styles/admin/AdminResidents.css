@@ -11,10 +11,10 @@
   flex: 1;
   min-width: 0;
   padding: 11px 16px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 10px;
-  background: #ffffff;
-  color: #0f172a;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-family: inherit;
 }
@@ -24,7 +24,7 @@
 }
 
 .residents-search:focus {
-  outline: 2px solid #bfdbfe;
+  outline: 2px solid light-dark(#bfdbfe, #224877);
   border-color: #2563eb;
 }
 
@@ -32,17 +32,17 @@
   flex-shrink: 0;
   min-width: 120px;
   padding: 11px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 10px;
-  background: #ffffff;
-  color: #0f172a;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-family: inherit;
   cursor: pointer;
 }
 
 .residents-select:focus {
-  outline: 2px solid #bfdbfe;
+  outline: 2px solid light-dark(#bfdbfe, #224877);
   border-color: #2563eb;
 }
 
@@ -52,10 +52,10 @@
   align-items: center;
   gap: 7px;
   padding: 11px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 10px;
-  background: #ffffff;
-  color: #0f172a;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-family: inherit;
   white-space: nowrap;
@@ -64,19 +64,19 @@
 
 .residents-sort-button.is-active {
   border-color: #2563eb;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: light-dark(#eff6ff, #1c2840);
+  color: light-dark(#1d4ed8, #8aa5ef);
   font-weight: 600;
 }
 
 .residents-sort-button:focus-visible {
-  outline: 2px solid #bfdbfe;
+  outline: 2px solid light-dark(#bfdbfe, #224877);
   border-color: #2563eb;
 }
 
 .residents-count {
   flex-shrink: 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
   white-space: nowrap;
 }
@@ -85,9 +85,9 @@
 
 .residents-card {
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
 }
 
 .residents-table {
@@ -101,8 +101,8 @@
 
 .residents-table th {
   padding: 14px 16px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #64748b;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   font-weight: 600;
   text-align: left;
@@ -111,8 +111,8 @@
 
 .residents-table td {
   padding: 14px 16px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #334155;
+  border-bottom: 1px solid light-dark(#f1f5f9, #232f47);
+  color: light-dark(#334155, #ced8e8);
   vertical-align: middle;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .residents-table tbody tr:hover {
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .residents-empty {
@@ -177,7 +177,7 @@
 
 .residents-resident-info strong {
   display: block;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 600;
 }
 
@@ -189,7 +189,7 @@
 }
 
 .residents-code {
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -203,26 +203,26 @@
 }
 
 .residents-status.status-active {
-  background: #dcfce7;
-  color: #166534;
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .residents-status.status-inactive {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, #23304a);
+  color: light-dark(#991b1b, #eb8e8e);
 }
 
 .residents-status.status-suspended {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
 }
 
 .residents-view-button {
   padding: 7px 18px;
-  border: 1px solid #93c5fd;
+  border: 1px solid light-dark(#93c5fd, #224a77);
   border-radius: 8px;
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1d4ed8, #8aa5ef);
   font-size: 12px;
   font-weight: 700;
   font-family: inherit;
@@ -235,7 +235,7 @@
 
 .residents-view-button:hover {
   border-color: #60a5fa;
-  background: #bfdbfe;
+  background: light-dark(#bfdbfe, #1e3859);
 }
 
 .residents-view-button:active {
@@ -257,10 +257,10 @@
   gap: 8px;
   margin-bottom: 18px;
   padding: 8px 14px 8px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #ffffff;
-  color: #334155;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -281,9 +281,9 @@
 }
 
 .residents-back-link:hover {
-  border-color: #bfdbfe;
-  background: #eff6ff;
-  color: #1d4ed8;
+  border-color: light-dark(#bfdbfe, #224877);
+  background: light-dark(#eff6ff, #1c2840);
+  color: light-dark(#1d4ed8, #8aa5ef);
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
 }
 
@@ -292,7 +292,7 @@
 }
 
 .residents-back-link:active {
-  background: #dbeafe;
+  background: light-dark(#dbeafe, #26334d);
   box-shadow: none;
 }
 
@@ -336,9 +336,9 @@
   flex-direction: column;
   align-items: center;
   padding: 28px 24px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   text-align: center;
 }
 
@@ -357,14 +357,14 @@
 
 .residents-profile-card h2 {
   margin: 14px 0 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 16px;
   font-weight: 700;
 }
 
 .residents-profile-code {
   margin-top: 4px;
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font-size: 12px;
   font-weight: 600;
 }
@@ -396,10 +396,10 @@
   width: 100%;
   margin-top: 10px;
   padding: 10px 16px;
-  border: 1px solid #fecaca;
+  border: 1px solid light-dark(#fecaca, #772222);
   border-radius: 999px;
-  background: #ffffff;
-  color: #dc2626;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#dc2626, #ed8d8d);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -408,7 +408,7 @@
 }
 
 .residents-deactivate-button:hover:not(:disabled) {
-  background: #fef2f2;
+  background: light-dark(#fef2f2, #1b273e);
 }
 
 .residents-edit-button:disabled,
@@ -422,15 +422,15 @@
 .residents-info-card,
 .residents-history-card {
   padding: 20px 24px 24px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
 }
 
 .residents-info-card h3,
 .residents-history-card h3 {
   margin: 0 0 18px;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 14px;
   font-weight: 700;
 }
@@ -450,7 +450,7 @@
 
 .residents-info-item dd {
   margin: 0;
-  color: #1f2937;
+  color: light-dark(#1f2937, #e0e7f3);
   font-size: 13px;
   font-weight: 500;
   word-break: break-word;
@@ -479,12 +479,12 @@
 
 .residents-history-table td {
   padding: 10px 12px;
-  border-top: 1px solid #f1f5f9;
-  color: #334155;
+  border-top: 1px solid light-dark(#f1f5f9, #232f47);
+  color: light-dark(#334155, #ced8e8);
 }
 
 .residents-history-code {
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -499,33 +499,33 @@
 /* Request status pills */
 
 .residents-status.status-pending {
-  background: #dbeafe;
-  color: #1e40af;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1e40af, #8ea4ec);
 }
 
 .residents-status.status-processing {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
 }
 
 .residents-status.status-ready {
-  background: #ede9fe;
-  color: #5b21b6;
+  background: light-dark(#ede9fe, #202c46);
+  color: light-dark(#5b21b6, #b38feb);
 }
 
 .residents-status.status-approved {
-  background: #dbeafe;
-  color: #1e40af;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1e40af, #8ea4ec);
 }
 
 .residents-status.status-completed {
-  background: #dcfce7;
-  color: #166534;
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .residents-status.status-rejected {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, #23304a);
+  color: light-dark(#991b1b, #eb8e8e);
 }
 
 /* -------------------------------- Responsive -------------------------------- */

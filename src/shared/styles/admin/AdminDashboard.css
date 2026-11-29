@@ -1,8 +1,8 @@
 .admin-dashboard {
   min-height: 100vh;
   display: flex;
-  background: #f1f5f9;
-  color: #1f2937;
+  background: light-dark(#f1f5f9, #0b1220);
+  color: light-dark(#1f2937, #e0e7f3);
 }
 
 /* No global box-sizing reset exists, so apply border-box to every admin page
@@ -41,10 +41,10 @@
   gap: 12px;
   margin-bottom: 18px;
   padding: 12px 16px;
-  border: 1px solid #fde68a;
+  border: 1px solid light-dark(#fde68a, #776622);
   border-radius: 12px;
-  background: #fffbeb;
-  color: #92400e;
+  background: light-dark(#fffbeb, #1f2b45);
+  color: light-dark(#92400e, #f3af86);
   font-size: 13px;
   font-weight: 600;
 }
@@ -69,10 +69,10 @@
   gap: 12px;
   margin-bottom: 18px;
   padding: 12px 16px;
-  border: 1px solid #fecaca;
+  border: 1px solid light-dark(#fecaca, #772222);
   border-radius: 12px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: light-dark(#fef2f2, #1b273e);
+  color: light-dark(#b91c1c, #ee8c8c);
   font-size: 13px;
 }
 
@@ -90,7 +90,7 @@
 .admin-loading-state {
   padding: 48px 0;
   text-align: center;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 14px;
 }
 
@@ -114,7 +114,7 @@
   min-width: 0;
   padding: 16px;
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
@@ -148,34 +148,34 @@
 }
 
 .admin-stat-icon.blue {
-  background: #eff6ff;
+  background: light-dark(#eff6ff, #1c2840);
 }
 
 .admin-stat-icon.amber {
-  background: #fef3c7;
+  background: light-dark(#fef3c7, #564b1d);
 }
 
 .admin-stat-icon.green {
-  background: #d1fae5;
+  background: light-dark(#d1fae5, #1c5437);
 }
 
 .admin-stat-icon.purple {
-  background: #ede9fe;
+  background: light-dark(#ede9fe, #202c46);
 }
 
 .admin-stat-icon.teal {
-  background: #ccfbf1;
+  background: light-dark(#ccfbf1, #1d564a);
 }
 
 .admin-stat-icon.red {
-  background: #fee2e2;
+  background: light-dark(#fee2e2, #23304a);
 }
 
 .admin-stat-value {
   margin: 0;
   font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   line-height: 1.1;
 }
 
@@ -183,31 +183,31 @@
   margin: 3px 0 0;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
 }
 
 .admin-stat-note {
   margin: 4px 0 0;
   font-size: 12px;
   /* #94a3b8 only reaches 2.5:1 on white; #64748b clears 4.5:1. */
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 .admin-stat-note-muted {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 .admin-stat-note-warning {
-  color: #c2410c;
+  color: light-dark(#c2410c, #f5a584);
   font-weight: 600;
 }
 
 .admin-stat-note-purple {
-  color: #6d28d9;
+  color: light-dark(#6d28d9, #b28eeb);
 }
 
 .admin-stat-note-danger {
-  color: #b91c1c;
+  color: light-dark(#b91c1c, #ee8c8c);
 }
 
 /* ---------------------------------- Panels ---------------------------------- */
@@ -216,7 +216,7 @@
   min-width: 0;
   padding: 20px;
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
@@ -227,7 +227,7 @@
   margin: 0 0 16px;
   font-size: 15px;
   font-weight: 700;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 /* Title + optional "View all" action on one row (Recent Requests and
@@ -253,7 +253,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #1d4ed8;
+  color: light-dark(#1d4ed8, #8aa5ef);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -261,7 +261,7 @@
 }
 
 .admin-panel-link:hover {
-  background: #eff6ff;
+  background: light-dark(#eff6ff, #1c2840);
   /* Counteract the global App.css button hover lift for inline text links. */
   transform: none;
   box-shadow: none;
@@ -287,7 +287,7 @@
 
 .admin-empty-note {
   margin: 8px 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
 }
 
@@ -333,10 +333,10 @@
   gap: 8px;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 999px;
-  background: #ffffff;
-  color: #334155;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -346,8 +346,8 @@
 }
 
 .admin-status-chip:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: light-dark(#f8fafc, #18243a);
+  border-color: light-dark(#cbd5e1, #3a4a68);
   /* Neutralize the global App.css button hover lift for these chips. */
   transform: none;
   box-shadow: none;
@@ -377,8 +377,8 @@
   min-width: 22px;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12px;
   font-weight: 700;
   text-align: center;
@@ -404,7 +404,7 @@
   max-height: min(680px, calc(100dvh - 32px));
   overflow: hidden;
   border-radius: 16px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.25);
 }
 
@@ -422,14 +422,14 @@
 
 .admin-requests-modal-header h2 {
   margin: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 17px;
   font-weight: 700;
 }
 
 .admin-requests-modal-header p {
   margin: 4px 0 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12.5px;
 }
 
@@ -441,17 +441,17 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #ffffff;
-  color: #475569;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#475569, #bbc8dc);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
 
 .admin-requests-modal-close:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#0f172a, #e9eef7);
   transform: none;
   box-shadow: none;
 }
@@ -470,7 +470,7 @@
   margin: 0 22px;
   padding-bottom: 14px;
   overflow-x: auto;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid light-dark(#f1f5f9, #232f47);
   scrollbar-width: none;
 }
 
@@ -481,10 +481,10 @@
   gap: 6px;
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 999px;
-  background: #ffffff;
-  color: #475569;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#475569, #bbc8dc);
   font-size: 12.5px;
   font-weight: 600;
   font-family: inherit;
@@ -496,8 +496,8 @@
 }
 
 .admin-requests-modal-tab:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: light-dark(#f8fafc, #18243a);
+  border-color: light-dark(#cbd5e1, #3a4a68);
   transform: none;
   box-shadow: none;
 }
@@ -512,15 +512,15 @@
   min-width: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#475569, #bbc8dc);
   font-size: 11.5px;
   font-weight: 700;
   text-align: center;
 }
 
 .admin-requests-modal-tab.is-active .admin-requests-modal-tab-count {
-  background: rgba(255, 255, 255, 0.25);
+  background: light-dark(rgba(255, 255, 255, 0.25), rgba(19, 28, 46, 0.25));
   color: #ffffff;
 }
 
@@ -544,10 +544,10 @@
 .admin-requests-modal-empty {
   margin: 0;
   padding: 28px 12px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed light-dark(#cbd5e1, #3a4a68);
   border-radius: 12px;
-  background: #f8fafc;
-  color: #64748b;
+  background: light-dark(#f8fafc, #18243a);
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
   text-align: center;
 }
@@ -556,7 +556,7 @@
   display: flex;
   justify-content: flex-end;
   padding: 14px 22px 18px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid light-dark(#f1f5f9, #232f47);
 }
 
 .admin-requests-modal-view-all {
@@ -638,7 +638,7 @@
 
 /* Hover highlight band behind the active month group (Recharts-style cursor) */
 .admin-chart-cursor {
-  fill: rgba(37, 99, 235, 0.06);
+  fill: light-dark(rgba(37, 99, 235, 0.06), rgba(134, 168, 244, 0.06));
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease-out;
@@ -667,12 +667,12 @@
   max-width: 230px;
   padding: 8px 12px;
   border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: light-dark(#ffffff, #131c2e);
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
   font-size: 12px;
   line-height: 1.4;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -681,7 +681,7 @@
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 700;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .admin-chart-tooltip-row {
@@ -711,17 +711,17 @@
 
 .admin-chart-tooltip-value {
   font-weight: 700;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .admin-chart-gridline {
-  stroke: #e2e8f0;
+  stroke: light-dark(#e2e8f0, #2a3651);
   stroke-width: 1;
 }
 
 .admin-chart-axis-label {
   /* #64748b meets 4.5:1 contrast on the white panel. */
-  fill: #64748b;
+  fill: light-dark(#64748b, #98a7c0);
   font-size: 11px;
 }
 
@@ -742,7 +742,7 @@
   padding: 0;
   list-style: none;
   font-size: 12px;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
 }
 
 .admin-chart-legend li {
@@ -801,14 +801,14 @@
 
 .admin-legend-name {
   flex: 1;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .admin-legend-count {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 700;
 }
 
@@ -822,7 +822,7 @@
   min-width: 32px;
   height: 6px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: light-dark(#e2e8f0, #293651);
   overflow: hidden;
 }
 
@@ -845,9 +845,9 @@
 
 .admin-table th {
   padding: 8px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
   /* #64748b keeps 11px text at 4.5:1 contrast on white. */
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -858,8 +858,8 @@
 
 .admin-table td {
   padding: 13px 10px;
-  border-bottom: 1px solid #eef2f6;
-  color: #334155;
+  border-bottom: 1px solid light-dark(#eef2f6, #25314a);
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
 }
 
@@ -869,7 +869,7 @@
 
 .admin-request-id {
   font-weight: 700;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .admin-status-pill {
@@ -881,38 +881,38 @@
 }
 
 .admin-status-pill.status-pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
 }
 
 .admin-status-pill.status-approved {
-  background: #dbeafe;
-  color: #1e40af;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1e40af, #8ea4ec);
 }
 
 .admin-status-pill.status-ready {
-  background: #cffafe;
-  color: #155e75;
+  background: light-dark(#cffafe, #1c4f53);
+  color: light-dark(#155e75, #8fd5eb);
 }
 
 .admin-status-pill.status-processing {
-  background: #ede9fe;
-  color: #5b21b6;
+  background: light-dark(#ede9fe, #202c46);
+  color: light-dark(#5b21b6, #b38feb);
 }
 
 .admin-status-pill.status-completed {
-  background: #d1fae5;
-  color: #065f46;
+  background: light-dark(#d1fae5, #1c5437);
+  color: light-dark(#065f46, #84f5d5);
 }
 
 .admin-status-pill.status-rejected {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, #23304a);
+  color: light-dark(#991b1b, #eb8e8e);
 }
 
 .admin-table-footnote {
   margin: 12px 0 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
 }
 
@@ -922,7 +922,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #1d4ed8;
+  color: light-dark(#1d4ed8, #8aa5ef);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -959,9 +959,9 @@
   width: 100%;
   min-height: 44px;
   padding: 12px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 12px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
   text-align: left;
   cursor: pointer;
   transition:
@@ -970,8 +970,8 @@
 }
 
 .admin-request-card:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: light-dark(#f1f5f9, #1f2b45);
+  border-color: light-dark(#cbd5e1, #3a4a68);
   /* Neutralize the global App.css button hover lift for list rows. */
   transform: none;
   box-shadow: none;
@@ -1004,13 +1004,13 @@
 .admin-request-card-resident {
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: light-dark(#1f2937, #e0e7f3);
   overflow-wrap: anywhere;
 }
 
 .admin-request-card-meta {
   font-size: 12px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   overflow-wrap: anywhere;
 }
 
@@ -1079,7 +1079,7 @@
 .admin-registration-info strong {
   display: block;
   font-size: 13px;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .admin-registration-info span {
@@ -1087,7 +1087,7 @@
   margin-top: 1px;
   font-size: 11px;
   /* #64748b instead of the 2.5:1 #94a3b8. */
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 /* ------------------------------- Activity feed ------------------------------ */
@@ -1107,7 +1107,7 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .admin-activity-icon {
@@ -1118,7 +1118,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #e2e8f0;
+  background: light-dark(#e2e8f0, #293651);
   font-size: 14px;
 }
 
@@ -1131,14 +1131,14 @@
 .admin-activity-info strong {
   display: block;
   font-size: 12px;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .admin-activity-info span {
   display: block;
   margin-top: 1px;
   font-size: 11px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
 }
 
 /* ------------------------- Dashboard notification items --------------------- */
@@ -1161,14 +1161,14 @@
   padding: 10px 12px;
   border: 0;
   border-radius: 10px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
   text-align: left;
   cursor: pointer;
   transition: background-color 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .admin-notif-feed-item:hover {
-  background: #f1f5f9;
+  background: light-dark(#f1f5f9, #1f2b45);
   /* Neutralize the global App.css button hover lift for list rows. */
   transform: none;
   box-shadow: none;
@@ -1198,8 +1198,8 @@
   flex-shrink: 0;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #dbeafe;
-  color: #1e40af;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1e40af, #8ea4ec);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -1211,7 +1211,7 @@
   margin-top: 2px;
   font-size: 12px;
   line-height: 1.45;
-  color: #475569;
+  color: light-dark(#475569, #bbc8dc);
   overflow-wrap: anywhere;
 }
 
@@ -1453,25 +1453,25 @@
 
 .analytics-panel-total {
   margin: 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   white-space: nowrap;
 }
 
 .analytics-panel-total strong {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 18px;
 }
 
 .analytics-panel-scope {
   margin: 0 0 14px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
 }
 
 .analytics-subtitle {
   margin: 0;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
   font-weight: 700;
 }
@@ -1516,26 +1516,26 @@
 }
 
 .analytics-status-list li.is-active {
-  background: #f1f5f9;
+  background: light-dark(#f1f5f9, #1f2b45);
 }
 
 .analytics-status-name {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .analytics-status-count {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 700;
 }
 
 .analytics-status-share {
   min-width: 44px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   text-align: right;
 }
@@ -1543,7 +1543,7 @@
 .analytics-yearly {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .analytics-yearly ul {
@@ -1559,16 +1559,16 @@
   align-items: baseline;
   gap: 10px;
   font-size: 13px;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
 }
 
 .analytics-yearly li strong {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .analytics-yearly-change {
   margin-left: auto;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
 }
 
@@ -1584,12 +1584,12 @@
   min-width: 0;
   padding: 10px;
   border-radius: 10px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .analytics-counter dt {
   overflow: hidden;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -1598,13 +1598,13 @@
 
 .analytics-counter dd {
   margin: 4px 0 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 18px;
   font-weight: 800;
 }
 
 .analytics-counter.is-registered {
-  background: #eff6ff;
+  background: light-dark(#eff6ff, #1c2840);
 }
 
 .analytics-purok-header {
@@ -1618,7 +1618,7 @@
 .analytics-purok-columns {
   display: flex;
   gap: 8px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 600;
 }
@@ -1647,13 +1647,13 @@
 
 .analytics-purok-name {
   overflow: hidden;
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .analytics-purok-list li.is-unspecified .analytics-purok-name {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-style: italic;
 }
 
@@ -1661,7 +1661,7 @@
   height: 10px;
   overflow: hidden;
   border-radius: 4px;
-  background: #f1f5f9;
+  background: light-dark(#f1f5f9, #1f2b45);
 }
 
 .analytics-purok-bar span {
@@ -1671,7 +1671,7 @@
 }
 
 .analytics-purok-value {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 700;
   text-align: right;
   white-space: nowrap;
@@ -1679,7 +1679,7 @@
 
 .analytics-purok-value small {
   display: block;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 500;
 }
@@ -1687,7 +1687,7 @@
 .analytics-generated-note {
   grid-column: 1 / -1;
   margin: -8px 0 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   text-align: right;
 }

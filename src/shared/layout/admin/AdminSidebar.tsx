@@ -1,5 +1,6 @@
 import "./AdminSidebar.css";
 
+import { LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import barangayLogo from "@/assets/logo-256.png";
 import SidebarUserFooter from "@/shared/components/SidebarUserFooter";
@@ -272,6 +273,7 @@ const AdminSidebar = ({
           lastName={getPortalLastName(user)}
           role={getPortalRoleLabel(user)}
           onLogout={onLogout}
+          logoutIcon={LogOut}
         />
       </aside>
     </>

@@ -1,12 +1,12 @@
 /* ------------------------- Document requests page ---------------------------- */
 
 .docreq-submitted {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   white-space: nowrap;
 }
 
 .docreq-fee {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -15,8 +15,8 @@
   flex-shrink: 0;
   padding: 6px 16px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-weight: 700;
 }
@@ -24,7 +24,7 @@
 .docreq-modal-error {
   margin: 0;
   padding: 20px 26px;
-  color: #b91c1c;
+  color: light-dark(#b91c1c, #ee8c8c);
   font-size: 13px;
   font-weight: 600;
 }
@@ -39,10 +39,10 @@
   gap: 8px;
   margin-bottom: 18px;
   padding: 8px 14px 8px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #ffffff;
-  color: #334155;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -63,9 +63,9 @@
 }
 
 .docreq-back-button:hover {
-  border-color: #bfdbfe;
-  background: #eff6ff;
-  color: #1d4ed8;
+  border-color: light-dark(#bfdbfe, #224877);
+  background: light-dark(#eff6ff, #1c2840);
+  color: light-dark(#1d4ed8, #8aa5ef);
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
 }
 
@@ -74,7 +74,7 @@
 }
 
 .docreq-back-button:active {
-  background: #dbeafe;
+  background: light-dark(#dbeafe, #26334d);
   box-shadow: none;
 }
 
@@ -135,8 +135,8 @@
   flex-shrink: 0;
   padding: 3px 10px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#475569, #bbc8dc);
   font-size: 11.5px;
   font-weight: 600;
 }
@@ -169,7 +169,7 @@
   left: calc(-50% + 18px);
   height: 2px;
   border-radius: 2px;
-  background: #e2e8f0;
+  background: light-dark(#e2e8f0, #293651);
 }
 
 .docreq-step.is-done::before,
@@ -183,9 +183,9 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 999px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   color: #94a3b8;
   font-size: 12px;
   font-weight: 700;
@@ -200,9 +200,9 @@
 
 .docreq-step.is-current .docreq-step-marker {
   border-color: #2563eb;
-  background: #ffffff;
-  color: #2563eb;
-  box-shadow: 0 0 0 4px #dbeafe;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#2563eb, #86a8f4);
+  box-shadow: 0 0 0 4px light-dark(#dbeafe, #26334d);
 }
 
 .docreq-step-label {
@@ -214,11 +214,11 @@
 }
 
 .docreq-step.is-done .docreq-step-label {
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
 }
 
 .docreq-step.is-current .docreq-step-label {
-  color: #1d4ed8;
+  color: light-dark(#1d4ed8, #8aa5ef);
   font-weight: 700;
 }
 
@@ -250,7 +250,7 @@
 /* Field labels (Remarks / Notes, Pickup Date). The child combinator keeps the
    rule off the spans inside the shared date picker (its year-range label). */
 .docreq-actions-field > span {
-  color: #333333;
+  color: light-dark(#333333, #dae3f0);
   font-size: 12px;
   font-weight: 600;
 }
@@ -259,13 +259,12 @@
 .docreq-actions-field input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid light-dark(#cbd5e1, #3a4a68);
   border-radius: 9px;
-  background: #ffffff;
-  color: #0f172a;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-family: inherit;
-  color-scheme: light;
   resize: vertical;
 }
 
@@ -276,7 +275,7 @@
 
 .docreq-actions-field textarea:focus,
 .docreq-actions-field input:focus {
-  outline: 2px solid #bfdbfe;
+  outline: 2px solid light-dark(#bfdbfe, #224877);
   border-color: #2563eb;
 }
 
@@ -310,20 +309,20 @@
 }
 
 .docreq-pickup-sublabel {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11.5px;
   font-weight: 600;
 }
 
 .docreq-pickup-hint {
   margin: 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   line-height: 1.4;
 }
 
 .docreq-pickup-optional {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-weight: 500;
 }
 
@@ -331,8 +330,8 @@
   margin: 0 0 12px;
   padding: 8px 12px;
   border-radius: 9px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: light-dark(#fef2f2, #1b273e);
+  color: light-dark(#b91c1c, #ee8c8c);
   font-size: 12px;
   font-weight: 600;
 }
@@ -348,7 +347,7 @@
   flex-wrap: wrap;
   align-items: center;
   padding-top: 18px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid light-dark(#f1f5f9, #232f47);
 }
 
 .docreq-approve-button {
@@ -392,10 +391,10 @@
   min-height: 40px;
   margin-left: auto;
   padding: 9px 18px;
-  border: 1px solid #fecaca;
+  border: 1px solid light-dark(#fecaca, #772222);
   border-radius: 9px;
-  background: #ffffff;
-  color: #dc2626;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#dc2626, #ed8d8d);
   font-size: 13px;
   font-weight: 700;
   font-family: inherit;
@@ -406,8 +405,8 @@
 }
 
 .docreq-reject-outline-button:hover:not(:disabled) {
-  border-color: #fca5a5;
-  background: #fef2f2;
+  border-color: light-dark(#fca5a5, #772222);
+  background: light-dark(#fef2f2, #1b273e);
 }
 
 .docreq-reject-outline-button:focus-visible,
@@ -425,10 +424,10 @@
 .docreq-secondary-button {
   min-height: 40px;
   padding: 9px 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #ffffff;
-  color: #334155;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -437,20 +436,20 @@
 }
 
 .docreq-secondary-button:hover:not(:disabled) {
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .docreq-reject-confirm {
   margin-top: auto;
   padding: 14px 16px;
-  border: 1px solid #fecaca;
+  border: 1px solid light-dark(#fecaca, #772222);
   border-radius: 12px;
-  background: #fef2f2;
+  background: light-dark(#fef2f2, #1b273e);
 }
 
 .docreq-reject-confirm p {
   margin: 0 0 12px;
-  color: #7f1d1d;
+  color: light-dark(#7f1d1d, #e69393);
   font-size: 12.5px;
   line-height: 1.5;
 }
@@ -538,8 +537,8 @@
   margin: 0 0 12px;
   padding: 8px 12px;
   border-radius: 9px;
-  background: #ecfdf5;
-  color: #047857;
+  background: light-dark(#ecfdf5, #1f2b45);
+  color: light-dark(#047857, #84f5d5);
   font-size: 12px;
   font-weight: 600;
 }
@@ -547,25 +546,25 @@
 .docreq-actions-note {
   margin: 0;
   padding: 10px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #f8fafc;
-  color: #64748b;
+  background: light-dark(#f8fafc, #18243a);
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   font-weight: 600;
   margin-top: auto;
 }
 
 .docreq-actions-note--completed {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
-  color: #166534;
+  border-color: light-dark(#bbf7d0, #227740);
+  background: light-dark(#f0fdf4, #1d2941);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .docreq-actions-note--rejected {
-  border-color: #fecaca;
-  background: #fef2f2;
-  color: #991b1b;
+  border-color: light-dark(#fecaca, #772222);
+  background: light-dark(#fef2f2, #1b273e);
+  color: light-dark(#991b1b, #eb8e8e);
 }
 
 /* --------------------------- Resident attachment ---------------------------- */
@@ -586,7 +585,7 @@
 
 .docreq-attachment-title svg {
   flex-shrink: 0;
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
 }
 
 .docreq-attachment-content {
@@ -605,9 +604,9 @@
   height: 240px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 12px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
   font-family: inherit;
   cursor: zoom-in;
   transition:
@@ -623,7 +622,7 @@
 }
 
 button.docreq-attachment-thumb:hover {
-  border-color: #93c5fd;
+  border-color: light-dark(#93c5fd, #224a77);
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
 }
 
@@ -662,7 +661,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   flex-direction: column;
   gap: 10px;
   padding: 16px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
   text-align: center;
   cursor: default;
@@ -677,7 +676,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
 
 .docreq-attachment-meta dt {
   margin-bottom: 4px;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -687,7 +686,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
 .docreq-attachment-meta dd {
   margin: 0;
   overflow: hidden;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 13px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -706,10 +705,10 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   justify-content: center;
   gap: 7px;
   padding: 8px 14px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #ffffff;
-  color: #334155;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#334155, #ced8e8);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -728,9 +727,9 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
 }
 
 .docreq-attachment-button:hover:not(:disabled) {
-  border-color: #bfdbfe;
-  background: #eff6ff;
-  color: #1d4ed8;
+  border-color: light-dark(#bfdbfe, #224877);
+  background: light-dark(#eff6ff, #1c2840);
+  color: light-dark(#1d4ed8, #8aa5ef);
 }
 
 .docreq-attachment-button.primary {
@@ -761,9 +760,9 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   align-items: center;
   gap: 4px;
   padding: 28px 16px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed light-dark(#cbd5e1, #3a4a68);
   border-radius: 12px;
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
   text-align: center;
 }
 
@@ -775,19 +774,19 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   height: 44px;
   margin-bottom: 6px;
   border-radius: 999px;
-  background: #e2e8f0;
-  color: #64748b;
+  background: light-dark(#e2e8f0, #293651);
+  color: light-dark(#64748b, #98a7c0);
 }
 
 .docreq-attachment-empty p {
   margin: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 14px;
   font-weight: 700;
 }
 
 .docreq-attachment-empty > span:last-child {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
 }
 
@@ -819,7 +818,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   max-height: calc(100dvh - 40px);
   overflow: hidden;
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
 }
 
@@ -833,7 +832,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px 12px 18px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .docreq-lightbox-header h2 {
@@ -842,14 +841,14 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   gap: 8px;
   min-width: 0;
   margin: 0;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 14px;
   font-weight: 700;
 }
 
 .docreq-lightbox-header h2 svg {
   flex-shrink: 0;
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
 }
 
 .docreq-lightbox-header h2 span {
@@ -872,10 +871,10 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 9px;
-  background: #ffffff;
-  color: #475569;
+  background: light-dark(#ffffff, #131c2e);
+  color: light-dark(#475569, #bbc8dc);
   cursor: pointer;
   transition:
     background 0.18s ease,
@@ -883,8 +882,8 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
 }
 
 .docreq-lightbox-close:hover {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#0f172a, #e9eef7);
 }
 
 .docreq-lightbox-close:focus-visible {
@@ -900,7 +899,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   justify-content: center;
   padding: 16px;
   overflow: auto;
-  background: #0f172a;
+  background: light-dark(#0f172a, #33415f);
 }
 
 .docreq-lightbox-body img {
@@ -1015,7 +1014,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
 /* ------------------------------ Live changes ------------------------------- */
 
 .residents-table tbody tr.docreq-changed {
-  background: #fef9c3;
+  background: light-dark(#fef9c3, #58531d);
   box-shadow: inset 4px 0 0 #eab308;
 }
 
@@ -1028,7 +1027,7 @@ button.docreq-attachment-thumb:focus-visible .docreq-attachment-thumb-overlay {
   max-width: calc(100% - 32px);
   padding: 11px 18px;
   border-radius: 10px;
-  background: #0f172a;
+  background: light-dark(#0f172a, #33415f);
   color: #ffffff;
   font-size: 13px;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);

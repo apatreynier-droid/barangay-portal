@@ -10,7 +10,7 @@
 
 .staff-count {
   margin: 0;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   font-size: 13px;
 }
 
@@ -51,10 +51,10 @@
   gap: 12px;
   margin-bottom: 16px;
   padding: 11px 16px;
-  border: 1px solid #bbf7d0;
+  border: 1px solid light-dark(#bbf7d0, #227740);
   border-radius: 10px;
-  background: #f0fdf4;
-  color: #166534;
+  background: light-dark(#f0fdf4, #1d2941);
+  color: light-dark(#166534, #92e7b2);
   font-size: 13px;
 }
 
@@ -73,9 +73,9 @@
 
 .staff-table-card {
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
 }
 
 .staff-table {
@@ -86,8 +86,8 @@
 
 .staff-table th {
   padding: 14px 16px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #64748b;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   font-weight: 600;
   text-align: left;
@@ -96,8 +96,8 @@
 
 .staff-table td {
   padding: 14px 16px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #334155;
+  border-bottom: 1px solid light-dark(#f1f5f9, #232f47);
+  color: light-dark(#334155, #ced8e8);
   vertical-align: middle;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .staff-table tbody tr:hover {
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .staff-empty {
@@ -162,25 +162,25 @@
 
 .staff-account-info strong {
   display: block;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 600;
 }
 
 .staff-account-code {
   display: block;
   margin-top: 1px;
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font-size: 11px;
   font-weight: 600;
 }
 
 .staff-email {
-  color: #334155;
+  color: light-dark(#334155, #ced8e8);
   word-break: break-word;
 }
 
 .staff-last-login {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   white-space: nowrap;
 }
 
@@ -197,33 +197,33 @@
 }
 
 .staff-role.role-super-admin {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
 }
 
 .staff-role.role-admin {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1d4ed8, #8aa5ef);
 }
 
 .staff-role.role-staff {
-  background: #f1f5f9;
-  color: #475569;
+  background: light-dark(#f1f5f9, #1f2b45);
+  color: light-dark(#475569, #bbc8dc);
 }
 
 .staff-status.status-active {
-  background: #dcfce7;
-  color: #166534;
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .staff-status.status-inactive {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, #23304a);
+  color: light-dark(#991b1b, #eb8e8e);
 }
 
 .staff-status.status-suspended {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
 }
 
 /* Row actions */
@@ -249,43 +249,43 @@
 }
 
 .staff-action-button.edit {
-  border-color: #bfdbfe;
-  background: #dbeafe;
-  color: #1d4ed8;
+  border-color: light-dark(#bfdbfe, #224877);
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1d4ed8, #8aa5ef);
 }
 
 .staff-action-button.edit:hover:not(:disabled) {
-  background: #bfdbfe;
+  background: light-dark(#bfdbfe, #1e3859);
 }
 
 .staff-action-button.deactivate {
-  border-color: #fecaca;
-  background: #fee2e2;
-  color: #b91c1c;
+  border-color: light-dark(#fecaca, #772222);
+  background: light-dark(#fee2e2, #23304a);
+  color: light-dark(#b91c1c, #ee8c8c);
 }
 
 .staff-action-button.deactivate:hover:not(:disabled) {
-  background: #fecaca;
+  background: light-dark(#fecaca, #551c1c);
 }
 
 .staff-action-button.activate {
-  border-color: #bbf7d0;
-  background: #dcfce7;
-  color: #166534;
+  border-color: light-dark(#bbf7d0, #227740);
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .staff-action-button.activate:hover:not(:disabled) {
-  background: #bbf7d0;
+  background: light-dark(#bbf7d0, #1f5e35);
 }
 
 .staff-action-button.reset {
-  border-color: #fde68a;
-  background: #fef3c7;
-  color: #b45309;
+  border-color: light-dark(#fde68a, #776622);
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#b45309, #f5b584);
 }
 
 .staff-action-button.reset:hover:not(:disabled) {
-  background: #fde68a;
+  background: light-dark(#fde68a, #6e5f25);
 }
 
 .staff-action-button:disabled {
@@ -340,9 +340,9 @@
   .staff-table tr {
     margin-bottom: 12px;
     padding: 14px 16px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid light-dark(#e2e8f0, #2a3651);
     border-radius: 14px;
-    background: #ffffff;
+    background: light-dark(#ffffff, #131c2e);
   }
 
   .staff-table td {
@@ -372,7 +372,7 @@
   .staff-table .staff-cell-primary {
     justify-content: flex-start;
     padding-bottom: 12px;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid light-dark(#f1f5f9, #232f47);
   }
 
   .staff-table td:last-child {

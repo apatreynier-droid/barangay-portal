@@ -2,7 +2,7 @@
 
 .docmgmt-section-title {
   margin: 4px 0 14px;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 15px;
   font-weight: 600;
 }
@@ -23,16 +23,16 @@
   display: flex;
   flex-direction: column;
   padding: 20px 18px 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease;
 }
 
 .docmgmt-template-card:hover {
-  border-color: #cbd5e1;
+  border-color: light-dark(#cbd5e1, #3a4a68);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
@@ -57,38 +57,38 @@
 
 /* Soft tile background + matching icon stroke color per template type. */
 .docmgmt-template-icon.template-blue {
-  background: #dbeafe;
-  color: #2563eb;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#2563eb, #86a8f4);
 }
 
 .docmgmt-template-icon.template-purple {
-  background: #ede9fe;
-  color: #7c3aed;
+  background: light-dark(#ede9fe, #202c46);
+  color: light-dark(#7c3aed, #ae86f4);
 }
 
 .docmgmt-template-icon.template-green {
-  background: #dcfce7;
-  color: #16a34a;
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#16a34a, #8aefaf);
 }
 
 .docmgmt-template-icon.template-slate {
-  background: #e2e8f0;
-  color: #475569;
+  background: light-dark(#e2e8f0, #293651);
+  color: light-dark(#475569, #bbc8dc);
 }
 
 .docmgmt-template-icon.template-rose {
-  background: #ffe4e6;
-  color: #e11d48;
+  background: light-dark(#ffe4e6, #222e48);
+  color: light-dark(#e11d48, #f08aa0);
 }
 
 .docmgmt-template-icon.template-gold {
-  background: #fef9c3;
-  color: #ca8a04;
+  background: light-dark(#fef9c3, #58531d);
+  color: light-dark(#ca8a04, #f5d184);
 }
 
 .docmgmt-template-name {
   margin-bottom: 4px;
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
@@ -109,8 +109,8 @@
   padding: 6px 16px;
   border: none;
   border-radius: 8px;
-  background: #e0e7ff;
-  color: #3f51b5;
+  background: light-dark(#e0e7ff, #24304a);
+  color: light-dark(#3f51b5, #9da6dd);
   font-size: 12px;
   font-weight: 600;
   font-family: inherit;
@@ -119,7 +119,7 @@
 }
 
 .docmgmt-preview-button:hover {
-  background: #d4defc;
+  background: light-dark(#d4defc, #2a3752);
 }
 
 .docmgmt-preview-button svg,
@@ -136,9 +136,9 @@
 
 .docmgmt-table-wrapper {
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
   border-radius: 14px;
-  background: #ffffff;
+  background: light-dark(#ffffff, #131c2e);
 }
 
 .docmgmt-table {
@@ -151,8 +151,8 @@
 
 .docmgmt-table th {
   padding: 13px 16px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #64748b;
+  border-bottom: 1px solid light-dark(#e2e8f0, #2a3651);
+  color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
   font-weight: 600;
   text-align: left;
@@ -161,8 +161,8 @@
 
 .docmgmt-table td {
   padding: 12px 16px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #334155;
+  border-bottom: 1px solid light-dark(#f1f5f9, #232f47);
+  color: light-dark(#334155, #ced8e8);
   vertical-align: middle;
 }
 
@@ -171,17 +171,17 @@
 }
 
 .docmgmt-table tbody tr:hover {
-  background: #f8fafc;
+  background: light-dark(#f8fafc, #18243a);
 }
 
 .docmgmt-reference {
-  color: #2563eb;
+  color: light-dark(#2563eb, #86a8f4);
   font-weight: 500;
   white-space: nowrap;
 }
 
 .docmgmt-resident {
-  color: #0f172a;
+  color: light-dark(#0f172a, #e9eef7);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -189,13 +189,13 @@
 .docmgmt-document {
   max-width: 220px;
   overflow: hidden;
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .docmgmt-processed {
-  color: #64748b;
+  color: light-dark(#64748b, #98a7c0);
   white-space: nowrap;
 }
 
@@ -210,24 +210,24 @@
 
 .docmgmt-status.status-pending,
 .docmgmt-status.status-processing {
-  background: #fef3c7;
-  color: #92400e;
+  background: light-dark(#fef3c7, #564b1d);
+  color: light-dark(#92400e, #f3af86);
 }
 
 .docmgmt-status.status-ready,
 .docmgmt-status.status-completed {
-  background: #dcfce7;
-  color: #166534;
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .docmgmt-status.status-approved {
-  background: #dbeafe;
-  color: #1e40af;
+  background: light-dark(#dbeafe, #26334d);
+  color: light-dark(#1e40af, #8ea4ec);
 }
 
 .docmgmt-status.status-rejected {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, #23304a);
+  color: light-dark(#991b1b, #eb8e8e);
 }
 
 .docmgmt-empty {
@@ -270,13 +270,13 @@
 }
 
 .docmgmt-action-button.docmgmt-print {
-  border-color: #c3d0e4;
-  background: #e8eef7;
-  color: #1e3a8a;
+  border-color: light-dark(#c3d0e4, #3b4c6a);
+  background: light-dark(#e8eef7, #24304a);
+  color: light-dark(#1e3a8a, #92a8e7);
 }
 
 .docmgmt-action-button.docmgmt-print:hover {
-  background: #dbe6f5;
+  background: light-dark(#dbe6f5, #2a3752);
 }
 
 .docmgmt-action-button.docmgmt-print:focus-visible {
@@ -285,13 +285,13 @@
 }
 
 .docmgmt-action-button.docmgmt-pdf {
-  border-color: #bbf7d0;
-  background: #dcfce7;
-  color: #166534;
+  border-color: light-dark(#bbf7d0, #227740);
+  background: light-dark(#dcfce7, #27334e);
+  color: light-dark(#166534, #92e7b2);
 }
 
 .docmgmt-action-button.docmgmt-pdf:hover {
-  background: #bbf7d0;
+  background: light-dark(#bbf7d0, #1f5e35);
 }
 
 .docmgmt-action-button.docmgmt-pdf:focus-visible {
