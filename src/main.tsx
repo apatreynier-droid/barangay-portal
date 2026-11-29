@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import App from "@/app/App.tsx";
 import "@/shared/styles/global.css";
 import "@/shared/styles/responsive.css";
 import "@/shared/styles/theme.css";

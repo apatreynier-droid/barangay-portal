@@ -65,7 +65,7 @@ import {
   RequireAdminPortal,
   RequireAuth,
   RequireResident,
-} from "../Utils/Shared/guards";
+} from "./guards";
 
 // Loaded on demand so the map library is only downloaded by those who open it.
 const AdminPotholeManagement = lazy(
