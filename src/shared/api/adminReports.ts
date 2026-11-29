@@ -7,7 +7,7 @@ import type {
 import type {
   AdminReportsData,
   AdminReportsQuery,
-} from "@/Types/Admin/AdminReportsType";
+} from "@/features/reports/AdminReportsType";
 import { ApiError, authedFetch, parseErrorMessage } from "./client";
 
 export const fetchAdminDashboard = async (): Promise<AdminDashboardData> => {

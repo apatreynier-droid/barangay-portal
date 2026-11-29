@@ -3,7 +3,7 @@ import {
   ALL_REPORT_PRINT_SECTIONS,
   REPORT_PRINT_GROUPS,
   type ReportPrintSection,
-} from "../../../Utils/Admin/reportPrintSections";
+} from "./reportPrintSections";
 import useModalBehavior from "@/shared/hooks/useModalBehavior";
 
 type PrintOptionsDialogProps = {

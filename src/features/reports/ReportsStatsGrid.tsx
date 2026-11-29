@@ -1,7 +1,7 @@
 import type {
   AdminPeriodComparison,
   AdminReportsSummary,
-} from "../../../Types/Admin/AdminReportsType";
+} from "./AdminReportsType";
 import { formatChange } from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type StatCard = {

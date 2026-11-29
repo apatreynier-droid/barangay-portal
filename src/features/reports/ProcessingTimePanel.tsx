@@ -1,4 +1,4 @@
-import type { AdminProcessingTimeStats } from "../../../Types/Admin/AdminReportsType";
+import type { AdminProcessingTimeStats } from "./AdminReportsType";
 import {
   SERIES_COLOR,
   formatCount,

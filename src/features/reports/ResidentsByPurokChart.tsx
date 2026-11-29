@@ -1,4 +1,4 @@
-import type { AdminPurokCount } from "../../../Types/Admin/AdminReportsType";
+import type { AdminPurokCount } from "./AdminReportsType";
 
 type ResidentsByPurokChartProps = {
   data: AdminPurokCount[];

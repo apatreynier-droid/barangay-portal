@@ -1,6 +1,6 @@
 import { useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminReports.css";
+import "./AdminReports.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { AuthUser } from "@/shared/api";
@@ -12,7 +12,7 @@ import {
 import type {
   AdminReportsData,
   AdminReportsQuery,
-} from "../../../Types/Admin/AdminReportsType";
+} from "./AdminReportsType";
 import {
   getPortalProfileName,
   getPortalRoleLabel,
@@ -20,24 +20,24 @@ import {
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
-import ReportsStatsGrid from "../../../components/Admin/AdminReports/ReportsStatsGrid";
-import MonthlyVolumeLineChart from "../../../components/Admin/AdminReports/MonthlyVolumeLineChart";
-import ResidentsByPurokChart from "../../../components/Admin/AdminReports/ResidentsByPurokChart";
-import DocumentTypePieChart from "../../../components/Admin/AdminReports/DocumentTypePieChart";
-import CompletedRejectedBarChart from "../../../components/Admin/AdminReports/CompletedRejectedBarChart";
-import GenerateReportCard from "../../../components/Admin/AdminReports/GenerateReportCard";
-import ReportsFilterBar from "../../../components/Admin/AdminReports/ReportsFilterBar";
-import ProcessingTimePanel from "../../../components/Admin/AdminReports/ProcessingTimePanel";
-import RegistrationTrendPanel from "../../../components/Admin/AdminReports/RegistrationTrendPanel";
-import PeriodComparisonPanel from "../../../components/Admin/AdminReports/PeriodComparisonPanel";
-import PurokComparisonTable from "../../../components/Admin/AdminReports/PurokComparisonTable";
-import PotholeAnalyticsPanel from "../../../components/Admin/AdminReports/PotholeAnalyticsPanel";
-import PrintOptionsDialog from "../../../components/Admin/AdminReports/PrintOptionsDialog";
-import PrintSection from "../../../components/Admin/AdminReports/PrintSection";
+import ReportsStatsGrid from "./ReportsStatsGrid";
+import MonthlyVolumeLineChart from "./MonthlyVolumeLineChart";
+import ResidentsByPurokChart from "./ResidentsByPurokChart";
+import DocumentTypePieChart from "./DocumentTypePieChart";
+import CompletedRejectedBarChart from "./CompletedRejectedBarChart";
+import GenerateReportCard from "./GenerateReportCard";
+import ReportsFilterBar from "./ReportsFilterBar";
+import ProcessingTimePanel from "./ProcessingTimePanel";
+import RegistrationTrendPanel from "./RegistrationTrendPanel";
+import PeriodComparisonPanel from "./PeriodComparisonPanel";
+import PurokComparisonTable from "./PurokComparisonTable";
+import PotholeAnalyticsPanel from "./PotholeAnalyticsPanel";
+import PrintOptionsDialog from "./PrintOptionsDialog";
+import PrintSection from "./PrintSection";
 import {
   ALL_REPORT_PRINT_SECTIONS,
   type ReportPrintSection,
-} from "../../../Utils/Admin/reportPrintSections";
+} from "./reportPrintSections";
 import RequestStatusBreakdown from "@/features/dashboard/admin/RequestStatusBreakdown";
 import {
   DEFAULT_REPORT_PRESET,
@@ -49,7 +49,7 @@ import {
   isRangeInverted,
   printReports,
   type ReportPreset,
-} from "../../../Utils/Admin/AdminReportsLogic";
+} from "./AdminReportsLogic";
 
 type AdminReportsProps = {
   user: AuthUser;

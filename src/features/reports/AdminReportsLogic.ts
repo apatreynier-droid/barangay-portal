@@ -2,7 +2,7 @@ import type {
   AdminReportsData,
   AdminReportsQuery,
   ReportGranularity,
-} from "../../Types/Admin/AdminReportsType";
+} from "./AdminReportsType";
 import {
   countIsoDays,
   formatIsoRange,

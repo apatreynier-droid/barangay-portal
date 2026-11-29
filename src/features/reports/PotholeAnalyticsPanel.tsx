@@ -1,4 +1,4 @@
-import type { AdminPotholeAnalytics } from "../../../Types/Admin/AdminReportsType";
+import type { AdminPotholeAnalytics } from "./AdminReportsType";
 import {
   SERIES_COLOR,
   UNSPECIFIED_COLOR,

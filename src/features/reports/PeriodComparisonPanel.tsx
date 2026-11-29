@@ -1,7 +1,7 @@
 import type {
   AdminCompletionStats,
   AdminPeriodComparison,
-} from "../../../Types/Admin/AdminReportsType";
+} from "./AdminReportsType";
 import {
   changeTone,
   formatChange,

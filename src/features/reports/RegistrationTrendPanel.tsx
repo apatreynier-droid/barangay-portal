@@ -1,4 +1,4 @@
-import type { AdminRegistrationStats } from "../../../Types/Admin/AdminReportsType";
+import type { AdminRegistrationStats } from "./AdminReportsType";
 import { formatCount } from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 import TrendBarChart from "./TrendBarChart";
 

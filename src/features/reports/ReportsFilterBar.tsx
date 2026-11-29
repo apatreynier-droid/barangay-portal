@@ -2,14 +2,14 @@ import DatePickerInput from "@/shared/components/DatePickerInput";
 import type {
   AdminReportsQuery,
   ReportGranularity,
-} from "../../../Types/Admin/AdminReportsType";
+} from "./AdminReportsType";
 import {
   REPORT_GRANULARITIES,
   REPORT_PRESETS,
   isGranularityAllowed,
   isRangeInverted,
   type ReportPreset,
-} from "../../../Utils/Admin/AdminReportsLogic";
+} from "./AdminReportsLogic";
 
 type ReportsFilterBarProps = {
   preset: ReportPreset;

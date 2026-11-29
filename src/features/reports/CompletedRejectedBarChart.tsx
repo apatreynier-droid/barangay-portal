@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import type { AdminReportsMonthlyPoint } from "../../../Types/Admin/AdminReportsType";
+import type { AdminReportsMonthlyPoint } from "./AdminReportsType";
 import { fittingLabelStride } from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type CompletedRejectedBarChartProps = {

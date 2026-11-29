@@ -9,7 +9,7 @@ import AdminDocumentRequests from "@/features/document-requests/admin/AdminDocum
 import AdminRequestHistory from "@/features/document-requests/admin-history/AdminRequestHistory";
 import AdminDocumentManagement from "@/features/official-documents/AdminDocumentManagement";
 import AdminApprovals from "@/features/approvals/AdminApprovals";
-import AdminReports from "../Pages/Admin/AdminReports/AdminReports";
+import AdminReports from "@/features/reports/AdminReports";
 import AdminLogs from "../Pages/Admin/AdminLogs/AdminLogs";
 import AdminUserManagement from "../Pages/Admin/AdminUserManagement/AdminUserManagement";
 import AdminNotification from "../Pages/Admin/AdminNotification/AdminNotification";
