@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminNotification.css";
+import "./AdminNotification.css";
 import type { ApiNotification, AuthUser } from "@/shared/api";
 import {
   ApiError,

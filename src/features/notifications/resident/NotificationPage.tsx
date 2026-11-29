@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Sidebar from "@/shared/layout/resident/Sidebar";
 import Topbar from "@/shared/layout/resident/Topbar";
-import PickupDetailsModal from "../../../components/Resident/Notifications/PickupDetailsModal";
+import PickupDetailsModal from "./PickupDetailsModal";
 import {
   ApiError,
   markAllNotificationsRead,
@@ -20,7 +20,7 @@ import {
   type AuthUser,
 } from "@/shared/api";
 import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
-import { getNotificationStatus } from "../../../Utils/Resident/notificationStatus";
+import { getNotificationStatus } from "./notificationStatus";
 import {
   isAdminPortalUser,
   NOTIFICATIONS_PATH,
@@ -28,7 +28,7 @@ import {
 } from "@/shared/lib/routePaths";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 import "@/shared/styles/resident/Dashboard.css";
-import "../../../Styles/Resident/Pages/NotificationPage.css";
+import "./NotificationPage.css";
 
 type NotificationPageProps = {
   user: AuthUser;

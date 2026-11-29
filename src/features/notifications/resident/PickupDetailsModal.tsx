@@ -24,7 +24,7 @@ import {
 } from "@/shared/lib/manilaTime";
 import type { RequestStatus } from "@/features/document-requests/DashboardType";
 import "@/features/document-requests/my-requests/RequestDetailsModal.css";
-import "../../../Styles/Resident/Components/PickupDetailsModal.css";
+import "./PickupDetailsModal.css";
 
 type PickupDetailsModalProps = {
   /** Database ID of the request (the notification's related_request_id). */
