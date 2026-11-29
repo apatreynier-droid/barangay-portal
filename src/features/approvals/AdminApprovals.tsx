@@ -2,7 +2,7 @@ import { useLiveRefresh } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
 import "@/shared/styles/admin/AdminResidents.css";
 import "@/features/document-requests/admin/AdminDocumentRequests.css";
-import "../../../Styles/Admin/Pages/AdminApprovals.css";
+import "./AdminApprovals.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "@/shared/api";
 import {
@@ -10,18 +10,18 @@ import {
   fetchRegistrations,
 } from "@/shared/api";
 import type { AdminDocumentRequest } from "@/features/document-requests/AdminDocumentRequestsType";
-import type { AdminRegistration } from "../../../Types/Admin/AdminRegistrationsType";
+import type { AdminRegistration } from "./AdminRegistrationsType";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
-import ApprovalRequestCard from "../../../components/Admin/AdminApprovals/ApprovalRequestCard";
-import RegistrationApprovals from "../../../components/Admin/AdminApprovals/RegistrationApprovals";
+import ApprovalRequestCard from "./ApprovalRequestCard";
+import RegistrationApprovals from "./RegistrationApprovals";
 import {
   getPendingApprovals,
   removeRequestById,
-} from "../../../Utils/Admin/AdminApprovalsLogic";
-import { countPendingRegistrations } from "../../../Utils/Admin/AdminRegistrationsLogic";
+} from "./AdminApprovalsLogic";
+import { countPendingRegistrations } from "./AdminRegistrationsLogic";
 
 type AdminApprovalsProps = {
   user: AuthUser;

@@ -31,7 +31,7 @@ import {
   markAllNotificationsRead,
   markNotificationRead,
 } from "@/shared/api";
-import { formatManilaDateTime } from "../../../Utils/Admin/AdminRegistrationsLogic";
+import { formatManilaDateTime } from "@/features/approvals/AdminRegistrationsLogic";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import {
   formatRelativeTime,

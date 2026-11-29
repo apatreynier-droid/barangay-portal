@@ -4,7 +4,7 @@ import "@/shared/components/DatePickerInput.css";
 import type {
   AdminRegistration,
   AdminRegistrationActionResult,
-} from "../../../Types/Admin/AdminRegistrationsType";
+} from "./AdminRegistrationsType";
 import {
   ApiError,
   approveRegistration,
@@ -15,7 +15,7 @@ import {
   DEFAULT_REGISTRATION_FILTERS,
   filterRegistrations,
   REGISTRATION_STATUS_OPTIONS,
-} from "../../../Utils/Admin/AdminRegistrationsLogic";
+} from "./AdminRegistrationsLogic";
 import DatePickerInput from "@/shared/components/DatePickerInput";
 import RegistrationCard from "./RegistrationCard";
 import RegistrationDetailsModal from "./RegistrationDetailsModal";

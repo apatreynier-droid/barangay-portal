@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import "@/shared/styles/admin/ResidentStatusConfirmModal.css";
-import type { AdminRegistration } from "../../../Types/Admin/AdminRegistrationsType";
+import type { AdminRegistration } from "./AdminRegistrationsType";
 import {
   formatManilaDateTime,
   getEmailStatusLabel,
   getRegistrationStatusMeta,
   PENDING_REGISTRATION_STATUS,
-} from "../../../Utils/Admin/AdminRegistrationsLogic";
+} from "./AdminRegistrationsLogic";
 import useModalBehavior from "@/shared/hooks/useModalBehavior";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
 

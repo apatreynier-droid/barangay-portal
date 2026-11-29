@@ -7,7 +7,7 @@ import {
 import {
   getRegistrationStatusMeta,
   PENDING_REGISTRATION_STATUS,
-} from "../../../Utils/Admin/AdminRegistrationsLogic";
+} from "@/features/approvals/AdminRegistrationsLogic";
 
 type RecentRegistrationsProps = {
   registrations: AdminRecentRegistration[];
