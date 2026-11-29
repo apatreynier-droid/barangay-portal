@@ -1,6 +1,6 @@
 import { useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminDocumentManagement.css";
+import "./AdminDocumentManagement.css";
 import { useCallback, useEffect, useState } from "react";
 import { Eye, FileDown, Printer } from "lucide-react";
 import type { AuthUser } from "@/shared/api";
@@ -23,9 +23,9 @@ import {
   isIssuanceRecordPrintable,
   printIssuanceRecord,
   saveIssuanceRecordAsPdf,
-} from "../../../Utils/Admin/AdminDocumentManagementLogic";
-import { getOfficialDocumentTemplate } from "../../../Utils/Admin/OfficialDocuments";
-import OfficialDocumentDialog from "../../../components/Admin/AdminDocumentManagement/OfficialDocumentDialog";
+} from "./AdminDocumentManagementLogic";
+import { getOfficialDocumentTemplate } from "./templates";
+import OfficialDocumentDialog from "./OfficialDocumentDialog";
 
 type AdminDocumentManagementProps = {
   user: AuthUser;

@@ -12,7 +12,7 @@ import type { AdminRequestHistoryEntry } from "@/features/document-requests/Admi
 import {
   getOfficialDocumentTemplate,
   previewOfficialDocument,
-} from "./OfficialDocuments";
+} from "./templates";
 
 export type DocumentManagementFiltersState = {
   search: string;

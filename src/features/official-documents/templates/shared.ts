@@ -7,10 +7,10 @@
  * printed copy always matches the downloaded file.
  */
 import type { jsPDF } from "jspdf";
-import barangaySealUrl from "../../../assets/logo-256.png";
-import bagongPilipinasUrl from "../../../assets/bagong-pilipinas.png";
-import compostelaSealUrl from "../../../assets/compostela-seal.png";
-import davaoDeOroSealUrl from "../../../assets/davao-de-oro-seal.png";
+import barangaySealUrl from "@/assets/logo-256.png";
+import bagongPilipinasUrl from "@/assets/bagong-pilipinas.png";
+import compostelaSealUrl from "@/assets/compostela-seal.png";
+import davaoDeOroSealUrl from "@/assets/davao-de-oro-seal.png";
 import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
 
 /* ------------------------------------------------------------------------ */

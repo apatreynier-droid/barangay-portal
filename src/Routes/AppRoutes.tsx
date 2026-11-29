@@ -7,7 +7,7 @@ import AdminDashboard from "../Pages/Admin/AdminDashboard/AdminDashboard";
 import AdminResidents from "../Pages/Admin/AdminResidents/AdminResidents";
 import AdminDocumentRequests from "@/features/document-requests/admin/AdminDocumentRequests";
 import AdminRequestHistory from "@/features/document-requests/admin-history/AdminRequestHistory";
-import AdminDocumentManagement from "../Pages/Admin/AdminDocumentManagement/AdminDocumentManagement";
+import AdminDocumentManagement from "@/features/official-documents/AdminDocumentManagement";
 import AdminApprovals from "../Pages/Admin/AdminApprovals/AdminApprovals";
 import AdminReports from "../Pages/Admin/AdminReports/AdminReports";
 import AdminLogs from "../Pages/Admin/AdminLogs/AdminLogs";

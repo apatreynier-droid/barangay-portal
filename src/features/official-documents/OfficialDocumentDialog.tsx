@@ -1,4 +1,4 @@
-import "../../../Styles/Admin/Components/OfficialDocumentDialog.css";
+import "./OfficialDocumentDialog.css";
 import { useEffect, useState, type ChangeEvent } from "react";
 import { FileDown, Printer } from "lucide-react";
 import type { AdminRequestHistoryEntry } from "@/features/document-requests/AdminRequestHistoryType";
@@ -7,7 +7,7 @@ import {
   saveDocumentPdf,
   type DocumentDetails,
   type OfficialDocumentTemplate,
-} from "../../../Utils/Admin/OfficialDocuments";
+} from "./templates";
 
 type OfficialDocumentDialogProps = {
   template: OfficialDocumentTemplate;
