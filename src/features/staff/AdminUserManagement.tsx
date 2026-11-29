@@ -1,6 +1,6 @@
 import { useLiveRefresh, useLiveVersion } from "@/shared/lib/liveUpdates";
 import "@/shared/styles/admin/AdminDashboard.css";
-import "../../../Styles/Admin/Pages/AdminUserManagement.css";
+import "./AdminUserManagement.css";
 import { useCallback, useEffect, useState } from "react";
 import type { AuthUser } from "@/shared/api";
 import {
@@ -9,15 +9,15 @@ import {
   resetStaffPassword,
   updateStaffAccountStatus,
 } from "@/shared/api";
-import type { AdminStaffAccount } from "../../../Types/Admin/AdminUserManagementType";
+import type { AdminStaffAccount } from "./AdminUserManagementType";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
-import StaffAccountsTable from "../../../components/Admin/AdminUserManagement/StaffAccountsTable";
-import StaffFormModal from "../../../components/Admin/AdminUserManagement/StaffFormModal";
-import StaffActionConfirmModal from "../../../components/Admin/AdminUserManagement/StaffActionConfirmModal";
-import type { StaffActionMode } from "../../../components/Admin/AdminUserManagement/StaffActionConfirmModal";
+import StaffAccountsTable from "./StaffAccountsTable";
+import StaffFormModal from "./StaffFormModal";
+import StaffActionConfirmModal from "./StaffActionConfirmModal";
+import type { StaffActionMode } from "./StaffActionConfirmModal";
 
 type AdminUserManagementProps = {
   user: AuthUser;

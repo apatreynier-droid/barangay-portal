@@ -10,7 +10,7 @@ import type {
   AdminStaffFormErrors,
   AdminStaffFormValues,
   AdminStaffRole,
-} from "../../Types/Admin/AdminUserManagementType";
+} from "./AdminUserManagementType";
 
 /** Matches the backend password rule in app/schemas.py (min_length=6). */
 export { MIN_PASSWORD_LENGTH } from "@/features/auth/reset-password/ResetPasswordLogic";

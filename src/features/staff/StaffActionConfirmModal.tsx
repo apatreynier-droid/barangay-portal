@@ -1,4 +1,4 @@
-import "../../../Styles/Admin/Components/StaffActionConfirmModal.css";
+import "./StaffActionConfirmModal.css";
 
 export type StaffActionMode = "deactivate" | "activate" | "reset-password";
 

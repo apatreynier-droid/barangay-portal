@@ -1,19 +1,19 @@
 import { useState } from "react";
-import "../../../Styles/Admin/Components/StaffFormModal.css";
+import "./StaffFormModal.css";
 import PasswordToggle from "@/shared/components/PasswordToggle";
 import type {
   AdminStaffAccount,
   AdminStaffAccountStatus,
   AdminStaffFormErrors,
   AdminStaffRole,
-} from "../../../Types/Admin/AdminUserManagementType";
+} from "./AdminUserManagementType";
 import {
   MIN_PASSWORD_LENGTH,
   canChangeStaffRole,
   getAssignableRoles,
   getStaffRoleMeta,
   validateStaffForm,
-} from "../../../Utils/Admin/AdminUserManagementLogic";
+} from "./AdminUserManagementLogic";
 import { ApiError, createStaffAccount, updateStaffAccount } from "@/shared/api";
 
 type StaffFormModalProps = {
