@@ -25,7 +25,9 @@ import type {
 } from "../../Types/Auth/CreateAccountType";
 
 import {
+  MOBILE_NUMBER_LENGTH,
   PASSWORD_REQUIREMENTS,
+  mobileNumberError,
   validateStep,
   submitRegistration,
   getCreateAccountError,
@@ -238,7 +240,15 @@ const CreateAccountForm = ({
       setFormError("");
     }
 
-    if (errors[name as keyof CreateAccountErrors]) {
+    if (name === "contactNumber" || name === "emergencyContactNumber") {
+      // Letters and symbols are reported while typing; a number that is only
+      // too short waits for Next / Submit.
+      const typed = String(value);
+      setErrors((previous) => ({
+        ...previous,
+        [name]: /[^0-9]/.test(typed) ? mobileNumberError(typed) : undefined,
+      }));
+    } else if (errors[name as keyof CreateAccountErrors]) {
       setErrors((previous) => ({
         ...previous,
         [name]: undefined,
@@ -653,9 +663,12 @@ const CreateAccountForm = ({
                   id="contactNumber"
                   name="contactNumber"
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={MOBILE_NUMBER_LENGTH}
                   value={formData.contactNumber}
                   onChange={handleChange}
-                  placeholder="09XX-XXX-XXXX"
+                  placeholder="09XXXXXXXXX"
+                  aria-invalid={errors.contactNumber ? true : undefined}
                   disabled={isLoading}
                   className={inputClass(errors.contactNumber)}
                 />
@@ -771,9 +784,12 @@ const CreateAccountForm = ({
                   id="emergencyContactNumber"
                   name="emergencyContactNumber"
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={MOBILE_NUMBER_LENGTH}
                   value={formData.emergencyContactNumber}
                   onChange={handleChange}
-                  placeholder="09XX-XXX-XXXX"
+                  placeholder="09XXXXXXXXX"
+                  aria-invalid={errors.emergencyContactNumber ? true : undefined}
                   disabled={isLoading}
                   className={inputClass(errors.emergencyContactNumber)}
                 />

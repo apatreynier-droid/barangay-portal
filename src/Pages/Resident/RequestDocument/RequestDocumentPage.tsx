@@ -42,7 +42,7 @@ const formatFileSize = (bytes: number): string =>
 type RequestDocumentPageProps = {
   user: AuthUser;
   /** Optional: shows a count badge on the top bar bell when greater than 0. */
-  unreadCount?: number;
+  unreadCount: number;
   onBackToDashboard: () => void;
   onMyRequests: () => void;
   onRequestHistory: () => void;
@@ -64,7 +64,7 @@ type SelectedImage = {
 
 function RequestDocumentPage({
   user,
-  unreadCount = 0,
+  unreadCount,
   onBackToDashboard,
   onMyRequests,
   onRequestHistory,

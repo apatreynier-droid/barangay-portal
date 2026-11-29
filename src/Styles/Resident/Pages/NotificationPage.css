@@ -275,6 +275,48 @@
   text-underline-offset: 2px;
 }
 
+/* Status pill: a colored dot and label, e.g. "Not accepted". */
+.notification-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.notification-status::before {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.notification-status.success {
+  background: var(--db-ok-bg);
+  color: var(--db-ok);
+}
+
+.notification-status.info {
+  background: var(--db-info-bg);
+  color: var(--db-info);
+}
+
+.notification-status.warning {
+  background: var(--db-warn-bg);
+  color: var(--db-warn);
+}
+
+.notification-status.error {
+  background: var(--db-err-bg);
+  color: var(--db-err-ink);
+}
+
 .notification-content p {
   margin: 4px 0 0;
   color: var(--db-muted);

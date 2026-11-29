@@ -1,3 +1,4 @@
+import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminUserManagement.css";
 import { useCallback, useEffect, useState } from "react";
@@ -89,6 +90,15 @@ const AdminUserManagement = ({
     void loadAccounts();
   }, [loadAccounts]);
 
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchStaffAccounts()
+      .then(setAccounts)
+      .catch(() => undefined);
+  });
+
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -110,7 +120,7 @@ const AdminUserManagement = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   /**
    * Every action below calls the API first and re-reads the list afterwards,

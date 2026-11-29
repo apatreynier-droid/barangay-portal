@@ -121,6 +121,19 @@ export type ApiAdminPotholeSummary = {
   top_purok_detected: number;
 };
 
+/** One place in the repair priority list (rank 1 is the most urgent). */
+export type ApiPotholePriorityItem = {
+  rank: number;
+  id: number;
+  report_number: string;
+  status: PotholeStatus;
+  purok: string | null;
+  location_description: string;
+  pothole_count: number;
+  count_source: "confirmed" | "ai" | "none";
+  reported_at: string;
+};
+
 /* -------------------------------------------------------------------------- */
 /*  Page model                                                                */
 /* -------------------------------------------------------------------------- */

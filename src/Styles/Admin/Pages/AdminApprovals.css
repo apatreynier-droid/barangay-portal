@@ -40,6 +40,19 @@
   font-weight: 700;
 }
 
+.approvals-card-position {
+  margin-left: auto;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.approvals-queue-note {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
 /* Two-column Key → Value grid on larger screens. `grid-auto-flow: column`
    with three explicit rows keeps the suggested grouping:
    left  → Resident / Document Type / Purpose
@@ -360,6 +373,26 @@
   outline-offset: 2px;
 }
 
+.approvals-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* The attachment card inside the request dialog: the dialog already frames it,
+   so it lines up with the other sections instead of drawing its own box. */
+.registration-details-dialog .docreq-attachment-card {
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0;
+}
+
+.registration-details-dialog .approvals-card-error {
+  margin-bottom: 12px;
+}
+
 .registration-details-dialog {
   width: min(100%, 680px);
   max-height: 88vh;
@@ -470,6 +503,7 @@
 
 @media (max-width: 480px) {
   /* Comfortable, evenly sized tap targets on phones. */
+  .approvals-view-button,
   .approvals-approve-button,
   .approvals-reject-button {
     flex: 1 1 120px;

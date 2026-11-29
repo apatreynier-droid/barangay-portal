@@ -1,10 +1,12 @@
+import { useLiveRefresh } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminResidents.css";
+import "../../../Styles/Admin/Pages/AdminDocumentRequests.css";
 import "../../../Styles/Admin/Pages/AdminApprovals.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AuthUser } from "../../../Utils/Shared/api";
 import {
-  fetchAdminDocumentRequests,
+  fetchPendingRequestQueue,
   fetchRegistrations,
 } from "../../../Utils/Shared/api";
 import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
@@ -64,7 +66,7 @@ const AdminApprovals = ({
 
     try {
       const [loadedRequests, loadedRegistrations] = await Promise.all([
-        fetchAdminDocumentRequests(),
+        fetchPendingRequestQueue(),
         fetchRegistrations(),
       ]);
       setRequests(loadedRequests);
@@ -79,6 +81,16 @@ const AdminApprovals = ({
   useEffect(() => {
     void loadRequests();
   }, [loadRequests]);
+
+  // Live update: reload without a spinner; keep the current lists on failure.
+  useLiveRefresh(() => {
+    Promise.all([fetchPendingRequestQueue(), fetchRegistrations()])
+      .then(([loadedRequests, loadedRegistrations]) => {
+        setRequests(loadedRequests);
+        setRegistrations(loadedRegistrations);
+      })
+      .catch(() => undefined);
+  });
 
   const pendingApprovals = useMemo(
     () => getPendingApprovals(requests),
@@ -186,6 +198,11 @@ const AdminApprovals = ({
               {pendingApprovals.length} Pending Approval
               {pendingApprovals.length === 1 ? "" : "s"}
             </span>
+            {pendingApprovals.length > 0 && (
+              <p className="approvals-queue-note">
+                First come, first served: the oldest request is listed first.
+              </p>
+            )}
 
             {pendingApprovals.length === 0 ? (
               <div className="approvals-empty">
@@ -197,10 +214,11 @@ const AdminApprovals = ({
               </div>
             ) : (
               <div className="approvals-list">
-                {pendingApprovals.map((request) => (
+                {pendingApprovals.map((request, index) => (
                   <ApprovalRequestCard
                     key={request.id}
                     request={request}
+                    queuePosition={index + 1}
                     onProcessed={(requestId) =>
                       setRequests((previous) =>
                         removeRequestById(previous, requestId),

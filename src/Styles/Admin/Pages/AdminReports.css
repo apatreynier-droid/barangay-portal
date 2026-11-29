@@ -575,6 +575,147 @@
   }
 }
 
+/* ------------------------------ Print options ------------------------------- */
+
+/* Groups one choosable part of the report without affecting the screen layout. */
+.reports-print-section {
+  display: contents;
+}
+
+.reports-print-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.reports-print-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 32px);
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.reports-print-dialog:focus {
+  outline: none;
+}
+
+.reports-print-dialog header,
+.reports-print-dialog-shortcuts,
+.reports-print-dialog-options,
+.reports-print-dialog footer {
+  padding-inline: 22px;
+}
+
+.reports-print-dialog header {
+  padding-top: 20px;
+}
+
+.reports-print-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.reports-print-dialog header p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.reports-print-dialog-shortcuts {
+  display: flex;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.reports-print-dialog-shortcuts button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2563eb;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reports-print-dialog-options {
+  overflow-y: auto;
+  padding-block: 6px;
+}
+
+.reports-print-dialog fieldset {
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+}
+
+.reports-print-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.reports-print-dialog legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.reports-print-dialog .reports-print-option {
+  padding-left: 26px;
+}
+
+.reports-print-dialog input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #2563eb;
+}
+
+.reports-print-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-block: 14px 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.reports-print-dialog footer span {
+  margin-right: auto;
+  color: #b91c1c;
+  font-size: 12.5px;
+}
+
+.reports-print-dialog-cancel {
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reports-print-dialog .reports-print-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* ---------------------------- Printable report ------------------------------ */
 
 /* Letterhead, report details and signatories exist only on paper. */
@@ -628,7 +769,9 @@
   .reports-page .admin-error-banner,
   .reports-page .admin-chart-tooltip,
   .reports-page .admin-chart-cursor,
-  .reports-page .reports-line-cursor {
+  .reports-page .reports-line-cursor,
+  .reports-page .reports-print-dialog-backdrop,
+  .reports-page .is-print-excluded {
     display: none !important;
   }
 

@@ -15,12 +15,14 @@ Guarantees relied on by ``PATCH /api/admin/document-requests/{id}``:
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from typing import Any
 
 import mysql.connector
 from mysql.connector import MySQLConnection
 
 from .config import settings
+from .database import create_connection
 from .email_service import (
     EmailDeliveryError,
     is_email_configured,
@@ -270,6 +272,29 @@ def _pickup_schedule_log_key(connection: MySQLConnection, owner: dict[str, Any])
         )
         if part
     )
+
+
+def deliver_in_background(
+    send: Callable[..., str], *, request_id: int, **details: Any
+) -> None:
+    """``BackgroundTasks`` entry point for the two ``send_*`` functions above.
+
+    The admin gets the response without waiting for the mail server. The
+    request's connection is closed by then, so this opens its own.
+    """
+    try:
+        connection = create_connection()
+    except mysql.connector.Error as error:
+        logger.error(
+            "No database connection to email about request #%s: %s.",
+            request_id,
+            type(error).__name__,
+        )
+        return
+    try:
+        send(connection, request_id=request_id, **details)
+    finally:
+        connection.close()
 
 
 def _load_owner_for_email(

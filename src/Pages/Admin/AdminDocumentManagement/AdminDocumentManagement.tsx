@@ -1,3 +1,4 @@
+import { useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminDocumentManagement.css";
 import { useCallback, useEffect, useState } from "react";
@@ -92,6 +93,8 @@ const AdminDocumentManagement = ({
     void loadData();
   }, [loadData]);
 
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -113,7 +116,7 @@ const AdminDocumentManagement = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   const fullName = getPortalProfileName(user);
 

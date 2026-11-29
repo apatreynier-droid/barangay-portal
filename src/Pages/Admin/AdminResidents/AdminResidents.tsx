@@ -1,3 +1,4 @@
+import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminResidents.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -14,9 +15,14 @@ import ResidentsTable from "../../../components/Admin/AdminResidents/ResidentsTa
 import ResidentDetailsView from "../../../components/Admin/AdminResidents/ResidentDetailsView";
 import {
   DEFAULT_RESIDENTS_FILTERS,
+  NEXT_RESIDENTS_SORT,
   filterResidents,
+  sortResidents,
 } from "../../../Utils/Admin/AdminResidentsLogic";
-import type { ResidentsFiltersState } from "../../../Utils/Admin/AdminResidentsLogic";
+import type {
+  ResidentsFiltersState,
+  ResidentsSortOrder,
+} from "../../../Utils/Admin/AdminResidentsLogic";
 
 type AdminResidentsProps = {
   user: AuthUser;
@@ -53,6 +59,7 @@ const AdminResidents = ({
   const [filters, setFilters] = useState<ResidentsFiltersState>(
     DEFAULT_RESIDENTS_FILTERS,
   );
+  const [sortOrder, setSortOrder] = useState<ResidentsSortOrder>("default");
   const [selectedResidentId, setSelectedResidentId] = useState<number | null>(
     null,
   );
@@ -79,6 +86,15 @@ const AdminResidents = ({
     void loadResidents();
   }, [loadResidents]);
 
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchResidents()
+      .then(setResidents)
+      .catch(() => undefined);
+  });
+
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -100,11 +116,15 @@ const AdminResidents = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   const filteredResidents = useMemo(
     () => filterResidents(residents, filters),
     [residents, filters],
+  );
+  const sortedResidents = useMemo(
+    () => sortResidents(filteredResidents, sortOrder),
+    [filteredResidents, sortOrder],
   );
 
   const fullName = getPortalProfileName(user);
@@ -176,6 +196,10 @@ const AdminResidents = ({
               search={filters.search}
               purok={filters.purok}
               status={filters.status}
+              sortOrder={sortOrder}
+              onSortToggle={() =>
+                setSortOrder((previous) => NEXT_RESIDENTS_SORT[previous])
+              }
               resultCount={filteredResidents.length}
               totalCount={residents.length}
               onSearchChange={(search) =>
@@ -193,7 +217,7 @@ const AdminResidents = ({
               <p className="admin-loading-state">Loading the residents…</p>
             ) : (
               <ResidentsTable
-                residents={filteredResidents}
+                residents={sortedResidents}
                 onView={(resident) => setSelectedResidentId(resident.id)}
               />
             )}

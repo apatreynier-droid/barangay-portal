@@ -17,6 +17,8 @@ import useModalBehavior from "../AdminPotholeManagement/useModalBehavior";
 type RequestAttachmentCardProps = {
   requestId: number;
   attachment: AdminRequestAttachment | null | undefined;
+  /** Lets a surrounding dialog ignore Escape/Tab while the preview is open. */
+  onPreviewChange?: (isOpen: boolean) => void;
 };
 
 type LoadState = "loading" | "ready" | "error";
@@ -132,6 +134,7 @@ const AttachmentLightbox = ({
 const RequestAttachmentCard = ({
   requestId,
   attachment,
+  onPreviewChange,
 }: RequestAttachmentCardProps) => {
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
   const [loadState, setLoadState] = useState<LoadState>("loading");
@@ -139,6 +142,11 @@ const RequestAttachmentCard = ({
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const attachmentId = attachment?.id ?? null;
+
+  const showPreview = (isOpen: boolean) => {
+    setIsPreviewOpen(isOpen);
+    onPreviewChange?.(isOpen);
+  };
 
   useEffect(() => {
     if (attachmentId === null) {
@@ -200,7 +208,7 @@ const RequestAttachmentCard = ({
             <button
               type="button"
               className="docreq-attachment-thumb"
-              onClick={() => setIsPreviewOpen(true)}
+              onClick={() => showPreview(true)}
               aria-label={`View ${attachment.original_filename} in a larger preview`}
             >
               <img
@@ -261,7 +269,7 @@ const RequestAttachmentCard = ({
             <button
               type="button"
               className="docreq-attachment-button"
-              onClick={() => setIsPreviewOpen(true)}
+              onClick={() => showPreview(true)}
               disabled={loadState !== "ready"}
             >
               <Maximize2 size={16} strokeWidth={ICON_STROKE} aria-hidden="true" />
@@ -280,7 +288,7 @@ const RequestAttachmentCard = ({
         <AttachmentLightbox
           objectUrl={objectUrl}
           attachment={attachment}
-          onClose={() => setIsPreviewOpen(false)}
+          onClose={() => showPreview(false)}
         />
       )}
     </section>

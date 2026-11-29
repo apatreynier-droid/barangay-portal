@@ -17,6 +17,7 @@ import "../../../Styles/Resident/Pages/RequestHistory.css";
 
 type RequestHistoryProps = {
   user: AuthUser;
+  unreadCount: number;
   requests: Request[];
   isLoadingData: boolean;
   dataError: string;
@@ -42,6 +43,7 @@ const HISTORY_FILTERS: HistoryFilter[] = [
 
 function RequestHistory({
   user,
+  unreadCount,
   requests,
   isLoadingData,
   dataError,
@@ -84,6 +86,7 @@ function RequestHistory({
         onRequestDocument={onRequestDocument}
         onPotholeDetection={() => navigate(POTHOLE_DETECTION_PATH)}
         onLogout={onLogout}
+        unreadCount={unreadCount}
         firstName={user.first_name}
         lastName={user.last_name}
         role={RESIDENT_ROLE_LABEL}

@@ -1,11 +1,21 @@
+import { ArrowDownAZ, ArrowUpDown, ArrowUpZA } from "lucide-react";
 import { getUniquePuroks } from "../../../Utils/Admin/AdminResidentsLogic";
+import type { ResidentsSortOrder } from "../../../Utils/Admin/AdminResidentsLogic";
 import type { AdminResident } from "../../../Types/Admin/AdminResidentsType";
+
+const SORT_BUTTON_META = {
+  default: { label: "Sort by name", Icon: ArrowUpDown },
+  "name-asc": { label: "Name: A–Z", Icon: ArrowDownAZ },
+  "name-desc": { label: "Name: Z–A", Icon: ArrowUpZA },
+};
 
 type ResidentsToolbarProps = {
   residents: AdminResident[];
   search: string;
   purok: string;
   status: string;
+  sortOrder: ResidentsSortOrder;
+  onSortToggle: () => void;
   resultCount: number;
   totalCount: number;
   onSearchChange: (value: string) => void;
@@ -18,6 +28,8 @@ const ResidentsToolbar = ({
   search,
   purok,
   status,
+  sortOrder,
+  onSortToggle,
   resultCount,
   totalCount,
   onSearchChange,
@@ -25,6 +37,7 @@ const ResidentsToolbar = ({
   onStatusChange,
 }: ResidentsToolbarProps) => {
   const purokOptions = getUniquePuroks(residents);
+  const { label: sortLabel, Icon: SortIcon } = SORT_BUTTON_META[sortOrder];
 
   return (
     <div className="residents-toolbar">
@@ -62,6 +75,17 @@ const ResidentsToolbar = ({
         <option value="inactive">Inactive</option>
         <option value="suspended">Suspended</option>
       </select>
+
+      <button
+        type="button"
+        className={`residents-sort-button${
+          sortOrder === "default" ? "" : " is-active"
+        }`}
+        onClick={onSortToggle}
+      >
+        <SortIcon size={15} aria-hidden="true" />
+        {sortLabel}
+      </button>
 
       <span className="residents-count">
         {resultCount} of {totalCount} residents

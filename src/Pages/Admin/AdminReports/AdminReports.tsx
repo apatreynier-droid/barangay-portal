@@ -1,6 +1,8 @@
+import { useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminReports.css";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { AuthUser } from "../../../Utils/Shared/api";
 import {
   ApiError,
@@ -30,6 +32,12 @@ import RegistrationTrendPanel from "../../../components/Admin/AdminReports/Regis
 import PeriodComparisonPanel from "../../../components/Admin/AdminReports/PeriodComparisonPanel";
 import PurokComparisonTable from "../../../components/Admin/AdminReports/PurokComparisonTable";
 import PotholeAnalyticsPanel from "../../../components/Admin/AdminReports/PotholeAnalyticsPanel";
+import PrintOptionsDialog from "../../../components/Admin/AdminReports/PrintOptionsDialog";
+import PrintSection from "../../../components/Admin/AdminReports/PrintSection";
+import {
+  ALL_REPORT_PRINT_SECTIONS,
+  type ReportPrintSection,
+} from "../../../Utils/Admin/reportPrintSections";
 import RequestStatusBreakdown from "../../../components/Admin/AdminDashboard/RequestStatusBreakdown";
 import {
   DEFAULT_REPORT_PRESET,
@@ -154,6 +162,8 @@ const AdminReports = ({
     });
   };
 
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -175,7 +185,7 @@ const AdminReports = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   const fullName = getPortalProfileName(user);
   // "Prepared by" on the printed report. Administrators are shown by role only
@@ -191,6 +201,22 @@ const AdminReports = ({
     window.addEventListener("beforeprint", handleBeforePrint);
     return () => window.removeEventListener("beforeprint", handleBeforePrint);
   }, []);
+
+  // "Print Report" first asks which sections to put on paper. The choice is
+  // remembered while the page is open (the browser's own Ctrl+P uses it too).
+  const [isChoosingPrint, setIsChoosingPrint] = useState(false);
+  const [printSections, setPrintSections] = useState(ALL_REPORT_PRINT_SECTIONS);
+  const isPrinted = (section: ReportPrintSection) =>
+    printSections.includes(section);
+
+  const handlePrint = (sections: ReportPrintSection[]) => {
+    // The page must show the choice before the browser lays it out.
+    flushSync(() => {
+      setPrintSections(sections);
+      setIsChoosingPrint(false);
+    });
+    printReports();
+  };
 
   const interval = data ? granularityLabel(data.filters.granularity) : "";
   // The volume charts follow the selected interval (daily/weekly/...).
@@ -307,58 +333,85 @@ const AdminReports = ({
               className={`reports-content${isLoading ? " is-updating" : ""}`}
               aria-busy={isLoading}
             >
-              <ReportsStatsGrid
-                summary={data.summary}
-                comparison={data.comparison}
-              />
+              <PrintSection isPrinted={isPrinted("summary")}>
+                <ReportsStatsGrid
+                  summary={data.summary}
+                  comparison={data.comparison}
+                />
+              </PrintSection>
 
               <div className="reports-charts-grid">
-                <MonthlyVolumeLineChart
-                  data={trend}
-                  title={`${interval} Request Volume`}
-                />
-                <ResidentsByPurokChart data={data.residents_by_purok} />
+                <PrintSection isPrinted={isPrinted("volume")}>
+                  <MonthlyVolumeLineChart
+                    data={trend}
+                    title={`${interval} Request Volume`}
+                  />
+                </PrintSection>
+                <PrintSection isPrinted={isPrinted("residentsByPurok")}>
+                  <ResidentsByPurokChart data={data.residents_by_purok} />
+                </PrintSection>
               </div>
 
               <div className="reports-charts-grid reports-charts-grid-secondary">
-                <DocumentTypePieChart data={data.document_types} />
-                <CompletedRejectedBarChart
-                  data={trend}
-                  title={`Completed vs Rejected (${interval})`}
-                />
+                <PrintSection isPrinted={isPrinted("documentTypes")}>
+                  <DocumentTypePieChart data={data.document_types} />
+                </PrintSection>
+                <PrintSection isPrinted={isPrinted("completedRejected")}>
+                  <CompletedRejectedBarChart
+                    data={trend}
+                    title={`Completed vs Rejected (${interval})`}
+                  />
+                </PrintSection>
               </div>
 
               <div className="reports-charts-grid reports-charts-grid-even">
-                <RequestStatusBreakdown
-                  items={data.status_breakdown}
-                  scope="Requests submitted in this period, by current status"
-                />
-                <ProcessingTimePanel stats={data.processing_time} />
+                <PrintSection isPrinted={isPrinted("status")}>
+                  <RequestStatusBreakdown
+                    items={data.status_breakdown}
+                    scope="Requests submitted in this period, by current status"
+                  />
+                </PrintSection>
+                <PrintSection isPrinted={isPrinted("processingTime")}>
+                  <ProcessingTimePanel stats={data.processing_time} />
+                </PrintSection>
               </div>
 
               <div className="reports-charts-grid reports-charts-grid-even">
-                <RegistrationTrendPanel
-                  stats={data.registrations}
+                <PrintSection isPrinted={isPrinted("registrations")}>
+                  <RegistrationTrendPanel
+                    stats={data.registrations}
+                    intervalLabel={interval}
+                  />
+                </PrintSection>
+                <PrintSection isPrinted={isPrinted("completion")}>
+                  <PeriodComparisonPanel
+                    comparison={data.comparison}
+                    completion={data.completion}
+                  />
+                </PrintSection>
+              </div>
+
+              <PrintSection isPrinted={isPrinted("purokComparison")}>
+                <PurokComparisonTable
+                  rows={data.purok_distribution}
+                  showPotholes={data.potholes.available}
+                />
+              </PrintSection>
+
+              <PrintSection isPrinted={isPrinted("potholes")}>
+                <PotholeAnalyticsPanel
+                  stats={data.potholes}
                   intervalLabel={interval}
                 />
-                <PeriodComparisonPanel
-                  comparison={data.comparison}
-                  completion={data.completion}
-                />
-              </div>
-
-              <PurokComparisonTable
-                rows={data.purok_distribution}
-                showPotholes={data.potholes.available}
-              />
-
-              <PotholeAnalyticsPanel
-                stats={data.potholes}
-                intervalLabel={interval}
-              />
+              </PrintSection>
 
               {/* Signatories, shown only on paper. */}
-              <section className="reports-print-signatures" aria-hidden="true">
+              <section
+                className={`reports-print-signatures${
+                  isPrinted("signatures") ? "" : " is-print-excluded"
+                }`}
+                aria-hidden="true"
+              >
                 <div className="reports-signature">
                   <p className="reports-signature-caption">Prepared by:</p>
                   <p className="reports-signature-line">{preparedByName}</p>
@@ -373,8 +426,17 @@ const AdminReports = ({
 
               <GenerateReportCard
                 onExportCsv={() => downloadReportsCsv(data)}
-                onPrint={printReports}
+                onPrint={() => setIsChoosingPrint(true)}
               />
+
+              {isChoosingPrint && (
+                <PrintOptionsDialog
+                  initialSections={printSections}
+                  periodDescription={describeReportRange(data)}
+                  onCancel={() => setIsChoosingPrint(false)}
+                  onPrint={handlePrint}
+                />
+              )}
             </div>
           )
         )}

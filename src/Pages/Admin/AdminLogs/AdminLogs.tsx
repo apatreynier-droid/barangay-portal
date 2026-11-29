@@ -1,3 +1,4 @@
+import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminLogs.css";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -74,6 +75,15 @@ const AdminLogs = ({
     void loadLogs();
   }, [loadLogs]);
 
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchActivityLogs()
+      .then(setLogs)
+      .catch(() => undefined);
+  });
+
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -95,7 +105,7 @@ const AdminLogs = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   const filteredLogs = useMemo(
     () => filterActivityLogs(logs, filters),

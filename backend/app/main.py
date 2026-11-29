@@ -19,6 +19,7 @@ from .routers import (
     admin_reports,
     admin_requests,
     auth,
+    events,
     notifications,
     registrations,
     resident_requests,
@@ -86,3 +87,4 @@ app.include_router(admin_requests.router)
 app.include_router(staff.router)
 app.include_router(activity_logs.router)
 app.include_router(notifications.router)
+app.include_router(events.router)

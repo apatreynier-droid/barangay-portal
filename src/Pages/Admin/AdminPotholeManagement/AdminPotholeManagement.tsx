@@ -1,3 +1,4 @@
+import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminLogs.css";
 import "../../../Styles/Admin/Pages/AdminResidents.css";
@@ -22,6 +23,7 @@ import AdminTopbar from "../../../components/Admin/AdminDashboard/AdminTopbar";
 import PotholeConfirmModal from "../../../components/Admin/AdminPotholeManagement/PotholeConfirmModal";
 import PotholeDetailsModal from "../../../components/Admin/AdminPotholeManagement/PotholeDetailsModal";
 import PotholeMap from "../../../components/Admin/AdminPotholeManagement/PotholeMap";
+import PotholePriorityList from "../../../components/Admin/AdminPotholeManagement/PotholePriorityList";
 import PotholePurokSummary from "../../../components/Admin/AdminPotholeManagement/PotholePurokSummary";
 import PotholeReportsTable from "../../../components/Admin/AdminPotholeManagement/PotholeReportsTable";
 import PotholeStatsGrid from "../../../components/Admin/AdminPotholeManagement/PotholeStatsGrid";
@@ -184,6 +186,10 @@ const AdminPotholeManagement = ({
     void loadData(false);
   }, [loadData]);
 
+  // Live update: new reports appear within seconds (the timer below remains
+  // as a fallback).
+  useLiveRefresh(() => void loadData(true));
+
   // New resident reports appear without reloading: re-check periodically and
   // whenever the tab becomes visible again.
   useEffect(() => {
@@ -207,6 +213,8 @@ const AdminPotholeManagement = ({
   // Free the downloaded photos when the page closes.
   useEffect(() => releasePotholePhotos, []);
 
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -227,7 +235,7 @@ const AdminPotholeManagement = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   useEffect(() => {
     if (!toast) {
@@ -630,6 +638,11 @@ const AdminPotholeManagement = ({
                 onSelectPurok={(purok) => handleFiltersChange({ purok })}
               />
             </div>
+
+            <PotholePriorityList
+              reports={reports}
+              onViewDetails={handleOpenDetails}
+            />
 
             <PotholeReportsTable
               reports={pageReports}

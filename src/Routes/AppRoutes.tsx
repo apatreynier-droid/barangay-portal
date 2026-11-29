@@ -27,6 +27,7 @@ import {
   getSessionUser,
   logoutUser,
   mapApiRequest,
+  watchForChanges,
   type ApiNotification,
   type AuthUser,
 } from "../Utils/Shared/api";
@@ -56,6 +57,7 @@ import {
   RESET_PASSWORD_PATH,
   POTHOLE_DETECTION_PATH,
 } from "../Utils/Shared/routePaths";
+import { announceLiveUpdate } from "../Utils/Shared/liveUpdates";
 import {
   HomeRoute,
   PublicOnly,
@@ -71,8 +73,9 @@ const AdminPotholeManagement = lazy(
 );
 
 /**
- * Notification polling interval (GET /api/notifications) while signed in, so
- * new notifications appear without a page reload.
+ * Fallback polling interval (GET /api/notifications) while signed in. Changes
+ * normally arrive within seconds through the live update stream; this covers
+ * networks that block it.
  */
 const NOTIFICATION_REFRESH_MS = 30000;
 
@@ -111,6 +114,29 @@ function AppRoutes() {
       // the user is looking at (the badge simply keeps its last value).
     }
   }, []);
+
+  const refreshRequests = useCallback(async () => {
+    try {
+      setRequests((await fetchRequests()).map(mapApiRequest));
+    } catch {
+      // Background refresh only, like refreshNotifications.
+    }
+  }, []);
+
+  // Live updates: reload as soon as the server reports a change.
+  useEffect(() => {
+    if (!user) {
+      return;
+    }
+
+    return watchForChanges(() => {
+      void refreshNotifications();
+      if (!isAdminPortalUser(user)) {
+        void refreshRequests();
+      }
+      announceLiveUpdate();
+    });
+  }, [user, refreshNotifications, refreshRequests]);
 
   useEffect(() => {
     if (user) {
@@ -248,6 +274,7 @@ function AppRoutes() {
             {(authUser) => (
               <MyRequests
                 user={authUser}
+                unreadCount={unreadCount}
                 requests={requests}
                 isLoadingData={isLoadingData}
                 dataError={dataError}
@@ -273,6 +300,7 @@ function AppRoutes() {
             {(authUser) => (
               <RequestHistory
                 user={authUser}
+                unreadCount={unreadCount}
                 requests={requests}
                 isLoadingData={isLoadingData}
                 dataError={dataError}
@@ -297,6 +325,7 @@ function AppRoutes() {
             {(authUser) => (
               <RequestDocumentPage
                 user={authUser}
+                unreadCount={unreadCount}
                 onBackToDashboard={() => navigate(RESIDENT_HOME_PATH)}
                 onMyRequests={() => navigate(RESIDENT_MY_REQUESTS_PATH)}
                 onRequestHistory={() => navigate(RESIDENT_REQUEST_HISTORY_PATH)}
@@ -317,6 +346,7 @@ function AppRoutes() {
             {(authUser) => (
               <PotholeDetection
                 user={authUser}
+                unreadCount={unreadCount}
                 onBackToDashboard={() => navigate(RESIDENT_HOME_PATH)}
                 onLogout={handleLogout}
               />

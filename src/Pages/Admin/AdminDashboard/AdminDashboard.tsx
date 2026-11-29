@@ -1,3 +1,4 @@
+import { useLiveRefresh } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import { useCallback, useEffect, useState } from "react";
 import type { ApiNotification, AuthUser } from "../../../Utils/Shared/api";
@@ -82,6 +83,13 @@ const AdminDashboard = ({
   useEffect(() => {
     void loadDashboard();
   }, [loadDashboard]);
+
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchAdminDashboard()
+      .then(setData)
+      .catch(() => undefined);
+  });
 
   const fullName = getPortalProfileName(user);
 

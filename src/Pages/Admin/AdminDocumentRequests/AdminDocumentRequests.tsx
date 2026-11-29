@@ -1,3 +1,4 @@
+import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminResidents.css";
 import "../../../Styles/Admin/Pages/AdminDocumentRequests.css";
@@ -30,8 +31,16 @@ import RequestDetailsView from "../../../components/Admin/AdminDocumentRequests/
 import {
   DEFAULT_DOCUMENT_REQUESTS_FILTERS,
   filterDocumentRequests,
+  findRequestChanges,
+  snapshotRequests,
 } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
-import type { DocumentRequestsFiltersState } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+import type {
+  DocumentRequestsFiltersState,
+  RequestSnapshot,
+} from "../../../Utils/Admin/AdminDocumentRequestsLogic";
+
+const TOAST_DURATION_MS = 5000;
+const HIGHLIGHT_DURATION_MS = 8000;
 
 type AdminDocumentRequestsProps = {
   user: AuthUser;
@@ -88,22 +97,79 @@ const AdminDocumentRequests = ({
     (location.state as { requestNumber?: string } | null)?.requestNumber ??
     null;
 
+  const [toast, setToast] = useState("");
+  const [highlightedIds, setHighlightedIds] = useState<Set<number>>(
+    () => new Set(),
+  );
+  /** Null until the first list arrives, so that load announces nothing. */
+  const snapshotRef = useRef<RequestSnapshot | null>(null);
+
+  /** Shows a fresh list and announces what changed since the last one. */
+  const applyRequests = useCallback((next: AdminDocumentRequest[]) => {
+    if (snapshotRef.current) {
+      const { changedIds, message } = findRequestChanges(
+        snapshotRef.current,
+        next,
+      );
+
+      if (message) {
+        setToast(message);
+      }
+      if (changedIds.length > 0) {
+        setHighlightedIds((current) => new Set([...current, ...changedIds]));
+      }
+    }
+
+    snapshotRef.current = snapshotRequests(next);
+    setRequests(next);
+  }, []);
+
   const loadRequests = useCallback(async () => {
     setIsLoading(true);
     setError("");
 
     try {
-      setRequests(await fetchAdminDocumentRequests());
+      applyRequests(await fetchAdminDocumentRequests());
     } catch {
       setError("Could not load the document requests. Please try again.");
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [applyRequests]);
 
   useEffect(() => {
     void loadRequests();
   }, [loadRequests]);
+
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchAdminDocumentRequests()
+      .then(applyRequests)
+      .catch(() => undefined);
+  });
+
+  useEffect(() => {
+    if (!toast) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setToast(""), TOAST_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  // The highlight fades only while the list is on screen, so a change made
+  // while a request is open is still marked after going back.
+  useEffect(() => {
+    if (highlightedIds.size === 0 || selectedRequestId !== null) {
+      return;
+    }
+
+    const timer = window.setTimeout(
+      () => setHighlightedIds(new Set()),
+      HIGHLIGHT_DURATION_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [highlightedIds, selectedRequestId]);
 
   // Open the deep-linked request once the list has loaded (see above).
   useEffect(() => {
@@ -121,6 +187,8 @@ const AdminDocumentRequests = ({
 
     navigate(ADMIN_DOCUMENT_REQUESTS_PATH, { replace: true, state: null });
   }, [pendingRequestNumber, requests, navigate]);
+
+  const liveVersion = useLiveVersion();
 
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
@@ -143,7 +211,7 @@ const AdminDocumentRequests = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   /**
    * The details view replaces the list in place, so filters survive. The
@@ -263,11 +331,17 @@ const AdminDocumentRequests = ({
             ) : (
               <DocumentRequestsTable
                 requests={filteredRequests}
+                highlightedIds={highlightedIds}
                 onView={(request) => openRequestDetails(request.id)}
               />
             )}
           </>
         )}
+
+        {/* Always present, so screen readers announce new messages. */}
+        <div role="status">
+          {toast && <div className="docreq-toast">{toast}</div>}
+        </div>
       </main>
     </div>
   );

@@ -23,6 +23,7 @@ from ..puroks import STANDARDIZED_PUROKS
 from ..rate_limit import get_client_ip
 from ..schemas import (
     AdminPotholeDuplicateInput,
+    AdminPotholePriorityItem,
     AdminPotholePurokCount,
     AdminPotholeRemarkInput,
     AdminPotholeReportDetailResponse,
@@ -39,6 +40,7 @@ from .detection import (
     run_detection,
     store_annotated_photo,
 )
+from .priority_queue import WAITING_STATUSES, PotholePriorityQueue, pothole_count
 from .reports import (
     ADMIN_REPORT_SELECT,
     _location_summary,
@@ -244,6 +246,56 @@ def pothole_reports_summary(
         unspecified_purok=purok_value(None, "total"),
         with_coordinates=with_coordinates,
     )
+
+
+@router.get(
+    "/api/admin/pothole-reports/priority",
+    response_model=list[AdminPotholePriorityItem],
+)
+def pothole_repair_priority(
+    connection: MySQLConnection = Depends(get_db),
+    _: dict[str, object] = Depends(get_current_admin_portal_user),
+) -> list[AdminPotholePriorityItem]:
+    """Reports waiting for repair, most urgent first (duplicates left out)."""
+    cursor = connection.cursor(dictionary=True)
+    try:
+        with pothole_db_errors("load the repair priority list"):
+            cursor.execute(
+                f"""
+                SELECT id, report_number, status, purok, location_description,
+                       detection_count, verified_defect_count, reported_at
+                FROM pothole_reports
+                WHERE status IN {WAITING_STATUSES!r}
+                  AND duplicate_of_report_id IS NULL
+                """
+            )
+            queue = PotholePriorityQueue(cursor.fetchall())
+    finally:
+        cursor.close()
+
+    items: list[AdminPotholePriorityItem] = []
+    while queue:
+        report = queue.pop()
+        if report["verified_defect_count"] is not None:
+            count_source = "confirmed"
+        elif report["detection_count"] is not None:
+            count_source = "ai"
+        else:
+            count_source = "none"
+        items.append(
+            AdminPotholePriorityItem(
+                rank=len(items) + 1,
+                id=report["id"],
+                report_number=report["report_number"],
+                status=report["status"],
+                purok=report["purok"],
+                location_description=report["location_description"],
+                pothole_count=pothole_count(report),
+                count_source=count_source,
+                reported_at=report["reported_at"],
+            )
+        )
+    return items
 
 
 @router.get(

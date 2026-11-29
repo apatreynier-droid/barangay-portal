@@ -9,7 +9,22 @@ import {
   type RegistrationResult,
 } from "../Shared/api";
 
-const PHONE_PATTERN = /^[0-9+\-\s]{10,15}$/;
+/** Digits in a mobile number, e.g. 09171234567. Same rule as the backend. */
+export const MOBILE_NUMBER_LENGTH = 11;
+
+/** What is wrong with a mobile number, or undefined when it is valid. */
+export const mobileNumberError = (value: string): string | undefined => {
+  if (!value) {
+    return "Contact number is required";
+  }
+  if (/[^0-9]/.test(value)) {
+    return "Invalid number: use digits only (no letters or symbols)";
+  }
+  if (value.length !== MOBILE_NUMBER_LENGTH) {
+    return `Contact number must be ${MOBILE_NUMBER_LENGTH} digits`;
+  }
+  return undefined;
+};
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
@@ -114,10 +129,9 @@ export const validateStep = (
       errors.yearsOfResidency = "Enter a valid number of years";
     }
 
-    if (!formData.contactNumber.trim()) {
-      errors.contactNumber = "Contact number is required";
-    } else if (!PHONE_PATTERN.test(formData.contactNumber.trim())) {
-      errors.contactNumber = "Enter a valid contact number";
+    const contactError = mobileNumberError(formData.contactNumber);
+    if (contactError) {
+      errors.contactNumber = contactError;
     }
 
     if (!formData.email.trim()) {
@@ -136,10 +150,9 @@ export const validateStep = (
       errors.emergencyRelationship = "Please select a relationship";
     }
 
-    if (!formData.emergencyContactNumber.trim()) {
-      errors.emergencyContactNumber = "Contact number is required";
-    } else if (!PHONE_PATTERN.test(formData.emergencyContactNumber.trim())) {
-      errors.emergencyContactNumber = "Enter a valid contact number";
+    const emergencyError = mobileNumberError(formData.emergencyContactNumber);
+    if (emergencyError) {
+      errors.emergencyContactNumber = emergencyError;
     }
 
     if (!formData.password) {

@@ -26,6 +26,23 @@ export const fetchAdminDocumentRequests = async (): Promise<
   return (body as AdminDocumentRequest[]) ?? [];
 };
 
+/** Pending requests only, oldest first (the server's FIFO queue). */
+export const fetchPendingRequestQueue = async (): Promise<
+  AdminDocumentRequest[]
+> => {
+  const response = await authedFetch("/api/admin/document-requests/queue");
+  const body: unknown = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      parseErrorMessage(body, "Could not load the request queue."),
+    );
+  }
+
+  return (body as AdminDocumentRequest[]) ?? [];
+};
+
 export const fetchAdminRequestHistory = async (): Promise<
   AdminRequestHistoryEntry[]
 > => {

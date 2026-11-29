@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 import mysql.connector
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    HTTPException,
+    Request,
+    status,
+)
 from fastapi.responses import FileResponse
 from mysql.connector import MySQLConnection
 
@@ -20,14 +27,17 @@ from ..email_templates import format_pickup_schedule
 from ..notifications import NOTIFICATION_TYPE_REQUEST, build_dedupe_key, notify_admins
 from ..rate_limit import get_client_ip
 from ..request_notifications import (
+    deliver_in_background,
     send_pickup_schedule_email,
     send_request_status_email,
 )
+from ..request_queue import RequestQueue
 from ..schemas import (
     AdminDocumentRequestDetailResponse,
     AdminDocumentRequestResponse,
     AdminRequestActionInput,
     AdminRequestHistoryResponse,
+    AdminRequestResidentResponse,
     pickup_time_from_db,
 )
 
@@ -40,27 +50,26 @@ router = APIRouter()
 READY_FOR_PICKUP_NOTIFICATION_TITLE = "Your Document Is Ready for Pickup!"
 
 
-@router.get("/api/admin/document-requests", response_model=list[AdminDocumentRequestResponse])
-def list_document_requests(
-    connection: MySQLConnection = Depends(get_db),
-    current_user: dict[str, object] = Depends(get_current_admin_portal_user),
+_DOCUMENT_REQUEST_SELECT = """
+    SELECT requests.id, requests.request_number,
+           CONCAT(resident_profiles.first_name, ' ',
+                  resident_profiles.last_name) AS resident_name,
+           document_types.document_name AS document,
+           requests.purpose,
+           requests.status, requests.submitted_at, document_types.fee
+    FROM requests
+    JOIN users ON users.id = requests.user_id
+    JOIN resident_profiles ON resident_profiles.user_id = users.id
+    JOIN document_types ON document_types.id = requests.document_type_id
+"""
+
+
+def _load_document_requests(
+    connection: MySQLConnection, clauses: str
 ) -> list[AdminDocumentRequestResponse]:
+    """``clauses`` is fixed SQL (WHERE / ORDER BY), never user input."""
     cursor = connection.cursor(dictionary=True)
-    cursor.execute(
-        """
-        SELECT requests.id, requests.request_number,
-               CONCAT(resident_profiles.first_name, ' ',
-                      resident_profiles.last_name) AS resident_name,
-               document_types.document_name AS document,
-               requests.purpose,
-               requests.status, requests.submitted_at, document_types.fee
-        FROM requests
-        JOIN users ON users.id = requests.user_id
-        JOIN resident_profiles ON resident_profiles.user_id = users.id
-        JOIN document_types ON document_types.id = requests.document_type_id
-        ORDER BY requests.submitted_at DESC, requests.id DESC
-        """
-    )
+    cursor.execute(f"{_DOCUMENT_REQUEST_SELECT} {clauses}")
     document_requests = [
         AdminDocumentRequestResponse(
             id=row["id"],
@@ -76,6 +85,41 @@ def list_document_requests(
     ]
     cursor.close()
     return document_requests
+
+
+@router.get("/api/admin/document-requests", response_model=list[AdminDocumentRequestResponse])
+def list_document_requests(
+    connection: MySQLConnection = Depends(get_db),
+    current_user: dict[str, object] = Depends(get_current_admin_portal_user),
+) -> list[AdminDocumentRequestResponse]:
+    return _load_document_requests(
+        connection, "ORDER BY requests.submitted_at DESC, requests.id DESC"
+    )
+
+
+# Declared before "/api/admin/document-requests/{request_id}" so that "queue"
+# is not read as a request ID.
+@router.get(
+    "/api/admin/document-requests/queue",
+    response_model=list[AdminDocumentRequestResponse],
+)
+def list_pending_request_queue(
+    connection: MySQLConnection = Depends(get_db),
+    current_user: dict[str, object] = Depends(get_current_admin_portal_user),
+) -> list[AdminDocumentRequestResponse]:
+    """Pending requests in first-come, first-served order (front of line first)."""
+    queue = RequestQueue(
+        _load_document_requests(
+            connection,
+            "WHERE requests.status = 'Pending' "
+            "ORDER BY requests.submitted_at ASC, requests.id ASC",
+        )
+    )
+
+    line: list[AdminDocumentRequestResponse] = []
+    while queue:
+        line.append(queue.dequeue())
+    return line
 
 
 @router.get(
@@ -178,7 +222,16 @@ def load_document_request_detail(
                document_types.document_name AS document, document_types.fee,
                CONCAT(resident_profiles.first_name, ' ',
                       resident_profiles.last_name) AS resident_name,
-               users.email,
+               users.email, users.account_status,
+               resident_profiles.id AS profile_id,
+               resident_profiles.first_name, resident_profiles.middle_name,
+               resident_profiles.last_name, resident_profiles.suffix,
+               resident_profiles.date_of_birth, resident_profiles.place_of_birth,
+               resident_profiles.sex, resident_profiles.civil_status,
+               resident_profiles.nationality, resident_profiles.voter_status,
+               resident_profiles.occupation, resident_profiles.address,
+               resident_profiles.purok, resident_profiles.years_of_residency,
+               resident_profiles.contact_number,
                (SELECT TRIM(CONCAT(admin_profile.first_name, ' ',
                                    admin_profile.last_name))
                 FROM request_status_history history
@@ -202,6 +255,29 @@ def load_document_request_detail(
     if request is None:
         raise HTTPException(status_code=404, detail="Request was not found.")
 
+    name_parts = [
+        request["first_name"],
+        request["middle_name"],
+        request["last_name"],
+        request["suffix"],
+    ]
+    resident = AdminRequestResidentResponse(
+        resident_code=f"RES-{request['profile_id']:03d}",
+        full_name=" ".join(part for part in name_parts if part),
+        account_status=request["account_status"],
+        date_of_birth=request["date_of_birth"],
+        place_of_birth=request["place_of_birth"],
+        sex=request["sex"],
+        civil_status=request["civil_status"],
+        nationality=request["nationality"],
+        voter_status=request["voter_status"],
+        occupation=request["occupation"],
+        address=request["address"],
+        purok=request["purok"],
+        years_of_residency=request["years_of_residency"],
+        contact_number=request["contact_number"],
+    )
+
     return AdminDocumentRequestDetailResponse(
         id=request["id"],
         request_number=request["request_number"],
@@ -218,6 +294,7 @@ def load_document_request_detail(
         fee=float(request["fee"]),
         processed_by=request["processed_by"],
         attachment=load_attachment_meta(connection, request_id),
+        resident=resident,
     )
 
 
@@ -258,6 +335,7 @@ def update_document_request(
     request_id: int,
     payload: AdminRequestActionInput,
     request: Request,
+    background_tasks: BackgroundTasks,
     connection: MySQLConnection = Depends(get_db),
     current_user: dict[str, object] = Depends(get_current_admin_portal_user),
 ) -> AdminDocumentRequestDetailResponse:
@@ -466,19 +544,24 @@ def update_document_request(
 
         connection.commit()
 
-        # Sent after the commit so a mail failure never rolls back the status
-        # change; failures are logged inside send_request_status_email.
+        # Queued after the commit so a mail failure never rolls back the
+        # status change, and run after the response so the admin's screen does
+        # not wait for the mail server. Failures are logged by the sender.
         if payload.status is not None and payload.status != row["status"]:
-            send_request_status_email(
-                connection,
+            background_tasks.add_task(
+                deliver_in_background,
+                send_request_status_email,
                 request_id=request_id,
                 new_status=payload.status,
             )
         elif schedule_notice:
             # The Ready for Pickup email went out without this schedule:
             # send it again with the date and time.
-            send_pickup_schedule_email(
-                connection, request_id=request_id, rescheduled=rescheduled
+            background_tasks.add_task(
+                deliver_in_background,
+                send_pickup_schedule_email,
+                request_id=request_id,
+                rescheduled=rescheduled,
             )
 
         log_target = (

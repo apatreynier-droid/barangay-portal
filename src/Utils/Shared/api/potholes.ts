@@ -4,6 +4,7 @@ import type {
   ApiAdminPotholeReport,
   ApiAdminPotholeReportDetail,
   ApiAdminPotholeSummary,
+  ApiPotholePriorityItem,
   PotholePhotoKind,
   PotholeStatus,
 } from "../../../Types/Admin/AdminPotholeManagementType";
@@ -69,6 +70,14 @@ export const fetchAdminPotholeSummary =
     const response = await authedFetch("/api/admin/pothole-reports/summary");
     return readJson(response, "Could not load the pothole statistics.");
   };
+
+/** Reports waiting for repair, already ordered by the server's priority queue. */
+export const fetchAdminPotholePriority = async (): Promise<
+  ApiPotholePriorityItem[]
+> => {
+  const response = await authedFetch("/api/admin/pothole-reports/priority");
+  return readJson(response, "Could not load the repair priority list.");
+};
 
 export const fetchAdminPotholeReport = async (
   recordId: number,

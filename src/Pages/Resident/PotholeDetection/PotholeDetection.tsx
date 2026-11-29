@@ -43,6 +43,7 @@ import type {
   CapturedLocation,
   ResidentPotholeReport,
 } from "../../../Types/Resident/PotholeReportType";
+import { useLiveRefresh } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Resident/Components/ResidentTopBar.css";
 import "../../../Styles/Resident/Pages/Dashboard.css";
 import "../../../Styles/Resident/Pages/PotholeDetection.css";
@@ -52,6 +53,7 @@ type PotholeDetectionProps = {
     first_name: string;
     last_name: string;
   };
+  unreadCount: number;
   onBackToDashboard: () => void;
   onLogout: () => void;
 };
@@ -85,7 +87,11 @@ const formatFileSize = (bytes: number): string =>
 const formatCoordinates = (latitude: number, longitude: number): string =>
   `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
 
-function PotholeDetection({ user, onLogout }: PotholeDetectionProps) {
+function PotholeDetection({
+  user,
+  unreadCount,
+  onLogout,
+}: PotholeDetectionProps) {
   const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -146,6 +152,13 @@ function PotholeDetection({ user, onLogout }: PotholeDetectionProps) {
   useEffect(() => {
     fetchReports();
   }, []);
+
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchMyPotholeReports()
+      .then(setReports)
+      .catch(() => undefined);
+  });
 
   const retryReports = () => {
     setReportsState("loading");
@@ -500,6 +513,7 @@ function PotholeDetection({ user, onLogout }: PotholeDetectionProps) {
         onNotifications={() => navigate(NOTIFICATIONS_PATH)}
         onPotholeDetection={() => navigate(POTHOLE_DETECTION_PATH)}
         onLogout={onLogout}
+        unreadCount={unreadCount}
         isOpen={isDrawerOpen}
         onNavigate={closeDrawer}
       />
@@ -515,7 +529,7 @@ function PotholeDetection({ user, onLogout }: PotholeDetectionProps) {
 
       <main className="pd-main">
         <Topbar
-          unreadCount={0}
+          unreadCount={unreadCount}
           onNotifications={() => navigate(NOTIFICATIONS_PATH)}
           onMenuToggle={toggleDrawer}
           onLogout={onLogout}

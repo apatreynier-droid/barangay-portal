@@ -18,6 +18,24 @@ export type AdminRequestAttachment = {
   uploaded_at: string;
 };
 
+/** The requesting resident's profile, used to check a request before approval. */
+export type AdminRequestResident = {
+  resident_code: string;
+  full_name: string;
+  account_status: string;
+  date_of_birth: string | null;
+  place_of_birth: string | null;
+  sex: string | null;
+  civil_status: string | null;
+  nationality: string | null;
+  voter_status: string | null;
+  occupation: string | null;
+  address: string | null;
+  purok: string | null;
+  years_of_residency: number | null;
+  contact_number: string | null;
+};
+
 export type AdminDocumentRequestDetail = {
   id: number;
   request_number: string;
@@ -36,6 +54,7 @@ export type AdminDocumentRequestDetail = {
   processed_by: string | null;
   /** Null for requests submitted without an image (e.g. older requests). */
   attachment?: AdminRequestAttachment | null;
+  resident?: AdminRequestResident | null;
 };
 
 export type AdminDocumentRequestActionPayload = {

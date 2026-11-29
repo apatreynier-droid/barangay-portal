@@ -53,6 +53,7 @@ export {
 
 export {
   fetchAdminDocumentRequests,
+  fetchPendingRequestQueue,
   fetchAdminRequestHistory,
   fetchAdminDocumentRequestDetail,
   updateAdminDocumentRequest,
@@ -92,6 +93,7 @@ export {
   fetchMyPotholeReports,
   fetchAdminPotholeReports,
   fetchAdminPotholeSummary,
+  fetchAdminPotholePriority,
   fetchAdminPotholeReport,
   fetchAdminPotholePhoto,
   fetchMyPotholePhoto,
@@ -110,3 +112,5 @@ export {
   markNotificationRead,
   markAllNotificationsRead,
 } from "./notifications";
+
+export { watchForChanges } from "./events";

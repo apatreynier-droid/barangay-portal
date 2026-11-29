@@ -1,3 +1,4 @@
+import { useLiveRefresh, useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminResidents.css";
 import "../../../Styles/Admin/Pages/AdminRequestHistory.css";
@@ -85,6 +86,15 @@ const AdminRequestHistory = ({
     void loadHistory();
   }, [loadHistory]);
 
+  // Live update: reload without a spinner; keep the current list on failure.
+  useLiveRefresh(() => {
+    fetchAdminRequestHistory()
+      .then(setRequests)
+      .catch(() => undefined);
+  });
+
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the dashboard without blocking the page.
   useEffect(() => {
     let cancelled = false;
@@ -106,7 +116,7 @@ const AdminRequestHistory = ({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   const filteredRequests = useMemo(
     () => filterAdminRequestHistory(requests, filters),

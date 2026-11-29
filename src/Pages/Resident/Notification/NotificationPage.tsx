@@ -20,6 +20,7 @@ import {
   type AuthUser,
 } from "../../../Utils/Shared/api";
 import { RESIDENT_ROLE_LABEL } from "../../../Utils/Resident/ResidentDisplay";
+import { getNotificationStatus } from "../../../Utils/Resident/notificationStatus";
 import {
   isAdminPortalUser,
   NOTIFICATIONS_PATH,
@@ -361,6 +362,7 @@ function NotificationPage({
               {visibleNotifications.map((notification) => {
                 const kind = resolveKind(notification);
                 const KindIcon = notificationIcons[kind];
+                const status = getNotificationStatus(notification);
 
                 return (
                   <li
@@ -393,6 +395,11 @@ function NotificationPage({
                           {formatRelativeTime(notification.created_at, now)}
                         </time>
                       </div>
+                      {status && (
+                        <span className={`notification-status ${status.tone}`}>
+                          {status.label}
+                        </span>
+                      )}
                       <p>{notification.message}</p>
                       {isPickupNotification(notification) && (
                         <button

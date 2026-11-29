@@ -21,6 +21,7 @@ import {
   UserPlus,
   type LucideIcon,
 } from "lucide-react";
+import { useLiveVersion } from "../../../Utils/Shared/liveUpdates";
 import "../../../Styles/Admin/Pages/AdminDashboard.css";
 import "../../../Styles/Admin/Pages/AdminNotification.css";
 import type { ApiNotification, AuthUser } from "../../../Utils/Shared/api";
@@ -176,6 +177,8 @@ function AdminNotification({
   const [pendingId, setPendingId] = useState<number | null>(null);
   const [isMarkingAll, setIsMarkingAll] = useState(false);
   const [actionError, setActionError] = useState("");
+  const liveVersion = useLiveVersion();
+
   // Sidebar badges stay consistent with the other Admin pages.
   const [pendingRequests, setPendingRequests] = useState(0);
   const [pendingRegistrations, setPendingRegistrations] = useState(0);
@@ -197,7 +200,7 @@ function AdminNotification({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [liveVersion]);
 
   const { isDrawerOpen, closeDrawer, toggleDrawer } = useResponsiveSidebar();
 

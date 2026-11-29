@@ -7,11 +7,14 @@ import {
 
 type DocumentRequestsTableProps = {
   requests: AdminDocumentRequest[];
+  /** Requests that just arrived or changed status. */
+  highlightedIds: Set<number>;
   onView: (request: AdminDocumentRequest) => void;
 };
 
 const DocumentRequestsTable = ({
   requests,
+  highlightedIds,
   onView,
 }: DocumentRequestsTableProps) => {
   return (
@@ -40,7 +43,12 @@ const DocumentRequestsTable = ({
               const statusMeta = getDocumentRequestStatusMeta(request.status);
 
               return (
-                <tr key={request.id}>
+                <tr
+                  key={request.id}
+                  className={
+                    highlightedIds.has(request.id) ? "docreq-changed" : undefined
+                  }
+                >
                   <td className="residents-code">{request.request_number}</td>
                   <td>{request.resident_name}</td>
                   <td>{request.document}</td>

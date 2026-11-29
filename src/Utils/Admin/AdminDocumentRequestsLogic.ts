@@ -60,6 +60,63 @@ export function filterDocumentRequests(
   });
 }
 
+/** Hash table of request ID -> the request as it was last shown. */
+export type RequestSnapshot = Map<number, AdminDocumentRequest>;
+
+export type RequestChanges = {
+  /** New requests and requests whose status changed (rows to highlight). */
+  changedIds: number[];
+  /** What to tell the user; "" when nothing changed. */
+  message: string;
+};
+
+export function snapshotRequests(
+  requests: AdminDocumentRequest[],
+): RequestSnapshot {
+  return new Map(requests.map((request) => [request.id, request]));
+}
+
+/**
+ * Compares a reloaded list with the previous snapshot. Each request is looked
+ * up by ID in the hash table (O(1) on average), so this takes O(n) time.
+ */
+export function findRequestChanges(
+  previous: RequestSnapshot,
+  next: AdminDocumentRequest[],
+): RequestChanges {
+  const changedIds: number[] = [];
+  const messages: string[] = [];
+
+  for (const request of next) {
+    const before = previous.get(request.id);
+
+    if (!before) {
+      changedIds.push(request.id);
+      messages.push(`New request received: ${request.request_number}.`);
+    } else if (before.status !== request.status) {
+      changedIds.push(request.id);
+      messages.push(
+        `${request.request_number} changed from ${before.status} to ${request.status}.`,
+      );
+    }
+  }
+
+  const current = snapshotRequests(next);
+  for (const [id, request] of previous) {
+    if (!current.has(id)) {
+      messages.push(`${request.request_number} was removed.`);
+    }
+  }
+
+  return {
+    changedIds,
+    message:
+      messages.length > 1
+        ? `${messages.length} requests were updated.`
+        : (messages[0] ?? ""),
+  };
+}
+
 export function formatFee(fee: number): string {
   if (!fee) {
     return "Free";

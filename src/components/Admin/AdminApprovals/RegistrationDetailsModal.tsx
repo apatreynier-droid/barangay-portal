@@ -19,7 +19,7 @@ type RegistrationDetailsModalProps = {
 
 type DetailField = { label: string; value: string | number | null };
 
-const DetailSection = ({
+export const DetailSection = ({
   title,
   fields,
 }: {

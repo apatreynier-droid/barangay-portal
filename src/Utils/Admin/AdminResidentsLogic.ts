@@ -65,6 +65,38 @@ export function filterResidents(
   });
 }
 
+/** "default" keeps the server's order (oldest resident ID first). */
+export type ResidentsSortOrder = "default" | "name-asc" | "name-desc";
+
+/** Each press of the sort button moves to the next order. */
+export const NEXT_RESIDENTS_SORT: Record<
+  ResidentsSortOrder,
+  ResidentsSortOrder
+> = {
+  default: "name-asc",
+  "name-asc": "name-desc",
+  "name-desc": "default",
+};
+
+/** Returns a new array; the loaded list is left unchanged. */
+export function sortResidents(
+  residents: AdminResident[],
+  order: ResidentsSortOrder,
+): AdminResident[] {
+  if (order === "default") {
+    return residents;
+  }
+
+  const direction = order === "name-asc" ? 1 : -1;
+
+  // "base" ignores capital letters and accents when comparing names.
+  return [...residents].sort(
+    (a, b) =>
+      direction *
+      a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
+  );
+}
+
 export function getResidentInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   const first = parts[0]?.charAt(0) ?? "";

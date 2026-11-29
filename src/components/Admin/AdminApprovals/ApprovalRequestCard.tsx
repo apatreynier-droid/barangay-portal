@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Eye } from "lucide-react";
 import type { AdminDocumentRequest } from "../../../Types/Admin/AdminDocumentRequestsType";
 import {
   formatFee,
@@ -6,18 +7,23 @@ import {
 } from "../../../Utils/Admin/AdminDocumentRequestsLogic";
 import { updateAdminDocumentRequest } from "../../../Utils/Shared/api";
 import { ApprovalStatusPill, ApproveIcon, RejectIcon } from "./ApprovalIcons";
+import RequestReviewDetailsModal from "./RequestReviewDetailsModal";
 
 type ApprovalRequestCardProps = {
   request: AdminDocumentRequest;
+  /** Place in the first-come, first-served line (1 is the front). */
+  queuePosition: number;
   onProcessed: (requestId: number) => void;
 };
 
 const ApprovalRequestCard = ({
   request,
+  queuePosition,
   onProcessed,
 }: ApprovalRequestCardProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [isViewing, setIsViewing] = useState(false);
 
   const processRequest = async (status: "Approved" | "Rejected") => {
     setIsSubmitting(true);
@@ -45,6 +51,9 @@ const ApprovalRequestCard = ({
           label="Pending"
           className="status-pending"
         />
+        <span className="approvals-card-position">
+          {queuePosition === 1 ? "Next in line" : `#${queuePosition} in line`}
+        </span>
       </div>
 
       <dl className="approvals-card-grid">
@@ -83,6 +92,14 @@ const ApprovalRequestCard = ({
       <div className="approvals-card-actions">
         <button
           type="button"
+          className="approvals-secondary-button approvals-view-button"
+          onClick={() => setIsViewing(true)}
+        >
+          <Eye size={16} strokeWidth={2} aria-hidden="true" />
+          <span>View</span>
+        </button>
+        <button
+          type="button"
           className="approvals-approve-button"
           disabled={isSubmitting}
           onClick={() => void processRequest("Approved")}
@@ -100,6 +117,17 @@ const ApprovalRequestCard = ({
           <span>Reject</span>
         </button>
       </div>
+
+      {isViewing && (
+        <RequestReviewDetailsModal
+          request={request}
+          isSubmitting={isSubmitting}
+          error={error}
+          onClose={() => setIsViewing(false)}
+          onApprove={() => void processRequest("Approved")}
+          onReject={() => void processRequest("Rejected")}
+        />
+      )}
     </section>
   );
 };

@@ -41,7 +41,7 @@ interface MyRequestsProps {
   isLoadingData: boolean;
   dataError: string;
   /** Optional: shows a count badge on the top bar bell when greater than 0. */
-  unreadCount?: number;
+  unreadCount: number;
   onRetry: () => void;
   onBackToDashboard: () => void;
   onMyRequests: () => void;
@@ -56,7 +56,7 @@ const MyRequests = ({
   requests,
   isLoadingData,
   dataError,
-  unreadCount = 0,
+  unreadCount,
   onRetry,
   onBackToDashboard,
   onMyRequests,
