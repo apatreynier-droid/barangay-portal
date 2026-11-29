@@ -1,13 +1,13 @@
-import type { AdminRecentRequest } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminRecentRequest } from "./AdminDashboardType";
 import {
   ADMIN_STATUS_FILTER_OPTIONS,
   matchesAdminStatusFilter,
   type AdminStatusFilter,
-} from "../../../Utils/Admin/AdminDashboardLogic";
-import allIcon from "../../../assets/icons/files.png";
-import pendingIcon from "../../../assets/icons/hourglass.png";
-import approvedIcon from "../../../assets/icons/accept.png";
-import processingIcon from "../../../assets/icons/clock.png";
+} from "./AdminDashboardLogic";
+import allIcon from "@/assets/icons/files.png";
+import pendingIcon from "@/assets/icons/hourglass.png";
+import approvedIcon from "@/assets/icons/accept.png";
+import processingIcon from "@/assets/icons/clock.png";
 
 type AdminStatusStripProps = {
   /** Latest requests (from GET /api/admin/dashboard); counts come from these rows. */

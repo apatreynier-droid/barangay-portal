@@ -1,8 +1,8 @@
-import type { AdminPurokAnalytics } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminPurokAnalytics } from "@/features/dashboard/admin/AdminDashboardType";
 import {
   formatCount,
   formatPercent,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type PurokComparisonTableProps = {
   rows: AdminPurokAnalytics[];

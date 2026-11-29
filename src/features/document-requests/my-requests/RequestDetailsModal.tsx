@@ -6,7 +6,7 @@ import {
   fetchRequestDetail,
   type RequestDetail,
 } from "@/shared/api";
-import { getStatusClass } from "@/Utils/Resident/DashboardLogic";
+import { getStatusClass } from "@/features/dashboard/resident/DashboardLogic";
 import { withPickupTime } from "@/shared/lib/pickupTime";
 import {
   formatManilaDateTime as formatDateTime,

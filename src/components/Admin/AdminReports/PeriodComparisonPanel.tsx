@@ -8,7 +8,7 @@ import {
   formatCount,
   formatIsoRange,
   formatPercent,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type PeriodComparisonPanelProps = {
   comparison: AdminPeriodComparison | null;

@@ -1,10 +1,10 @@
-import filesIcon from "../../../assets/icons/files.png";
-import type { AdminActivityEntry } from "../../../Types/Admin/AdminDashboardType";
+import filesIcon from "@/assets/icons/files.png";
+import type { AdminActivityEntry } from "./AdminDashboardType";
 import type { ApiNotification } from "@/shared/api";
 import {
   formatRelativeTime,
   toUtcTimestamp,
-} from "../../../Utils/Admin/AdminDashboardLogic";
+} from "./AdminDashboardLogic";
 
 type AdminNotificationsCardProps = {
   /**

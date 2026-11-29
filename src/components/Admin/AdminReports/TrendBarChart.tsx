@@ -5,7 +5,7 @@ import {
   SERIES_COLOR,
   fittingLabelStride,
   formatIsoRange,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 export type TrendBarPoint = {
   label: string;

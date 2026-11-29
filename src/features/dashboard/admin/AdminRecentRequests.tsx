@@ -1,10 +1,10 @@
-import type { AdminRecentRequest } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminRecentRequest } from "./AdminDashboardType";
 import {
   formatRelativeTime,
   formatShortDate,
   getAdminStatusClass,
   getAdminStatusLabel,
-} from "../../../Utils/Admin/AdminDashboardLogic";
+} from "./AdminDashboardLogic";
 
 type AdminRecentRequestsProps = {
   requests: AdminRecentRequest[];

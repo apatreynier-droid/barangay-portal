@@ -3,7 +3,7 @@ import type {
   AdminPurokAnalytics,
   AdminResidentSummary,
   AdminStatusCount,
-} from "./AdminDashboardType";
+} from "@/features/dashboard/admin/AdminDashboardType";
 
 /** Interval of the report trends (one point per day/week/month/year). */
 export type ReportGranularity = "daily" | "weekly" | "monthly" | "yearly";

@@ -1,5 +1,5 @@
 import type { AdminRegistrationStats } from "../../../Types/Admin/AdminReportsType";
-import { formatCount } from "../../../Utils/Admin/AdminAnalyticsDisplay";
+import { formatCount } from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 import TrendBarChart from "./TrendBarChart";
 
 type RegistrationTrendPanelProps = {

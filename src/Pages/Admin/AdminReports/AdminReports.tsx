@@ -38,7 +38,7 @@ import {
   ALL_REPORT_PRINT_SECTIONS,
   type ReportPrintSection,
 } from "../../../Utils/Admin/reportPrintSections";
-import RequestStatusBreakdown from "../../../components/Admin/AdminDashboard/RequestStatusBreakdown";
+import RequestStatusBreakdown from "@/features/dashboard/admin/RequestStatusBreakdown";
 import {
   DEFAULT_REPORT_PRESET,
   describeReportRange,

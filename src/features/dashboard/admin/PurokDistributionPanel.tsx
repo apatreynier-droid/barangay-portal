@@ -1,13 +1,13 @@
 import type {
   AdminPurokAnalytics,
   AdminResidentSummary,
-} from "../../../Types/Admin/AdminDashboardType";
+} from "./AdminDashboardType";
 import {
   SERIES_COLOR,
   UNSPECIFIED_COLOR,
   formatCount,
   formatPercent,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "./AdminAnalyticsDisplay";
 
 type PurokDistributionPanelProps = {
   summary: AdminResidentSummary;

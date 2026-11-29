@@ -36,7 +36,7 @@ import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import {
   formatRelativeTime,
   toUtcTimestamp,
-} from "../../../Utils/Admin/AdminDashboardLogic";
+} from "@/features/dashboard/admin/AdminDashboardLogic";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";

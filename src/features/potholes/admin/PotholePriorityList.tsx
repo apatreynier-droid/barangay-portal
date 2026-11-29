@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import PotholeStatusBadge from "./PotholeStatusBadge";
 import { fetchAdminPotholePriority } from "@/shared/api";
-import { toUtcTimestamp } from "@/Utils/Admin/AdminDashboardLogic";
+import { toUtcTimestamp } from "@/features/dashboard/admin/AdminDashboardLogic";
 import type {
   ApiPotholePriorityItem,
   PotholeReport,

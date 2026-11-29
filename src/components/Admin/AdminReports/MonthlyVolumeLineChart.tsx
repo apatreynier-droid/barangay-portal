@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import type { AdminReportsMonthlyPoint } from "../../../Types/Admin/AdminReportsType";
-import { fittingLabelStride } from "../../../Utils/Admin/AdminAnalyticsDisplay";
+import { fittingLabelStride } from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type MonthlyVolumeLineChartProps = {
   /** One point per period; `month` holds the period label. */

@@ -3,7 +3,7 @@ import {
   SERIES_COLOR,
   formatCount,
   formatDuration,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type ProcessingTimePanelProps = {
   stats: AdminProcessingTimeStats;

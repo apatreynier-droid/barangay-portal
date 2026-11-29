@@ -3,27 +3,27 @@ import "@/shared/styles/admin/AdminDashboard.css";
 import { useCallback, useEffect, useState } from "react";
 import type { ApiNotification, AuthUser } from "@/shared/api";
 import { fetchAdminDashboard } from "@/shared/api";
-import type { AdminDashboardData } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminDashboardData } from "./AdminDashboardType";
 import { getPortalProfileName } from "@/shared/layout/admin/AdminDisplay";
 import { isAdministrator } from "@/shared/lib/routePaths";
-import type { AdminStatusFilter } from "../../../Utils/Admin/AdminDashboardLogic";
+import type { AdminStatusFilter } from "./AdminDashboardLogic";
 import AdminSidebar from "@/shared/layout/admin/AdminSidebar";
 import AdminTopbar from "@/shared/layout/admin/AdminTopbar";
-import AdminStatusStrip from "../../../components/Admin/AdminDashboard/AdminStatusStrip";
-import AdminStatsGrid from "../../../components/Admin/AdminDashboard/AdminStatsGrid";
-import MonthlyRequestsChart from "../../../components/Admin/AdminDashboard/MonthlyRequestsChart";
-import DocumentTypeDonut from "../../../components/Admin/AdminDashboard/DocumentTypeDonut";
-import AdminRecentRequests from "../../../components/Admin/AdminDashboard/AdminRecentRequests";
-import AdminRecentRequestsModal from "../../../components/Admin/AdminDashboard/AdminRecentRequestsModal";
-import RecentRegistrations from "../../../components/Admin/AdminDashboard/RecentRegistrations";
-import AdminNotificationsCard from "../../../components/Admin/AdminDashboard/AdminNotificationsCard";
-import RequestStatusBreakdown from "../../../components/Admin/AdminDashboard/RequestStatusBreakdown";
-import PurokDistributionPanel from "../../../components/Admin/AdminDashboard/PurokDistributionPanel";
+import AdminStatusStrip from "./AdminStatusStrip";
+import AdminStatsGrid from "./AdminStatsGrid";
+import MonthlyRequestsChart from "./MonthlyRequestsChart";
+import DocumentTypeDonut from "./DocumentTypeDonut";
+import AdminRecentRequests from "./AdminRecentRequests";
+import AdminRecentRequestsModal from "./AdminRecentRequestsModal";
+import RecentRegistrations from "./RecentRegistrations";
+import AdminNotificationsCard from "./AdminNotificationsCard";
+import RequestStatusBreakdown from "./RequestStatusBreakdown";
+import PurokDistributionPanel from "./PurokDistributionPanel";
 import {
   formatChange,
   formatCount,
   formatManilaDateTime,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "./AdminAnalyticsDisplay";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 
 type AdminDashboardProps = {

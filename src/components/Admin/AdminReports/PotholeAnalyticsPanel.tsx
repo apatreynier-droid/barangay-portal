@@ -4,7 +4,7 @@ import {
   UNSPECIFIED_COLOR,
   formatCount,
   formatPercent,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 import TrendBarChart from "./TrendBarChart";
 
 type PotholeAnalyticsPanelProps = {

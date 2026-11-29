@@ -1,11 +1,11 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import type { AdminStatusCount } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminStatusCount } from "./AdminDashboardType";
 import {
   REQUEST_STATUS_COLORS,
   formatCount,
   formatPercent,
-} from "../../../Utils/Admin/AdminAnalyticsDisplay";
+} from "./AdminAnalyticsDisplay";
 
 type RequestStatusBreakdownProps = {
   /** Every status with its count and share (from the backend analytics). */

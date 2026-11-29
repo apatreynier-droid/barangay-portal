@@ -2,7 +2,7 @@ import type {
   AdminPeriodComparison,
   AdminReportsSummary,
 } from "../../../Types/Admin/AdminReportsType";
-import { formatChange } from "../../../Utils/Admin/AdminAnalyticsDisplay";
+import { formatChange } from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 type StatCard = {
   key: string;

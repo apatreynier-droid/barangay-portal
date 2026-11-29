@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import type { AdminRecentRequest } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminRecentRequest } from "./AdminDashboardType";
 import {
   ADMIN_STATUS_FILTER_OPTIONS,
   formatShortDate,
@@ -9,7 +9,7 @@ import {
   getAdminStatusLabel,
   matchesAdminStatusFilter,
   type AdminStatusFilter,
-} from "../../../Utils/Admin/AdminDashboardLogic";
+} from "./AdminDashboardLogic";
 import useModalBehavior from "@/shared/hooks/useModalBehavior";
 
 type AdminRecentRequestsModalProps = {

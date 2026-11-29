@@ -1,9 +1,9 @@
-import type { AdminRecentRegistration } from "../../../Types/Admin/AdminDashboardType";
+import type { AdminRecentRegistration } from "./AdminDashboardType";
 import {
   formatShortDate,
   getAvatarClass,
   getInitials,
-} from "../../../Utils/Admin/AdminDashboardLogic";
+} from "./AdminDashboardLogic";
 import {
   getRegistrationStatusMeta,
   PENDING_REGISTRATION_STATUS,

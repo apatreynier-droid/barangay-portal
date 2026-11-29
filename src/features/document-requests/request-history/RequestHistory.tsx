@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Sidebar from "@/shared/layout/resident/Sidebar";
 import type { Request } from "@/features/document-requests/DashboardType";
 import type { AuthUser } from "@/shared/api";
-import { getStatusClass } from "@/Utils/Resident/DashboardLogic";
+import { getStatusClass } from "@/features/dashboard/resident/DashboardLogic";
 import { formatDate } from "./requestHistoryLogic";
 import { RESIDENT_ROLE_LABEL } from "@/shared/layout/resident/ResidentDisplay";
 import {

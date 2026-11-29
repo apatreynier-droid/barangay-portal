@@ -1,5 +1,5 @@
 import type { AdminRegistration } from "./AdminRegistrationsType";
-import { toUtcTimestamp } from "@/Utils/Admin/AdminDashboardLogic";
+import { toUtcTimestamp } from "@/features/dashboard/admin/AdminDashboardLogic";
 
 export const PENDING_REGISTRATION_STATUS = "pending";
 

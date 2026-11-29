@@ -3,7 +3,7 @@
 import type { AdminActivityLog } from "@/Types/Admin/AdminLogsType";
 import type {
   AdminDashboardData,
-} from "@/Types/Admin/AdminDashboardType";
+} from "@/features/dashboard/admin/AdminDashboardType";
 import type {
   AdminReportsData,
   AdminReportsQuery,

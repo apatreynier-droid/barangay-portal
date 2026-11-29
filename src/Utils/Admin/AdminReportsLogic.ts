@@ -10,7 +10,7 @@ import {
   getManilaTodayIso,
   shiftIsoDate,
   shiftIsoMonthStart,
-} from "./AdminAnalyticsDisplay";
+} from "@/features/dashboard/admin/AdminAnalyticsDisplay";
 
 /* -------------------------------------------------------------------------- */
 /*  Date-range presets                                                        */
