@@ -15,8 +15,8 @@ type OfficialDocumentDialogProps = {
   onClose: () => void;
 };
 
-/** Lets the admin check and edit the details printed on an official
- *  document (pre-filled from the resident's profile and request). */
+/** Asks the admin for the details of an official document that the
+ *  resident's profile and request cannot supply. */
 const OfficialDocumentDialog = ({
   template,
   record,
@@ -80,7 +80,7 @@ const OfficialDocumentDialog = ({
             <p className="odoc-dialog-eyebrow">{record.request_number}</p>
             <h2 id="odoc-dialog-title">{template.documentTitle} details</h2>
             <p className="odoc-dialog-subtitle">
-              Check the details printed on the document. They are pre-filled
+              Enter the details below. The rest of the document is filled in
               from {record.resident_name}'s profile and request.
             </p>
           </div>

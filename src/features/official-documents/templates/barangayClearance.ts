@@ -264,22 +264,9 @@ export const barangayClearanceTemplate: OfficialDocumentTemplate = {
   documentTitle: "Barangay Clearance",
   matches: (documentName) =>
     documentName.trim().toLowerCase().includes("clearance"),
+  // Only what the admin has to supply; the other printed details come
+  // from getDefaults (the resident's profile and request).
   fields: [
-    { name: "clearanceNo", label: "Clearance no.", hint: "e.g. 2026-152" },
-    { name: "issuedDate", label: "Date issued", type: "date" },
-    { name: "lastName", label: "Family name" },
-    { name: "firstName", label: "First name" },
-    { name: "middleName", label: "Middle name" },
-    { name: "birthDate", label: "Birthdate", type: "date" },
-    { name: "placeOfBirth", label: "Place of birth", hint: "e.g. MONTEVISTA, DDO" },
-    { name: "civilStatus", label: "Civil status", hint: "e.g. MARRIED" },
-    { name: "gender", label: "Gender", type: "select", options: ["", "FEMALE", "MALE"] },
-    {
-      name: "address",
-      label: "Address",
-      hint: "e.g. PUROK-3 LAGAB, COMPOSTELA, DAVAO DE ORO",
-      wide: true,
-    },
     {
       name: "purpose",
       label: "Purpose",
@@ -293,11 +280,6 @@ export const barangayClearanceTemplate: OfficialDocumentTemplate = {
     { name: "transactionDate", label: "Transaction date", type: "date" },
     { name: "ctcNo", label: "CTC/Cedula no." },
     { name: "ctcPlaceIssued", label: "CTC place issued" },
-    {
-      name: "sbMember",
-      label: "SB Member (signatory)",
-      hint: `e.g. ${DEFAULT_SB_MEMBER}`,
-    },
   ],
   getDefaults: (record) => {
     const today = todayIsoDate();

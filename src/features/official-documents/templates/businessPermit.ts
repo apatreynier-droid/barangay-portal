@@ -185,13 +185,9 @@ export const businessPermitTemplate: OfficialDocumentTemplate = {
   documentTitle: "Business Permit",
   matches: (documentName) =>
     documentName.trim().toLowerCase().includes("business permit"),
+  // Only what the admin has to supply; the other printed details come
+  // from getDefaults (the resident's profile and request).
   fields: [
-    { name: "permitteeName", label: "Permittee name", hint: "e.g. JANET C. JUBAN" },
-    { name: "ageDescription", label: "Age", hint: "e.g. of legal age" },
-    { name: "civilStatus", label: "Civil status", hint: "e.g. married" },
-    { name: "nationality", label: "Nationality", hint: "e.g. Filipino" },
-    { name: "residentPurok", label: "Resident purok", hint: "e.g. P-4" },
-    { name: "issuedDate", label: "Date issued", type: "date" },
     {
       name: "businessName",
       label: "Business / permit",
@@ -203,12 +199,6 @@ export const businessPermitTemplate: OfficialDocumentTemplate = {
       name: "businessLocation",
       label: "Business location",
       hint: "e.g. P-4 Barangay Lagab, Compostela, Davao de Oro",
-      wide: true,
-    },
-    {
-      name: "sbMember",
-      label: "SB Member (signatory)",
-      hint: `e.g. ${DEFAULT_SB_MEMBER}`,
       wide: true,
     },
   ],

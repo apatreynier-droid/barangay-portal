@@ -1,9 +1,6 @@
 /**
  * Certificate of Indigency, following the paper certificate issued by the
  * Office of the Punong Barangay of Barangay Lagab.
- *
- * The second paragraph (relationship and clinic examination) is optional: it
- * is printed only when the admin fills in those details.
  */
 import type { jsPDF } from "jspdf";
 import {
@@ -23,7 +20,6 @@ import {
   type DocumentImages,
   type IndentedParagraph,
   type OfficialDocumentTemplate,
-  type TextRun,
 } from "./shared";
 
 const DEFAULT_SB_MEMBER = "HON. CHARLZENN B. EJAGO";
@@ -40,7 +36,7 @@ const boldPhrase = (value: string): string =>
   clean(value).replace(/[.\s]+$/, "").toUpperCase();
 
 /* First-line indents (mm) differ per paragraph on the paper certificate. */
-const INDENT = { resident: 19, relation: 30, request: 15, issued: 15.5 };
+const INDENT = { resident: 19, request: 15, issued: 15.5 };
 
 const buildParagraphs = (details: DocumentDetails): IndentedParagraph[] => {
   const name = clean(details.residentName) || BLANK_LINE;
@@ -61,35 +57,6 @@ const buildParagraphs = (details: DocumentDetails): IndentedParagraph[] => {
       ],
     },
   ];
-
-  // Optional: "...is the wife of GERARDO L. ALMILLA, was seen and examined at
-  // LEAL CLINIC ... herewith attached the Medical Certificate."
-  const relationship = clean(details.relationship).toLowerCase();
-  const relatedPerson = boldPhrase(details.relatedPersonName);
-  const clinic = boldPhrase(details.clinic);
-  const relation: TextRun[] = [];
-
-  if (relationship && relatedPerson) {
-    relation.push(
-      { text: `This is to certify further that the above-mentioned name is the ${relationship} of ` },
-      { text: clinic ? `${relatedPerson},` : relatedPerson, bold: true },
-    );
-    if (!clinic) relation.push({ text: "." });
-  } else if (clinic) {
-    relation.push({ text: "This is to certify further that the above-mentioned name" });
-  }
-
-  if (clinic) {
-    relation.push(
-      { text: " was seen and examined at " },
-      { text: clinic, bold: true },
-      { text: " herewith attached the Medical Certificate." },
-    );
-  }
-
-  if (relation.length) {
-    paragraphs.push({ indent: INDENT.relation, runs: relation });
-  }
 
   const assistance = boldPhrase(details.assistancePurpose);
   paragraphs.push(
@@ -213,38 +180,14 @@ export const certificateOfIndigencyTemplate: OfficialDocumentTemplate = {
   documentTitle: "Certificate of Indigency",
   matches: (documentName) =>
     documentName.trim().toLowerCase().includes("indigency"),
+  // Only what the admin has to supply; the other printed details come
+  // from getDefaults (the resident's profile and request).
   fields: [
-    { name: "residentName", label: "Resident name", hint: "e.g. MECHIE S. ALMILLA" },
-    { name: "ageDescription", label: "Age", hint: "e.g. of legal age" },
-    { name: "nationality", label: "Nationality", hint: "e.g. Filipino" },
-    { name: "residentPurok", label: "Purok", hint: "e.g. Purok-1" },
     {
       name: "assistancePurpose",
       label: "Purpose of the certificate",
       hint: "Printed in bold, e.g. DSWD ASSISTANCE",
       wide: true,
-    },
-    {
-      name: "relationship",
-      label: "Relationship (optional)",
-      hint: "e.g. wife, husband, son, daughter",
-    },
-    {
-      name: "relatedPersonName",
-      label: "Related person (optional)",
-      hint: "e.g. GERARDO L. ALMILLA",
-    },
-    {
-      name: "clinic",
-      label: "Seen and examined at (optional)",
-      hint: "e.g. LEAL CLINIC COMPOSTELA, DAVAO DE ORO. Adds the Medical Certificate line.",
-      wide: true,
-    },
-    { name: "issuedDate", label: "Date issued", type: "date" },
-    {
-      name: "sbMember",
-      label: "SB Member (signatory)",
-      hint: `e.g. ${DEFAULT_SB_MEMBER}`,
     },
   ],
   getDefaults: (record) => ({
@@ -253,9 +196,6 @@ export const certificateOfIndigencyTemplate: OfficialDocumentTemplate = {
     nationality: clean(record.nationality) || "Filipino",
     residentPurok: toCertificatePurok(record.purok),
     assistancePurpose: clean(record.purpose).toUpperCase(),
-    relationship: "",
-    relatedPersonName: "",
-    clinic: "",
     issuedDate: todayIsoDate(),
     sbMember: DEFAULT_SB_MEMBER,
   }),
@@ -265,9 +205,6 @@ export const certificateOfIndigencyTemplate: OfficialDocumentTemplate = {
     nationality: "Filipino",
     residentPurok: "Purok-____",
     assistancePurpose: BLANK_LINE,
-    relationship: "",
-    relatedPersonName: "",
-    clinic: "",
     issuedDate: "",
     sbMember: DEFAULT_SB_MEMBER,
   },

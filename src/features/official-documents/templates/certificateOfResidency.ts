@@ -190,23 +190,13 @@ export const certificateOfResidencyTemplate: OfficialDocumentTemplate = {
   documentTitle: "Certificate of Residency",
   matches: (documentName) =>
     documentName.trim().toLowerCase().includes("residency"),
+  // Only what the admin has to supply; the other printed details come
+  // from getDefaults (the resident's profile and request).
   fields: [
-    { name: "residentName", label: "Resident name", hint: "e.g. JAMES B. PEROCHO" },
-    { name: "ageDescription", label: "Age", hint: "e.g. of legal age" },
-    { name: "civilStatus", label: "Civil status", hint: "e.g. married" },
-    { name: "nationality", label: "Nationality", hint: "e.g. Filipino" },
-    { name: "residentPurok", label: "Purok", hint: "e.g. Purok-3" },
-    { name: "issuedDate", label: "Date issued", type: "date" },
     {
       name: "residencyPeriod",
       label: "Residing in the barangay",
       hint: "e.g. since birth, or for 10 years",
-      wide: true,
-    },
-    {
-      name: "sbMember",
-      label: "SB Member (signatory)",
-      hint: `e.g. ${DEFAULT_SB_MEMBER}`,
       wide: true,
     },
   ],

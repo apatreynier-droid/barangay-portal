@@ -268,19 +268,16 @@ export const travelPassTemplate: OfficialDocumentTemplate = {
   documentTitle: "Travel Pass",
   matches: (documentName) =>
     documentName.trim().toLowerCase().includes("travel pass"),
+  // Only what the admin has to supply; the other printed details come
+  // from getDefaults (the resident's profile and request).
   fields: [
     {
-      name: "applicantName",
-      label: "Applicant name",
-      hint: "e.g. MELANIE P. RODIO",
+      name: "destination",
+      label: "Destination",
+      hint: "e.g. PASIG CITY, MANILA PHILIPPINES",
+      wide: true,
+      required: true,
     },
-    {
-      name: "applicantRole",
-      label: "Applicant's role",
-      hint: "Shown after the name when travelling with a child",
-    },
-    { name: "ageDescription", label: "Applicant's age", hint: "e.g. of legal age" },
-    { name: "residentPurok", label: "Purok", hint: "e.g. P-5" },
     {
       name: "childName",
       label: "Child's name",
@@ -293,19 +290,6 @@ export const travelPassTemplate: OfficialDocumentTemplate = {
       label: "Child is a",
       type: "select",
       options: ["", "girl", "boy"],
-    },
-    {
-      name: "destination",
-      label: "Destination",
-      hint: "e.g. PASIG CITY, MANILA PHILIPPINES",
-      wide: true,
-      required: true,
-    },
-    { name: "issuedDate", label: "Date issued", type: "date" },
-    {
-      name: "sbMember",
-      label: "SB Member (signatory)",
-      hint: `e.g. ${DEFAULT_SB_MEMBER}`,
     },
   ],
   getDefaults: (record) => ({
