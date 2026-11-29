@@ -224,8 +224,8 @@ those, connect the computer and phone through the phone's hotspot instead.
 
 ## Dashboard and Reports analytics (Pandas)
 
-`app/analytics.py` is the analytics service behind `GET /api/admin/dashboard`
-and `GET /api/admin/reports`. The route handlers in `app/routers/admin_reports.py` only
+`app/features/reports/analytics.py` is the analytics service behind `GET /api/admin/dashboard`
+and `GET /api/admin/reports`. The route handlers in `app/features/reports/router.py` only
 validate input and call `build_dashboard_analytics()` /
 `build_reports_analytics()`. Every figure comes from the live MySQL records
 through the request's normal `get_db` connection.
@@ -267,7 +267,7 @@ Definitions used by the numbers:
   the AI detection counts. *Resolution rate* = resolved ÷ (resolved + unresolved).
   Rejected reports count as neither.
 
-To add a metric, write a function in `app/analytics.py` that takes DataFrames
+To add a metric, write a function in `app/features/reports/analytics.py` that takes DataFrames
 (or a query helper's result) and returns plain dicts. Add its field to the
 response model in `app/schemas.py`, then add a check to
 `tests/test_analytics.py`. That script verifies the analytics against plain
@@ -280,9 +280,9 @@ python tests\test_analytics.py
 
 ## Login rate limiting
 
-Login protection is implemented in-memory in `app/rate_limit.py` (no Redis or
+Login protection is implemented in-memory in `app/core/rate_limit.py` (no Redis or
 external service needed) and wired into the `POST /api/auth/login` endpoint in
-`app/routers/auth.py`. Two limiters are active:
+`app/features/auth/router.py`. Two limiters are active:
 
 1. **Consecutive failed attempts** (`LoginRateLimiter`, keyed by client IP +
    account email)
@@ -296,7 +296,7 @@ external service needed) and wired into the `POST /api/auth/login` endpoint in
 
 ### Changing the limits
 
-All values live in one place: the `Settings` dataclass in `app/config.py`,
+All values live in one place: the `Settings` dataclass in `app/core/config.py`,
 and each can be overridden with an environment variable in `backend/.env`
 (see `.env.example`) — no code changes required:
 
@@ -354,13 +354,13 @@ database with a fake SMTP server, so it never sends real mail.
 
 ## SMTP email delivery (Forgot Password)
 
-All outgoing mail goes through one reusable service, `app/email_service.py`
+All outgoing mail goes through one reusable service, `app/mail/service.py`
 (standard library `smtplib` - no extra dependency):
 
 - `send_email(...)` - connect, STARTTLS/implicit TLS, authenticate, send a
   plain-text and/or HTML message.
 - `send_password_reset_email(...)` - the Forgot Password message, rendered by
-  `app/email_templates.py`.
+  `app/mail/templates.py`.
 - `verify_connection()` - connect + authenticate only (used by the test script).
 
 ### Where the credentials live
@@ -382,7 +382,7 @@ credential is ever sent to the frontend.
 | `FRONTEND_URL`            | base URL used to build the reset link       | https://localhost:5173 |
 | `PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES` | reset link lifetime          | 15 |
 
-`SMTP_PASSWORD` and `SMTP_USERNAME` are read once by `app/config.py`; nothing
+`SMTP_PASSWORD` and `SMTP_USERNAME` are read once by `app/core/config.py`; nothing
 else in the code base needs to know them.
 
 ### Testing SMTP on its own
@@ -401,7 +401,7 @@ python scripts\\test_smtp.py --to someone@example.com
 
 All emails (registration received/approved/rejected, document request
 received/approved/processing/ready for pickup/completed/rejected, password
-reset) share one branded layout in `app/email_templates.py`: navy header with
+reset) share one branded layout in `app/mail/templates.py`: navy header with
 the Barangay seal, a white content card, color-coded status (green approved/
 completed, amber pending/processing, red rejected, blue received/info) and a
 Barangay Administration footer. It is built from tables with inline CSS for
@@ -419,15 +419,15 @@ python tests\\test_email_templates.py
 **Lucide icons in emails.** Gmail strips inline `<svg>` and blocks `data:`
 images, so Lucide icons (currently used by the "Request Completed" email:
 `CircleCheck`, `FileCheck`, `CalendarDays`, `Building2`) are stored as small
-PNGs in `app/email_assets/`, drawn from the original Lucide SVGs. They are
-attached to the message as inline `cid:` images (`app/email_assets.py`), so they
+PNGs in `app/mail/images/`, drawn from the original Lucide SVGs. They are
+attached to the message as inline `cid:` images (`app/mail/assets.py`), so they
 show in Gmail without loading anything from the internet. Emails without icons
 are sent exactly as before. To change or add icons (needs Microsoft Edge):
 `python scripts\\generate_email_icons.py`.
 
 The "request received" design exists but is not sent: emails are only
 triggered for the statuses in `NOTIFIABLE_STATUSES`
-(`app/request_notifications.py`).
+(`app/features/document_requests/notifications.py`).
 
 ## Password reset flow and token security
 
@@ -446,7 +446,7 @@ triggered for the statuses in `NOTIFIABLE_STATUSES`
 4. The resident signs in again with the new password.
 
 Token rules: generated with `secrets.token_urlsafe(48)`, hashed before storage
-(`app/security.py`), single use, rejected once expired, never logged and never
+(`app/core/security.py`), single use, rejected once expired, never logged and never
 returned by the API. The lifetime comes from
 `PASSWORD_RESET_TOKEN_EXPIRATION_MINUTES`.
 
@@ -487,16 +487,16 @@ existing `requests.user_id -> users.id` relationship.
   (subject: *"Your Barangay Document is Ready for Pickup"*), Completed, Rejected.
   `Pending` (the initial status) does not send one.
 * **Trigger point:** the backend, inside
-  `PATCH /api/admin/document-requests/{id}` (`app/routers/admin_requests.py`), *after* the status
+  `PATCH /api/admin/document-requests/{id}` (`app/features/document_requests/admin_router.py`), *after* the status
   change is committed. An SMTP failure therefore never rolls the status back -
   it is logged server-side and recorded in `request_status_emails`, and the
   resident is never shown SMTP credentials or technical error details.
 * **No duplicate emails:** every `(request_id, status)` pair is claimed in
   `request_status_emails` (UNIQUE key) before sending, so a repeated status
   update cannot send a second message.
-* **Implementation:** `app/request_notifications.py` (owner lookup, dedup,
-  delivery), `app/email_service.py` (`send_document_status_email` on top of the
-  existing SMTP service), `app/email_templates.py` (per-status content).
+* **Implementation:** `app/features/document_requests/notifications.py` (owner lookup, dedup,
+  delivery), `app/mail/service.py` (`send_document_status_email` on top of the
+  existing SMTP service), `app/mail/templates.py` (per-status content).
 * **Verify with multiple residents:**
   `\\.venv\Scripts\python.exe tests\test_request_status_email.py`
   creates several residents, moves their requests through every status, and
@@ -520,11 +520,11 @@ Every notable action in the portal is written once to the append-only
 * **Endpoint:** `GET /api/admin/activity-logs` (administrator only) returns the
   newest entries first and accepts optional `search` and `action_type` filters.
   The page also filters client-side, so typing in the toolbar is instant.
-* **Implementation:** `app/activity_logs.py` (`record_activity_log` resolves the
+* **Implementation:** `app/features/activity_logs/service.py` (`record_activity_log` resolves the
   actor from `user_id` and is deliberately best-effort - a logging failure is
   logged and swallowed so it can never break the action that produced it),
-  `app/routers/` (the call sites; the endpoint is in `activity_logs.py`), `app/schemas.py`
-  (`AdminActivityLogResponse`), `src/Pages/AdminLogs/` (page, toolbar, table).
+  `app/features/` (the call sites; the endpoint is in `activity_logs.py`), `app/schemas.py`
+  (`AdminActivityLogResponse`), `src/features/activity-logs/` (page, toolbar, table).
 * **Verify:** start the API (`python run_https.py`) and run
   `.\.venv\Scripts\python.exe tests\test_activity_logs_api.py`. It signs in,
   checks the response shape, ordering, both server-side filters and the 401/403

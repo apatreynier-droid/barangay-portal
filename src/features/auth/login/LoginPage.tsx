@@ -219,7 +219,7 @@ const LoginPage = ({
   onForgotPassword,
 }: LoginPageProps) => {
   // "Remember me" restores the last email; the browser's password manager
-  // fills the password (see Utils/Auth/RememberMe.ts).
+  // fills the password (see features/auth/login/RememberMe.ts).
   const [rememberedEmail] = useState(readRememberedEmail);
   const [formData, setFormData] = useState<FormData>({
     email: rememberedEmail,

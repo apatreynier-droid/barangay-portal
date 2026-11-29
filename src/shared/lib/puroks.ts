@@ -1,6 +1,6 @@
 /**
  * Single source of truth for the seven standardized Purok names (frontend).
- * Mirrors STANDARDIZED_PUROKS in backend/app/puroks.py.
+ * Mirrors STANDARDIZED_PUROKS in backend/app/core/puroks.py.
  *
  * Legacy labels ("Purok - 3 Lagab", "Purok - 3 Lagab Curvada") are
  * intentionally excluded; they were merged into "Purok - 3" by migration 009.

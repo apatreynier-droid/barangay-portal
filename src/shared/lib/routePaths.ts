@@ -28,14 +28,14 @@ export const ADMIN_USER_MANAGEMENT_PATH = "/AdminUserManagement";
 
 /**
  * Roles that may sign in to the Admin Portal (Staff and Administrators).
- * Matches ADMIN_PORTAL_ROLES in the backend (app/dependencies.py).
+ * Matches ADMIN_PORTAL_ROLES in the backend (app/core/dependencies.py).
  */
 const ADMIN_PORTAL_ROLES = ["staff", "admin", "super_admin"];
 
 /**
  * Roles with full administrator privileges (User Management, Reports, Activity
  * Logs, resident editing). Matches ADMINISTRATOR_ROLES in the backend
- * (app/dependencies.py); a `staff` account is never part of this list.
+ * (app/core/dependencies.py); a `staff` account is never part of this list.
  */
 const ADMINISTRATOR_ROLES = ["admin", "super_admin"];
 

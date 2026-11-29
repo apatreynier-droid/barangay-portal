@@ -24,8 +24,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.config import settings  # noqa: E402
-from app.email_service import (  # noqa: E402
+from app.core.config import settings  # noqa: E402
+from app.mail.service import (  # noqa: E402
     EmailDeliveryError,
     is_email_configured,
     mask_email,

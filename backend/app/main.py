@@ -9,23 +9,21 @@ from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 
-from .config import settings
-from .database import create_connection
+from .core.config import settings
+from .core.database import create_connection
+from .features.activity_logs import router as activity_logs
+from .features.auth import router as auth
+from .features.document_requests import admin_router as admin_requests
+from .features.document_requests import resident_router as resident_requests
+from .features.live_updates import router as events
+from .features.notifications import router as notifications
+from .features.potholes import router as pothole_router
+from .features.registrations import router as registrations
+from .features.registrations.emails import start_registration_email_worker
+from .features.reports import router as admin_reports
+from .features.residents import router as residents
+from .features.staff import router as staff
 from .ml.detector import detector as pothole_detector
-from .potholes import router as pothole_router
-from .registration_emails import start_registration_email_worker
-from .routers import (
-    activity_logs,
-    admin_reports,
-    admin_requests,
-    auth,
-    events,
-    notifications,
-    registrations,
-    resident_requests,
-    residents,
-    staff,
-)
 
 
 @asynccontextmanager
@@ -55,7 +53,7 @@ app.add_middleware(
 )
 
 
-# Resident pothole reports and their administration (see app/potholes/).
+# Resident pothole reports and their administration (see app/features/potholes/).
 app.include_router(pothole_router)
 
 

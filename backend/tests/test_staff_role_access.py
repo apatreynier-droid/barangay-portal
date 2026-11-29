@@ -109,7 +109,7 @@ def summarize() -> None:
 
 def table_watermark(table: str) -> int:
     """Highest id in ``table`` before the run, so this run's rows can be removed."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -124,7 +124,7 @@ def table_watermark(table: str) -> int:
 
 def resident_profile_id(email: str) -> int | None:
     """Resident profile id (the id used by /api/admin/residents/{id})."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -147,7 +147,7 @@ def resident_profile_id(email: str) -> int | None:
 
 def remove_probe_accounts() -> None:
     """Delete the probe accounts; rows tied to them cascade (requests, sessions)."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -164,7 +164,7 @@ def remove_probe_accounts() -> None:
 
 def remove_run_rows(log_watermark: int, notification_watermark: int) -> None:
     """Remove the audit/notification rows this run added for real accounts."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:

@@ -10,8 +10,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.database import create_connection  # noqa: E402
-from app.security import hash_password  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
+from app.core.security import hash_password  # noqa: E402
 
 # Default administrator account used to access the Admin Dashboard.
 # Override both with ADMIN_EMAIL / ADMIN_PASSWORD when creating the account on a

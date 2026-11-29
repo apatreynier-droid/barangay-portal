@@ -104,7 +104,7 @@ def summarize() -> None:
 
 def notification_watermark() -> int:
     """Highest notification id before the run, so this script's rows can go."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -119,7 +119,7 @@ def notification_watermark() -> int:
 
 def remove_test_notifications(watermark: int) -> None:
     """Delete only the notification rows this script's run created."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -135,7 +135,7 @@ def remove_test_notifications(watermark: int) -> None:
 
 def remove_probe_resident() -> None:
     """Delete the throwaway resident (cascades its requests/notifications)."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:
@@ -149,7 +149,7 @@ def remove_probe_resident() -> None:
 
 def probe_profile_id() -> int:
     """Return the probe resident's ``resident_profiles.id``."""
-    from app.database import create_connection
+    from app.core.database import create_connection
 
     connection = create_connection()
     try:

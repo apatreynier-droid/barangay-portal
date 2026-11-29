@@ -1,4 +1,4 @@
-/** Pothole reports (backend/app/potholes/). */
+/** Pothole reports (backend/app/features/potholes/). */
 
 import type {
   ApiAdminPotholeReport,

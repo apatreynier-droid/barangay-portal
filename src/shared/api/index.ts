@@ -1,7 +1,7 @@
 /**
  * Calls to the FastAPI backend, one file per feature.
  *
- * Import from "Utils/Shared/api"; this file lists what is public.
+ * Import from "@/shared/api"; this file lists what is public.
  */
 
 export type {

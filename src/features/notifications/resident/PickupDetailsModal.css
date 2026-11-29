@@ -1,7 +1,7 @@
 /*
  * "Document Pickup Details" modal (Resident Notifications).
  * Builds on the shared request-details modal shell (RequestDetailsModal.css)
- * and the resident design tokens (Styles/Shared/theme.css), so it follows
+ * and the resident design tokens (shared/styles/theme.css), so it follows
  * the light and dark themes automatically.
  */
 

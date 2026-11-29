@@ -1,6 +1,6 @@
 /**
  * Lets pages refresh themselves when App hears of a change on the server
- * (see Utils/Shared/api/events.ts).
+ * (see shared/api/events.ts).
  */
 import { useEffect, useRef, useState } from "react";
 

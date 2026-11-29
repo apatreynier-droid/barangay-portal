@@ -1,5 +1,5 @@
 /**
- * Formatting helpers for the backend analytics (backend/app/analytics.py).
+ * Formatting helpers for the backend analytics (backend/app/features/reports/analytics.py).
  * All numbers come from the API; nothing is recalculated in the browser.
  */
 

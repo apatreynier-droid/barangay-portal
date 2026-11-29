@@ -45,8 +45,8 @@ for path in (BACKEND_DIR, SCRIPTS_DIR):
 import uvicorn  # noqa: E402
 
 import test_request_attachments as base  # noqa: E402  (shared HTTP/DB helpers)
-from app import email_service  # noqa: E402
-from app.email_templates import (  # noqa: E402
+from app.mail import service as email_service  # noqa: E402
+from app.mail.templates import (  # noqa: E402
     SCHEDULE_SET,
     SCHEDULE_UPDATED,
     format_pickup_schedule,
@@ -435,7 +435,7 @@ def check_resident_pickup_details(
         detail["pickup_date"] == "2026-11-12" and detail["pickup_time"] == "09:30:00",
         "the actual saved pickup date and time",
     )
-    from app.email_templates import PICKUP_INSTRUCTIONS, PICKUP_LOCATION
+    from app.mail.templates import PICKUP_INSTRUCTIONS, PICKUP_LOCATION
 
     check(
         detail["pickup_location"] == PICKUP_LOCATION

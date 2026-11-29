@@ -1,6 +1,6 @@
 /**
  * Dashboard counters computed by the backend analytics service
- * (backend/app/analytics.py). `pending`/`approved`/`processing`/
+ * (backend/app/features/reports/analytics.py). `pending`/`approved`/`processing`/
  * `ready_for_pickup` are requests currently in that exact status;
  * `completed`/`rejected` are this month's (Manila time) and the
  * `*_all_time` fields are the all-time totals.

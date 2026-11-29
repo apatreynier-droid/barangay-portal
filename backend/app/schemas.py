@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, BeforeValidator, Field, field_validator
 
-from .puroks import validate_purok
+from .core.puroks import validate_purok
 
 #: Basic deliverability check; registration emails are sent to this address.
 _EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
@@ -228,7 +228,7 @@ class DashboardSummaryResponse(BaseModel):
 
 
 class AdminStatusStats(BaseModel):
-    """Dashboard counters (computed in app/analytics.py).
+    """Dashboard counters (computed in app/features/reports/analytics.py).
 
     ``pending``/``approved``/``processing``/``ready_for_pickup`` are the
     current number of requests in that exact status. ``completed`` and
@@ -812,7 +812,7 @@ class AdminReportsResponse(BaseModel):
 
 
 # --------------------------------------------------------------------------- #
-#  Pothole reports (see app/potholes/, migration 012)                       #
+#  Pothole reports (see app/features/potholes/, migration 012)                       #
 # --------------------------------------------------------------------------- #
 
 PotholeStatus = Literal[

@@ -10,7 +10,7 @@ ALTER, so it is safe to run multiple times:
 
 from __future__ import annotations
 
-from app.database import create_connection
+from app.core.database import create_connection
 
 # (column_name, column_definition, after_column)
 NEW_COLUMNS: list[tuple[str, str, str]] = [

@@ -52,11 +52,11 @@ if str(BACKEND_DIR) not in sys.path:
 
 import uvicorn  # noqa: E402
 
-from app import email_service  # noqa: E402
-from app.database import create_connection  # noqa: E402
+from app.mail import service as email_service  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
 from app.main import app  # noqa: E402
-from app.registration_emails import process_due_registration_emails  # noqa: E402
-from app.security import (  # noqa: E402
+from app.features.registrations.emails import process_due_registration_emails  # noqa: E402
+from app.core.security import (  # noqa: E402
     create_access_token,
     hash_access_token,
     hash_password,

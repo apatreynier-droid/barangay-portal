@@ -46,9 +46,9 @@ warnings.simplefilter("error", DeprecationWarning)
 
 import pandas as pd  # noqa: E402
 
-from app import analytics  # noqa: E402
-from app.database import create_connection  # noqa: E402
-from app.security import create_access_token, hash_access_token  # noqa: E402
+from app.features.reports import analytics  # noqa: E402
+from app.core.database import create_connection  # noqa: E402
+from app.core.security import create_access_token, hash_access_token  # noqa: E402
 
 PORT = 8013
 BASE_URL = f"http://127.0.0.1:{PORT}"

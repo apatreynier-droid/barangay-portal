@@ -8,7 +8,7 @@ export type NotificationStatus = {
   tone: NotificationStatusTone;
 };
 
-/** Keyed by notification title (see backend/app/routers/). */
+/** Keyed by notification title (see backend/app/features/). */
 const STATUS_BY_TITLE: Record<string, NotificationStatus> = {
   "Request Approved": { label: "Approved", tone: "success" },
   "Request Processing": { label: "Processing", tone: "info" },

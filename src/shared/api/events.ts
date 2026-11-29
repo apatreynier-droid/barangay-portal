@@ -1,4 +1,4 @@
-/** Live updates from GET /api/events (backend/app/routers/events.py). */
+/** Live updates from GET /api/events (backend/app/features/live_updates/router.py). */
 
 import { authedFetch } from "./client";
 

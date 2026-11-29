@@ -40,10 +40,10 @@ for path in (BACKEND_DIR, BACKEND_DIR / "tests"):
 import test_pothole_reports as reports  # noqa: E402  (shared probe helpers)
 from PIL import Image, ImageFilter  # noqa: E402
 
-from app.config import settings  # noqa: E402
+from app.core.config import settings  # noqa: E402
 from app.ml import detector as detector_module  # noqa: E402
 from app.ml.detector import DetectionFailed, decode_photo  # noqa: E402
-from app.potholes import pothole_photos_dir, run_detection  # noqa: E402
+from app.features.potholes import pothole_photos_dir, run_detection  # noqa: E402
 
 base = reports.base
 check = base.check

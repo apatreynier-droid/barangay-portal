@@ -172,7 +172,7 @@
   cursor: pointer;
 }
 
-/* The global `button:hover` lift in Styles/Shared/global.css would move the
+/* The global `button:hover` lift in shared/styles/global.css would move the
    eye and add a shadow; keep this button completely still on hover. */
 .staff-password-wrap .staff-password-toggle,
 .staff-password-wrap .staff-password-toggle:hover:not(:disabled) {
