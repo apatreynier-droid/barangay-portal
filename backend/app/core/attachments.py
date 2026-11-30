@@ -15,6 +15,8 @@ Security:
 * The size is enforced while reading (``settings.request_attachment_max_bytes``).
 * Stored files get a random ``<uuid4 hex>.<ext>`` name. The resident's
   original filename is kept only as sanitized display metadata.
+* Location, date/time and camera details are removed from every image before it
+  is stored (see :mod:`app.core.image_metadata`).
 * Responses are sent with ``nosniff`` and a sandboxing CSP, and are never
   cached by shared caches.
 """
@@ -26,7 +28,7 @@ import os
 import re
 import unicodedata
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, get_args
 from urllib.parse import quote
@@ -37,6 +39,7 @@ from fastapi.responses import FileResponse, Response
 from mysql.connector import MySQLConnection
 
 from .config import settings
+from .image_metadata import UnreadableImage, strip_metadata
 from app.schemas import RequestAttachmentResponse
 
 logger = logging.getLogger(__name__)
@@ -61,10 +64,14 @@ MAX_ORIGINAL_FILENAME_LENGTH = 255
 
 @dataclass(frozen=True)
 class ValidatedImage:
+    #: The image without hidden details: what gets stored.
     data: bytes
     content_type: str
     extension: str
     original_filename: str
+    #: The bytes as uploaded, for reading the photo's GPS while handling the
+    #: request. Never store these.
+    uploaded_data: bytes = field(default=b"", repr=False)
 
     @property
     def size(self) -> int:
@@ -141,11 +148,21 @@ def read_validated_image(
         )
 
     content_type, extension = detected
+    try:
+        cleaned = strip_metadata(data)
+    except UnreadableImage as error:
+        # Never fall back to storing the file with its hidden details.
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="This image could not be read. Please choose another photo.",
+        ) from error
+
     return ValidatedImage(
-        data=data,
+        data=cleaned,
         content_type=content_type,
         extension=extension,
         original_filename=sanitize_original_filename(upload.filename, extension),
+        uploaded_data=data,
     )
 
 
@@ -163,10 +180,10 @@ def request_attachments_dir() -> Path:
 def store_image_file(
     image: ValidatedImage, subdir: str = REQUEST_ATTACHMENTS_SUBDIR
 ) -> str:
-    """Write the original bytes under a fresh random name and return that name.
+    """Write ``image.data`` under a fresh random name and return that name.
 
-    The bytes are written exactly as uploaded: no resizing, re-encoding or
-    metadata stripping.
+    No resizing or re-encoding. Uploads arrive here already without their hidden
+    details (see :func:`read_validated_image`).
     """
     stored_filename = f"{uuid.uuid4().hex}{image.extension}"
 
@@ -192,7 +209,7 @@ def _cloudinary_public_id(subdir: str, stored_filename: str) -> str:
 def _cloudinary_upload(
     image: ValidatedImage, subdir: str, stored_filename: str
 ) -> None:
-    """Store the original bytes as a *private* Cloudinary asset.
+    """Store the image bytes as a *private* Cloudinary asset.
 
     Private assets have no public URL; they can only be fetched with a signed
     request made by this server, so access still goes through the API's

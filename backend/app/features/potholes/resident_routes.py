@@ -188,7 +188,8 @@ def create_pothole_report(
     # and is ignored if it places the photo away from the barangay (for example
     # an old picture, or one received from someone else).
     if lat is None:
-        photo_gps = read_photo_gps(image.data)
+        # Read from the upload: the stored copy no longer has the GPS data.
+        photo_gps = read_photo_gps(image.uploaded_data)
         if photo_gps is not None and is_near_barangay(photo_gps.latitude, photo_gps.longitude):
             lat, lng, source = photo_gps.latitude, photo_gps.longitude, "photo"
             captured_at = photo_gps.captured_at

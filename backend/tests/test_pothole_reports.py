@@ -63,7 +63,7 @@ FRESH_PROCESS_PORT = 8012
 
 
 def _real_jpeg_with_metadata() -> bytes:
-    """A decodable JPEG with metadata: the stored copy must stay byte-identical."""
+    """A decodable JPEG with metadata, which the stored copy must not contain."""
     exif = Image.Exif()
     exif[0x010F] = "probe-camera"
     output = io.BytesIO()
@@ -71,7 +71,6 @@ def _real_jpeg_with_metadata() -> bytes:
     return output.getvalue()
 
 
-# The stored copy must be byte-for-byte identical (no re-encoding or stripping).
 JPEG_WITH_EXIF = _real_jpeg_with_metadata()
 
 
@@ -333,10 +332,10 @@ def run_checks() -> None:
         "SELECT photo_stored_filename FROM pothole_reports WHERE id = %s",
         (manual_report["id"],),
     )[0]
+    stored_jpeg = (pothole_photos_dir() / manual_row["photo_stored_filename"]).read_bytes()
     check(
-        (pothole_photos_dir() / manual_row["photo_stored_filename"]).read_bytes()
-        == JPEG_WITH_EXIF,
-        "JPEG with metadata is stored unchanged (the original is never re-encoded)",
+        b"probe-camera" in JPEG_WITH_EXIF and b"probe-camera" not in stored_jpeg,
+        "JPEG metadata is removed before the photo is stored",
     )
 
     # ----------------------------------------------------------- validation
