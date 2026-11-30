@@ -18,12 +18,9 @@ import AdminRecentRequestsModal from "./AdminRecentRequestsModal";
 import RecentRegistrations from "./RecentRegistrations";
 import AdminNotificationsCard from "./AdminNotificationsCard";
 import RequestStatusBreakdown from "./RequestStatusBreakdown";
+import YearlyRequests from "./YearlyRequests";
 import PurokDistributionPanel from "./PurokDistributionPanel";
-import {
-  formatChange,
-  formatCount,
-  formatManilaDateTime,
-} from "./AdminAnalyticsDisplay";
+import { formatManilaDateTime } from "./AdminAnalyticsDisplay";
 import useResponsiveSidebar from "@/shared/hooks/useResponsiveSidebar";
 
 type AdminDashboardProps = {
@@ -204,25 +201,7 @@ const AdminDashboard = ({
                   scope="All document requests, by current status"
                 >
                   {data.yearly.length > 0 && (
-                    <div className="analytics-yearly">
-                      <h4 className="analytics-subtitle">Yearly Requests</h4>
-                      <ul>
-                        {data.yearly.map((point, index) => (
-                          <li key={point.year}>
-                            <span>{point.year}</span>
-                            <strong>{formatCount(point.requests)}</strong>
-                            <span className="analytics-yearly-change">
-                              {index === 0
-                                ? "First year"
-                                : `${formatChange(
-                                    point.requests - data.yearly[index - 1].requests,
-                                    point.change_percentage,
-                                  )} vs ${data.yearly[index - 1].year}`}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    <YearlyRequests points={data.yearly} />
                   )}
                 </RequestStatusBreakdown>
                 <PurokDistributionPanel

@@ -1540,36 +1540,145 @@
   text-align: right;
 }
 
+/* Yearly cards take the room left beside the taller neighbouring panel. */
+.analytics-status-panel:has(.analytics-yearly) {
+  display: flex;
+  flex-direction: column;
+}
+
 .analytics-yearly {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid light-dark(#e2e8f0, #2a3651);
 }
 
 .analytics-yearly ul {
-  display: grid;
-  gap: 6px;
-  margin: 8px 0 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.analytics-yearly li {
+.analytics-year-card {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-size: 13px;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid light-dark(#e2e8f0, #2a3651);
+  border-radius: 14px;
+  background: light-dark(#f8fafc, #18243a);
+}
+
+.analytics-year-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analytics-year-label {
   color: light-dark(#334155, #ced8e8);
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.analytics-yearly li strong {
+.analytics-year-change {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: light-dark(#e2e8f0, #26334f);
+  color: light-dark(#475569, #b7c4da);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.analytics-year-change.is-up {
+  background: light-dark(#dbeafe, #1b3361);
+  color: light-dark(#1d4ed8, #a9c6ff);
+}
+
+.analytics-year-total {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 0;
+  color: light-dark(#64748b, #98a7c0);
+  font-size: 13px;
+}
+
+.analytics-year-total strong {
   color: light-dark(#0f172a, #e9eef7);
+  font-size: 48px;
+  line-height: 1.1;
 }
 
-.analytics-yearly-change {
-  margin-left: auto;
+.analytics-year-bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: light-dark(#e2e8f0, #26334f);
+}
+
+.analytics-year-bar span {
+  flex-basis: 0;
+  min-width: 4px;
+}
+
+.analytics-year-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.analytics-year-outcomes div {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: light-dark(#ffffff, #121b2f);
+}
+
+.analytics-year-outcomes dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: light-dark(#64748b, #98a7c0);
   font-size: 12px;
+  font-weight: 600;
+}
+
+.analytics-year-outcomes dd {
+  margin: 4px 0 0;
+  color: light-dark(#0f172a, #e9eef7);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .analytics-year-card {
+    padding: 14px;
+  }
+
+  .analytics-year-outcomes div {
+    padding: 8px 6px;
+  }
+
+  .analytics-year-outcomes dt {
+    gap: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
 }
 
 /* Resident counters (accounts by status). */
