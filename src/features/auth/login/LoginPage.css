@@ -290,6 +290,24 @@ body {
   color: #93a0c8;
 }
 
+.brand-policy-links {
+  display: none; /* shown in the mobile layout only */
+}
+
+.login-policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-top: -8px;
+  font-size: 13px;
+}
+
+.login-policy-links a {
+  color: #64748b;
+  text-decoration: underline;
+}
+
 /* ============ Right form panel ============ */
 
 .login-panel {
@@ -781,6 +799,20 @@ body {
     margin: 0 auto;
     font-size: 12.5px;
     text-align: center;
+  }
+
+  .brand-policy-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+
+  .brand-policy-links a {
+    color: #c3cbe8;
+    text-decoration: underline;
   }
 
   .login-panel {

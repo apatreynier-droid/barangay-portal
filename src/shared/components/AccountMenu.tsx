@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { ChevronRight, UserRound } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ChevronRight, FileText, UserRound } from "lucide-react";
+import { LEGAL_LINKS } from "@/features/legal/legalLinks";
 import "./AccountMenu.css";
 
 type AccountMenuProps = {
@@ -42,6 +44,18 @@ const AccountMenu = ({
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Arrow keys move between the menu items (Tab closes the menu).
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        const items = Array.from(
+          menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ??
+            [],
+        );
+        const current = items.indexOf(document.activeElement as HTMLElement);
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        event.preventDefault();
+        items[(current + step + items.length) % items.length]?.focus();
+        return;
+      }
       if (event.key === "Escape" || event.key === "Tab") {
         onClose();
         if (event.key === "Escape") {
@@ -93,6 +107,20 @@ const AccountMenu = ({
           <span>My Profile</span>
           <ChevronRight size={15} strokeWidth={2} aria-hidden="true" />
         </button>
+
+        {LEGAL_LINKS.map((link) => (
+          <Link
+            key={link.path}
+            to={link.path}
+            role="menuitem"
+            className="account-menu-item"
+            onClick={onClose}
+          >
+            <FileText size={17} strokeWidth={2} aria-hidden="true" />
+            <span>{link.label}</span>
+            <ChevronRight size={15} strokeWidth={2} aria-hidden="true" />
+          </Link>
+        ))}
       </div>
     </div>,
     document.body,

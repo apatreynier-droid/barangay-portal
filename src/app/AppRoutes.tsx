@@ -1,5 +1,11 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import LoginPage from "@/features/auth/login/LoginPage";
 import CreateAccount from "@/features/auth/create-account/CreateAccount";
 import Dashboard from "@/features/dashboard/resident/Dashboard";
@@ -21,6 +27,9 @@ import PotholeDetection from "@/features/potholes/resident/PotholeDetection";
 import ResidentProfilePage from "@/features/profile/ResidentProfilePage";
 import ForgotPasswordPage from "@/features/auth/forgot-password/ForgotPasswordPage";
 import ResetPasswordPage from "@/features/auth/reset-password/ResetPasswordPage";
+import CookiePolicyPage from "@/features/legal/CookiePolicyPage";
+import PrivacyPolicyPage from "@/features/legal/PrivacyPolicyPage";
+import TermsPage from "@/features/legal/TermsPage";
 import {
   clearSession,
   fetchNotifications,
@@ -44,6 +53,7 @@ import {
   ADMIN_ACTIVITY_LOGS_PATH,
   ADMIN_POTHOLE_MANAGEMENT_PATH,
   ADMIN_USER_MANAGEMENT_PATH,
+  COOKIE_POLICY_PATH,
   CREATE_ACCOUNT_PATH,
   FORGOT_PASSWORD_PATH,
   getHomePath,
@@ -58,6 +68,8 @@ import {
   RESIDENT_REQUEST_HISTORY_PATH,
   RESET_PASSWORD_PATH,
   POTHOLE_DETECTION_PATH,
+  PRIVACY_POLICY_PATH,
+  TERMS_PATH,
 } from "@/shared/lib/routePaths";
 import { announceLiveUpdate } from "@/shared/lib/liveUpdates";
 import {
@@ -83,6 +95,7 @@ const NOTIFICATION_REFRESH_MS = 30000;
 
 function AppRoutes() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [user, setUser] = useState<AuthUser | null>(getSessionUser);
   const [requests, setRequests] = useState<Request[]>([]);
   const [notifications, setNotifications] = useState<ApiNotification[]>([]);
@@ -186,6 +199,17 @@ function AppRoutes() {
     navigate(LOGIN_PATH, { replace: true });
   };
 
+  /** Back button of the legal pages. */
+  const goBack = () => {
+    // Opened directly (new tab or typed address): there is no earlier portal
+    // page to return to.
+    if (location.key === "default") {
+      navigate("/");
+    } else {
+      navigate(-1);
+    }
+  };
+
   const unreadCount = user
     ? notifications.filter((notification) => !notification.is_read).length
     : 0;
@@ -243,6 +267,17 @@ function AppRoutes() {
             onRequestNewLink={() => navigate(FORGOT_PASSWORD_PATH)}
           />
         }
+      />
+
+      {/* No guard: visitors and signed-in users can both read these. */}
+      <Route path={TERMS_PATH} element={<TermsPage onBack={goBack} />} />
+      <Route
+        path={PRIVACY_POLICY_PATH}
+        element={<PrivacyPolicyPage onBack={goBack} />}
+      />
+      <Route
+        path={COOKIE_POLICY_PATH}
+        element={<CookiePolicyPage onBack={goBack} />}
       />
 
       <Route

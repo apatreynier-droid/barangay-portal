@@ -35,6 +35,7 @@ import {
   getCreateAccountErrorField,
 } from "./CreateAccountLogic";
 import { purokOptions } from "@/shared/lib/puroks";
+import { LEGAL_LINKS } from "@/features/legal/legalLinks";
 
 import DatePickerInput from "@/shared/components/DatePickerInput";
 import "@/shared/components/DatePickerInput.css";
@@ -895,6 +896,22 @@ const CreateAccountForm = ({
                     Conditions and Privacy Policy.
                   </span>
                 </label>
+
+                {/* New tab, so the details already typed are not lost. Kept
+                    outside the label so a click never ticks the box. */}
+                <p className="terms-policy-links">
+                  Read:
+                  {LEGAL_LINKS.map((link) => (
+                    <a
+                      key={link.path}
+                      href={link.path}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
 
                 {errors.agreeToTerms && (
                   <span className="field-error">{errors.agreeToTerms}</span>

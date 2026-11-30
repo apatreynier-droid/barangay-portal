@@ -5,6 +5,10 @@ export const CREATE_ACCOUNT_PATH = "/create-account";
 export const FORGOT_PASSWORD_PATH = "/forgot-password";
 /** Target of the link inside the password-reset email. */
 export const RESET_PASSWORD_PATH = "/reset-password";
+/** Legal pages: public, readable whether or not someone is signed in. */
+export const TERMS_PATH = "/terms";
+export const PRIVACY_POLICY_PATH = "/privacy-policy";
+export const COOKIE_POLICY_PATH = "/cookie-policy";
 
 export const RESIDENT_HOME_PATH = "/resident/dashboard";
 /** Old dashboard URL kept as a redirect target for bookmarks/links. */

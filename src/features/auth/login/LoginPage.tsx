@@ -4,6 +4,8 @@ import type {
   FormEvent,
   MouseEvent as ReactMouseEvent,
 } from "react";
+import { Link } from "react-router-dom";
+import { LEGAL_LINKS } from "@/features/legal/legalLinks";
 import type { FormData, FormErrors } from "./LoginType";
 import { validateForm, authenticateUser } from "./LoginLogic";
 import {
@@ -486,6 +488,16 @@ const LoginPage = ({
             Authorized personnel only. All access is logged and monitored in
             accordance with the Data Privacy Act of 2012 (R.A. 10173).
           </p>
+
+          {/* Mobile layout only: there the footer link below is inside the
+              sign-in modal. */}
+          <nav className="brand-policy-links" aria-label="Policies">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.path} to={link.path}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </aside>
 
@@ -654,6 +666,14 @@ const LoginPage = ({
             <span className="footer-text">© 2026 Barangay System</span>
             <span className="footer-line" aria-hidden="true"></span>
           </footer>
+
+          <nav className="login-policy-links" aria-label="Policies">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.path} to={link.path}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </main>
     </div>
