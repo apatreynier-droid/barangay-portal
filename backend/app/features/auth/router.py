@@ -43,6 +43,7 @@ from app.features.notifications.service import (
 )
 from app.core.rate_limit import (
     get_client_ip,
+    login_account_limiter,
     login_attempt_limiter,
     login_ip_limiter,
     password_reset_email_limiter,
@@ -373,7 +374,8 @@ def login(
 ) -> AuthResponse:
     client_ip = get_client_ip(request)
     # Track consecutive failures per client IP + account pair.
-    attempt_key = f"{client_ip}|{normalize_email(payload.email)}"
+    account_key = normalize_email(payload.email)
+    attempt_key = f"{client_ip}|{account_key}"
 
     # IP-based flood protection for login requests.
     retry_after = login_ip_limiter.hit(client_ip)
@@ -384,7 +386,10 @@ def login(
         )
 
     # Temporary block after too many consecutive failed attempts.
-    retry_after = login_attempt_limiter.remaining_block(attempt_key)
+    retry_after = max(
+        login_attempt_limiter.remaining_block(attempt_key),
+        login_account_limiter.remaining_block(account_key),
+    )
     if retry_after > 0:
         raise_rate_limited(
             retry_after,
@@ -404,7 +409,10 @@ def login(
     cursor.close()
 
     if user is None or not verify_password(payload.password, user["password_hash"]):
-        blocked_for = login_attempt_limiter.record_failure(attempt_key)
+        blocked_for = max(
+            login_attempt_limiter.record_failure(attempt_key),
+            login_account_limiter.record_failure(account_key),
+        )
         if blocked_for > 0:
             raise_rate_limited(
                 blocked_for,
@@ -417,6 +425,7 @@ def login(
 
     # Correct password: give the client a clean slate again.
     login_attempt_limiter.record_success(attempt_key)
+    login_account_limiter.record_success(account_key)
 
     # The status is only revealed to someone who proved the password, so this
     # cannot be used to look up who has registered. No session is created.

@@ -42,7 +42,8 @@ if str(BACKEND_DIR) not in sys.path:
 BASE_URL = os.getenv("API_BASE_URL", "https://localhost:8000").rstrip("/")
 
 ADMIN_EMAIL = "admin@barangaylagab.com"
-ADMIN_PASSWORD = "Admin@123"
+# Never written here: set it in the terminal before running the tests.
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 
 STAFF_EMAIL = "staff-role-probe@example.com"
 STAFF_PASSWORD = "ProbeStaff123!"

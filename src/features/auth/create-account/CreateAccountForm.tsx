@@ -27,7 +27,6 @@ import type {
 import {
   dateOfBirthError,
   latestBirthDate,
-  PASSWORD_REQUIREMENTS,
   toMobileNumberInput,
   validateStep,
   submitRegistration,
@@ -35,6 +34,7 @@ import {
   getCreateAccountErrorField,
 } from "./CreateAccountLogic";
 import { purokOptions } from "@/shared/lib/puroks";
+import { PASSWORD_REQUIREMENTS } from "@/shared/lib/passwordRules";
 import { LEGAL_LINKS } from "@/features/legal/legalLinks";
 
 import DatePickerInput from "@/shared/components/DatePickerInput";

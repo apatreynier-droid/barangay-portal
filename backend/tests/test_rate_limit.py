@@ -22,6 +22,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 from fastapi import HTTPException  # noqa: E402
 from starlette.requests import Request as StarletteRequest  # noqa: E402
 
+from app.core.config import settings  # noqa: E402
 from app.features.auth.router import login  # noqa: E402
 from app.core.rate_limit import (  # noqa: E402
     IPRateLimiter,
@@ -71,26 +72,37 @@ def call_expecting_http_exception(status_code: int, func) -> HTTPException:
 
 def test_client_ip_extraction() -> None:
     print("client IP extraction")
+    spoofed = {"X-Forwarded-For": "6.6.6.6, 203.0.113.9"}
     check(
-        "X-Forwarded-For uses the leftmost hop",
-        get_client_ip(
-            fake_request("10.0.0.1", {"X-Forwarded-For": "203.0.113.9, 10.0.0.1"})
-        )
-        == "203.0.113.9",
+        "a direct visitor cannot fake an address",
+        get_client_ip(fake_request("198.51.100.7", spoofed)) == "198.51.100.7",
     )
     check(
-        "X-Real-IP is honoured",
-        get_client_ip(fake_request("10.0.0.1", {"X-Real-IP": "198.51.100.7"}))
+        "X-Real-IP is ignored",
+        get_client_ip(fake_request("198.51.100.7", {"X-Real-IP": "6.6.6.6"}))
         == "198.51.100.7",
     )
+    check(
+        "a local proxy's own (rightmost) entry is used",
+        get_client_ip(fake_request("127.0.0.1", spoofed)) == "203.0.113.9",
+    )
+    for hops, expected in ((1, "10.0.0.5"), (2, "203.0.113.9"), (5, "10.0.0.9")):
+        object.__setattr__(settings, "trusted_proxy_hops", hops)
+        try:
+            found = get_client_ip(
+                fake_request(
+                    "10.0.0.9",
+                    {"X-Forwarded-For": "6.6.6.6, 203.0.113.9, 10.0.0.5"},
+                )
+            )
+        finally:
+            object.__setattr__(settings, "trusted_proxy_hops", 0)
+        check(f"{hops} trusted proxies", found == expected)
     check(
         "falls back to the socket address",
         get_client_ip(fake_request("127.0.0.1")) == "127.0.0.1",
     )
-    check(
-        "returns 'unknown' without a client",
-        get_client_ip(fake_request()) == "unknown",
-    )
+    check("no address at all", get_client_ip(fake_request()) == "unknown")
 
 
 def test_consecutive_failure_lockout() -> None:

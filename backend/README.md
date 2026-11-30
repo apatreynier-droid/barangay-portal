@@ -171,7 +171,8 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000 --ssl-certfile ..\certs
 `--host 0.0.0.0` lets phones and other computers on the same network reach the
 API (without it, uvicorn only listens on `127.0.0.1`). Open
 `https://localhost:8000/docs` (or `https://<this-computer's-IP>:8000/docs`) for
-the generated API documentation. Port `5173` is the React app, so
+the generated API documentation, available only when `backend/.env` has
+`ENABLE_API_DOCS=true` (never set it on a public server). Port `5173` is the React app, so
 `:5173/docs` shows the portal, not the API docs. Plain `http://` is not served.
 
 **Using the portal from a phone.** Start the frontend with `npm run dev` (Vite

@@ -1,16 +1,17 @@
 import type { FormData, FormErrors } from "./ResetPasswordType";
 import { ApiError, confirmPasswordReset } from "@/shared/api";
-
-/** Matches the backend rule in app/schemas.py (ResetPasswordInput). */
-export const MIN_PASSWORD_LENGTH = 6;
+import {
+  PASSWORD_PATTERN,
+  passwordRequirementError,
+} from "@/shared/lib/passwordRules";
 
 export const validateForm = (formData: FormData): FormErrors => {
   const errors: FormErrors = {};
 
   if (!formData.password) {
     errors.password = "Password is required";
-  } else if (formData.password.length < MIN_PASSWORD_LENGTH) {
-    errors.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+  } else if (!PASSWORD_PATTERN.test(formData.password)) {
+    errors.password = passwordRequirementError(formData.password);
   }
 
   if (!formData.confirmPassword) {

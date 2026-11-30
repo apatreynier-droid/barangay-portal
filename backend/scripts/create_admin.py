@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import getpass
 import os
 import sys
 from pathlib import Path
@@ -12,12 +13,11 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.core.database import create_connection  # noqa: E402
 from app.core.security import hash_password  # noqa: E402
+from app.schemas import validate_new_password  # noqa: E402
 
-# Default administrator account used to access the Admin Dashboard.
-# Override both with ADMIN_EMAIL / ADMIN_PASSWORD when creating the account on a
-# public deployment: the default password below is only meant for local use.
+# First administrator account used to access the Admin Dashboard. Set
+# ADMIN_PASSWORD, or type it when asked: there is deliberately no default.
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@barangaylagab.com")
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "Admin@123")
 # Shown as the generic "Administrator" across the portal (see
 # src/shared/layout/admin/AdminDisplay.ts), so the profile keeps an empty last name.
 ADMIN_FIRST_NAME = "Administrator"
@@ -43,13 +43,23 @@ def main() -> None:
             )
             return
 
+        password = os.getenv("ADMIN_PASSWORD") or ""
+        if not password and sys.stdin.isatty():
+            password = getpass.getpass(f"Password for {ADMIN_EMAIL}: ")
+        try:
+            validate_new_password(password)
+        except ValueError as error:
+            raise SystemExit(
+                f"{error} Set ADMIN_PASSWORD or run this in a terminal."
+            ) from error
+
         try:
             cursor.execute(
                 """
                 INSERT INTO users (email, password_hash, role, account_status)
                 VALUES (%s, %s, 'admin', 'active')
                 """,
-                (ADMIN_EMAIL, hash_password(ADMIN_PASSWORD)),
+                (ADMIN_EMAIL, hash_password(password)),
             )
             user_id = cursor.lastrowid
 
@@ -73,9 +83,8 @@ def main() -> None:
             connection.rollback()
             raise
 
-        print("Default admin account created successfully.")
+        print("Admin account created successfully.")
         print(f"  Email:    {ADMIN_EMAIL}")
-        print(f"  Password: {ADMIN_PASSWORD}")
         print("  Role:     admin")
     finally:
         cursor.close()

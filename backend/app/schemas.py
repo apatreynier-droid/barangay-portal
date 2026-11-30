@@ -12,11 +12,24 @@ from .core.puroks import validate_purok
 #: Basic deliverability check; registration emails are sent to this address.
 _EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
-#: Registration password rule: at least 8 characters, one uppercase letter and
-#: one number. Same rule as PASSWORD_PATTERN in the frontend
-#: (src/features/auth/create-account/CreateAccountLogic.ts). `[0-9]` instead of `\d` because
-#: Python's `\d` also matches non-ASCII digits, JavaScript's does not.
-_REGISTRATION_PASSWORD_PATTERN = re.compile(r"^(?=.*[A-Z])(?=.*[0-9]).{8,}$")
+#: Rule for every new password: at least 8 characters, one uppercase letter and
+#: one number. Same rule as src/shared/lib/passwordRules.ts. `[0-9]` instead of
+#: `\d` because Python's `\d` also matches non-ASCII digits, JavaScript's does not.
+_NEW_PASSWORD_PATTERN = re.compile(r"^(?=.*[A-Z])(?=.*[0-9]).{8,}$")
+
+
+def validate_new_password(value: str) -> str:
+    """Return ``value``, or raise ``ValueError`` when it is too weak.
+
+    Only for passwords being set; sign-in still accepts passwords created under
+    the older 6-character minimum.
+    """
+    if not _NEW_PASSWORD_PATTERN.match(value):
+        raise ValueError(
+            "Password must be at least 8 characters and include an "
+            "uppercase letter and a number."
+        )
+    return value
 
 
 #: Mobile numbers at registration: exactly 11 digits (e.g. 09171234567). Same
@@ -98,17 +111,7 @@ class RegisterInput(BaseModel):
     @field_validator("password")
     @classmethod
     def _validate_password(cls, value: str) -> str:
-        """At least 8 characters with an uppercase letter and a number.
-
-        Only new registrations use this rule; sign-in still accepts passwords
-        created under the older 6-character minimum.
-        """
-        if not _REGISTRATION_PASSWORD_PATTERN.match(value):
-            raise ValueError(
-                "Password must be at least 8 characters and include an "
-                "uppercase letter and a number."
-            )
-        return value
+        return validate_new_password(value)
 
     @field_validator("purok")
     @classmethod
@@ -142,7 +145,12 @@ class ResetPasswordInput(BaseModel):
     """Reset token from the emailed link plus the new password."""
 
     token: str = Field(min_length=16, max_length=512)
-    password: str = Field(min_length=6, max_length=128)
+    password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("password")
+    @classmethod
+    def _validate_password(cls, value: str) -> str:
+        return validate_new_password(value)
 
 
 class MessageResponse(BaseModel):
@@ -831,9 +839,14 @@ class AdminStaffCreateInput(BaseModel):
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
     email: str = Field(min_length=3, max_length=255)
-    password: str = Field(min_length=6, max_length=128)
+    password: str = Field(min_length=8, max_length=128)
     role: Literal["staff", "admin", "super_admin"] = "staff"
     account_status: Literal["active", "inactive"] = "active"
+
+    @field_validator("password")
+    @classmethod
+    def _validate_password(cls, value: str) -> str:
+        return validate_new_password(value)
 
 
 class AdminStaffUpdateInput(BaseModel):

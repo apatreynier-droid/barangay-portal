@@ -2,8 +2,8 @@
 
 - State is kept in process memory (lock-guarded dicts), which is intentional
   for the single-server deployment; no Redis is required.
-- ``LoginRateLimiter`` counts consecutive failed logins per IP + account in a
-  sliding window. Reaching ``max_failed_attempts`` blocks the key for
+- ``LoginRateLimiter`` counts consecutive failed logins per IP + account (and,
+  with a higher limit, per account) in a sliding window. Reaching ``max_failed_attempts`` blocks the key for
   ``block_duration_seconds``; a successful login clears the counter.
 - ``IPRateLimiter`` caps requests per key (client IP or email address) in a
   sliding window, against flooding and mail spam.
@@ -12,10 +12,11 @@
 
 from __future__ import annotations
 
+import ipaddress
 import threading
 import time
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Deque, Dict
 
 from fastapi import Request
@@ -168,28 +169,49 @@ class IPRateLimiter(_InMemoryLimiter):
 
 
 def get_client_ip(request: Request) -> str:
-    """Best-effort client IP.
+    """The visitor's address, which cannot be faked with a request header.
 
-    Honours ``X-Forwarded-For`` / ``X-Real-IP`` (set by a reverse proxy) and
-    falls back to the socket address.
+    ``X-Forwarded-For`` is a list that each proxy appends to, so only the
+    entries added by our own proxies (the rightmost ones) can be believed;
+    anything further left was sent by the visitor. With
+    ``TRUSTED_PROXY_HOPS = N`` the Nth entry from the right is used. Without it,
+    the header is read only when the connection comes from this computer (the
+    Vite dev server or a local Nginx/Caddy). Otherwise the connection's own
+    address is used.
     """
-    forwarded_for = request.headers.get("x-forwarded-for")
-    if forwarded_for:
-        first_hop = forwarded_for.split(",")[0].strip()
-        if first_hop:
-            return first_hop
-    real_ip = request.headers.get("x-real-ip")
-    if real_ip and real_ip.strip():
-        return real_ip.strip()
-    if request.client is not None and request.client.host:
-        return request.client.host
-    return "unknown"
+    peer = request.client.host if request.client else ""
+    hops = settings.trusted_proxy_hops or (1 if _is_loopback(peer) else 0)
+    if hops > 0:
+        chain = [
+            entry.strip()
+            for header in request.headers.getlist("x-forwarded-for")
+            for entry in header.split(",")
+            if entry.strip()
+        ]
+        if len(chain) >= hops:
+            return chain[-hops]
+    return peer or "unknown"
+
+
+def _is_loopback(host: str) -> bool:
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 # Shared single instances so all login traffic is tracked in one place.
 _rate_limit_config = RateLimitConfig()
 login_attempt_limiter = LoginRateLimiter(_rate_limit_config)
 login_ip_limiter = IPRateLimiter(_rate_limit_config)
+# Failed sign-ins per account from any address, so that switching addresses does
+# not allow unlimited password guessing.
+login_account_limiter = LoginRateLimiter(
+    replace(
+        _rate_limit_config,
+        max_failed_attempts=settings.login_account_max_failed_attempts,
+    )
+)
 
 # Registration and password-reset limiters have their own budgets, so this
 # traffic never consumes the login quota (or vice versa).

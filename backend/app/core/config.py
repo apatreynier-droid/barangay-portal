@@ -43,6 +43,23 @@ class Settings:
     # Per-IP flood protection: max login requests per sliding window.
     login_ip_max_requests: int = int(os.getenv("LOGIN_IP_MAX_REQUESTS", "10"))
     login_ip_window_seconds: int = int(os.getenv("LOGIN_IP_WINDOW_SECONDS", "60"))
+    # Failed attempts allowed on ONE account from all addresses together, inside
+    # the same window, before sign-in to it is blocked.
+    login_account_max_failed_attempts: int = int(
+        os.getenv("LOGIN_ACCOUNT_MAX_FAILED_ATTEMPTS", "20")
+    )
+    # Reverse proxies in front of the API whose X-Forwarded-For entries are
+    # trusted (counted from the right). 0 = none, except a proxy on this
+    # computer. Too high lets visitors fake their address; too low makes all
+    # visitors share one address. See app/core/rate_limit.py.
+    trusted_proxy_hops: int = int(os.getenv("TRUSTED_PROXY_HOPS", "0"))
+    # Interactive API documentation (/docs). Leave off on a public server.
+    enable_api_docs: bool = os.getenv("ENABLE_API_DOCS", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
     # -- Password reset (token + email, see app/mail/service.py) ----------
     # Public base URL of the React app; used to build links inside emails.
     frontend_url: str = os.getenv("FRONTEND_URL", "https://localhost:5173").rstrip(

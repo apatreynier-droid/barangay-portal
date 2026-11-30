@@ -8,7 +8,6 @@ import type {
   AdminStaffRole,
 } from "./AdminUserManagementType";
 import {
-  MIN_PASSWORD_LENGTH,
   canChangeStaffRole,
   getAssignableRoles,
   getStaffRoleMeta,
@@ -78,7 +77,7 @@ const StaffFormModal = ({
   const fullName = `${form.first_name.trim()} ${form.last_name.trim()}`.trim();
 
   const handleSave = async () => {
-    const validation = validateStaffForm(form, !isEdit, MIN_PASSWORD_LENGTH);
+    const validation = validateStaffForm(form, !isEdit);
 
     if (Object.keys(validation).length > 0) {
       setErrors(validation);

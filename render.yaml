@@ -7,11 +7,14 @@ services:
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
-    healthCheckPath: /docs
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-proxy-headers
+    healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      # Check after deploying: Activity Logs must show your own public IP.
+      - key: TRUSTED_PROXY_HOPS
+        value: "2"
       - key: MYSQL_HOST
         sync: false
       - key: MYSQL_PORT

@@ -52,7 +52,8 @@ BASE_URL = os.getenv("API_BASE_URL", "https://localhost:8000").rstrip("/")
 FRESH_PROCESS_PORT = 8011
 
 ADMIN_EMAIL = "admin@barangaylagab.com"
-ADMIN_PASSWORD = "Admin@123"
+# Never written here: set it in the terminal before running the tests.
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 
 RESIDENT_A_EMAIL = "attachment-probe-a@example.com"
 RESIDENT_B_EMAIL = "attachment-probe-b@example.com"

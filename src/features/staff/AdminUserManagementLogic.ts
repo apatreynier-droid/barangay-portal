@@ -11,9 +11,10 @@ import type {
   AdminStaffFormValues,
   AdminStaffRole,
 } from "./AdminUserManagementType";
-
-/** Matches the backend password rule in app/schemas.py (min_length=6). */
-export { MIN_PASSWORD_LENGTH } from "@/features/auth/reset-password/ResetPasswordLogic";
+import {
+  PASSWORD_PATTERN,
+  passwordRequirementError,
+} from "@/shared/lib/passwordRules";
 
 export type StaffBadgeMeta = {
   label: string;
@@ -129,7 +130,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateStaffForm(
   values: AdminStaffFormValues,
   requiresPassword: boolean,
-  minPasswordLength: number,
 ): AdminStaffFormErrors {
   const errors: AdminStaffFormErrors = {};
 
@@ -150,8 +150,8 @@ export function validateStaffForm(
   if (requiresPassword) {
     if (!values.password) {
       errors.password = "Password is required";
-    } else if (values.password.length < minPasswordLength) {
-      errors.password = `Password must be at least ${minPasswordLength} characters`;
+    } else if (!PASSWORD_PATTERN.test(values.password)) {
+      errors.password = passwordRequirementError(values.password);
     }
 
     if (!values.confirmPassword) {

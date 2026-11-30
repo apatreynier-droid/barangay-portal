@@ -11,6 +11,7 @@ from fastapi.responses import RedirectResponse
 
 from .core.config import settings
 from .core.database import create_connection
+from .core.security_headers import SecurityHeadersMiddleware
 from .features.activity_logs import router as activity_logs
 from .features.auth import router as auth
 from .features.document_requests import admin_router as admin_requests
@@ -41,7 +42,18 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         stop_registration_email_worker()
 
 
-app = FastAPI(title="Barangay Portal API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(
+    title="Barangay Portal API",
+    version="1.0.0",
+    lifespan=lifespan,
+    # The documentation lists every endpoint, so it is off unless asked for.
+    docs_url="/docs" if settings.enable_api_docs else None,
+    redoc_url="/redoc" if settings.enable_api_docs else None,
+    openapi_url="/openapi.json" if settings.enable_api_docs else None,
+)
+
+
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 app.add_middleware(
@@ -58,9 +70,12 @@ app.add_middleware(
 app.include_router(pothole_router)
 
 
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    return RedirectResponse(url="/docs")
+@app.get("/", include_in_schema=False, response_model=None)
+def root() -> RedirectResponse | dict[str, str]:
+    """Also the hosting health check: answers without touching the database."""
+    if settings.enable_api_docs:
+        return RedirectResponse(url="/docs")
+    return {"status": "ok"}
 
 
 @app.get("/api/health")
