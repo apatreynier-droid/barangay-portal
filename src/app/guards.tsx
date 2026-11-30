@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import {
   ADMIN_HOME_PATH,
   getHomePath,
@@ -7,6 +7,7 @@ import {
   isAdministrator,
   LOGIN_PATH,
   RESIDENT_HOME_PATH,
+  RESIDENT_MY_REQUESTS_PATH,
 } from "@/shared/lib/routePaths";
 import type { AuthUser } from "@/shared/api";
 
@@ -69,16 +70,27 @@ export function RequireAdministrator({ user, children }: GuardProps) {
 
 /**
  * Allows access to residents only.
- * Logged-out visitors go to Login; Staff and Administrators are sent to the
- * Admin Portal instead of the requested Resident page.
+ * Logged-out visitors go to Login (which remembers the requested page, see
+ * PublicOnly); Staff and Administrators are sent to the Admin Portal instead of
+ * the requested Resident page, unless `adminFallback` says what to show them.
  */
-export function RequireResident({ user, children }: GuardProps) {
+export function RequireResident({
+  user,
+  children,
+  adminFallback,
+}: GuardProps & { adminFallback?: (adminUser: AuthUser) => ReactNode }) {
+  const { pathname } = useLocation();
+
   if (!user) {
-    return <Navigate to={LOGIN_PATH} replace />;
+    return <Navigate to={LOGIN_PATH} replace state={{ from: pathname }} />;
   }
 
   if (isAdminPortalUser(user)) {
-    return <Navigate to={ADMIN_HOME_PATH} replace />;
+    return adminFallback ? (
+      <>{adminFallback(user)}</>
+    ) : (
+      <Navigate to={ADMIN_HOME_PATH} replace />
+    );
   }
 
   return <>{children(user)}</>;
@@ -86,7 +98,9 @@ export function RequireResident({ user, children }: GuardProps) {
 
 /**
  * Public pages (Login, Create Account, Forgot Password).
- * Authenticated users are redirected to their role's home dashboard.
+ * Authenticated users are redirected to their role's home dashboard. A
+ * resident who followed the My Requests link in an email goes there after
+ * signing in.
  */
 export function PublicOnly({
   user,
@@ -95,8 +109,19 @@ export function PublicOnly({
   user: AuthUser | null;
   children: ReactNode;
 }) {
+  const from = (useLocation().state as { from?: string } | null)?.from;
+
   if (user) {
-    return <Navigate to={getHomePath(user)} replace />;
+    // Only this known page is honoured, and only for residents.
+    const followsEmailLink =
+      from === RESIDENT_MY_REQUESTS_PATH && !isAdminPortalUser(user);
+
+    return (
+      <Navigate
+        to={followsEmailLink ? from : getHomePath(user)}
+        replace
+      />
+    );
   }
 
   return <>{children}</>;

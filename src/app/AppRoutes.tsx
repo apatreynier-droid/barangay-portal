@@ -80,6 +80,7 @@ import {
   RequireAuth,
   RequireResident,
 } from "./guards";
+import ResidentLinkNotice from "./ResidentLinkNotice";
 
 // Loaded on demand so the map library is only downloaded by those who open it.
 const AdminPotholeManagement = lazy(
@@ -189,6 +190,14 @@ function AppRoutes() {
     setRequests([]);
     setNotifications([]);
     navigate(LOGIN_PATH, { replace: true });
+  };
+
+  /** Signs out but stays on the page, so signing in returns to it. */
+  const handleSwitchAccount = () => {
+    void logoutUser();
+    setUser(null);
+    setRequests([]);
+    setNotifications([]);
   };
 
   const handleSessionExpired = () => {
@@ -307,7 +316,17 @@ function AppRoutes() {
       <Route
         path={RESIDENT_MY_REQUESTS_PATH}
         element={
-          <RequireResident user={user}>
+          // The status emails link here, so admins get an explanation.
+          <RequireResident
+            user={user}
+            adminFallback={(adminUser) => (
+              <ResidentLinkNotice
+                user={adminUser}
+                onSwitchAccount={handleSwitchAccount}
+                onStay={() => navigate(ADMIN_HOME_PATH, { replace: true })}
+              />
+            )}
+          >
             {(authUser) => (
               <MyRequests
                 user={authUser}

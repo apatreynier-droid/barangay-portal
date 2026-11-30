@@ -1,0 +1,59 @@
+/* Colours come from the shared tokens in shared/styles/theme.css. */
+.resident-link-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  background: var(--db-bg);
+  color: var(--db-ink);
+  font-family: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.resident-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background: var(--db-surface);
+  border: 1px solid var(--db-line);
+  border-radius: 16px;
+  box-shadow: var(--db-shadow);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.resident-link-card h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--db-ink);
+}
+
+.resident-link-card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.resident-link-card button {
+  padding: 11px 16px;
+  background: transparent;
+  border: 1px solid var(--db-line);
+  border-radius: 10px;
+  color: var(--db-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resident-link-card .resident-link-primary {
+  margin-top: 8px;
+  background: var(--db-brand);
+  border-color: var(--db-brand);
+  color: var(--db-on-brand);
+}
